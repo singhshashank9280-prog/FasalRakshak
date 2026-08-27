@@ -702,6 +702,10 @@ function Home() {
                             Voice Assistant
                         </Link>
 
+                        <Link to="/crop-calendar">
+                            Crop Calendar
+                        </Link>
+
                         <Link to="/language">
                             Language
                         </Link>
@@ -1039,6 +1043,24 @@ function Home() {
                         </p>
 
                     </div>
+
+
+                    <Link
+                        to="/crop-calendar"
+                        className="card"
+                        style={{ textDecoration: "none", color: "inherit" }}
+                    >
+
+                        <h3>
+                            📅 Crop Calendar
+                        </h3>
+
+                        <p>
+                            Track expected growth stages and
+                            get early risk alerts for your crop.
+                        </p>
+
+                    </Link>
 
                 </div>
 

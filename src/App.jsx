@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./Pages/home.jsx";
+import CropCalendar from "./Pages/CropCalendar.jsx";
 import Disease from "./Pages/Disease.jsx";
 import History from "./Pages/history";
 import Camera from "./Pages/camera";
@@ -24,6 +25,11 @@ function App() {
                 <Route
                     path="/disease"
                     element={<Disease />}
+                />
+
+                <Route
+                    path="/crop-calendar"
+                    element={<CropCalendar />}
                 />
 
                 <Route

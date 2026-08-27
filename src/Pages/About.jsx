@@ -188,6 +188,10 @@ function About() {
                             Voice Assistant
                         </Link>
 
+                        <Link to="/crop-calendar">
+                            Crop Calendar
+                        </Link>
+
                         <Link to="/language">
                             Language
                         </Link>
