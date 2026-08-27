@@ -1,0 +1,18 @@
+[
+  {
+    "endpoint": "https://fcm.googleapis.com/fcm/send/dTTNZl-vwCg:APA91bFH-SaRlNUcmyi4tkKEFWtpinPAlNZNMF8cbuDC4-K7YGYxFl3Hcvj_OAqzRTkLKNd34NF-FrcesTqH53iPUCXi3cZ8Y6RPyfMnn3SQiOaPrB5bxqlifo3GZdaH_VualUnmM6V1",
+    "district": "Kamrup district",
+    "state": "Assam",
+    "latitude": 26.08138310325222,
+    "longitude": 91.56153819900295,
+    "updatedAt": "2026-08-19T12:50:27.540Z"
+  },
+  {
+    "endpoint": "https://fcm.googleapis.com/fcm/send/fh-iLTypSaM:APA91bEm7bRL-m3_2THxXWOmjh4EdTdauoG317oXtDXpGsQK_vdtb8wj2vXs8QV2GNFlk13Hx-aQS6b-oLe5ODUQvvKWa_gCmUtHjCQmN6GMtDvUFOq0SQXoNZOdn6F2O0V0bt0gw4Ie",
+    "district": "Kamrup district",
+    "state": "Assam",
+    "latitude": 26.081558700000002,
+    "longitude": 91.56109559999999,
+    "updatedAt": "2026-08-23T11:36:42.518Z"
+  }
+]

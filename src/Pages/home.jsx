@@ -1,175 +1,367 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
+import NotificationButton
+    from "../components/NotificationButton";
+
+
+// ======================================================
+// API
+// ======================================================
+
+const API_BASE =
+    import.meta.env.VITE_API_BASE ||
+    "http://localhost:5000";
+
+
+// ======================================================
+// HOME
+// ======================================================
+
 function Home() {
 
-    // ================= FARM STATE =================
+    // --------------------------------------------------
+    // LOCATION
+    // --------------------------------------------------
 
-    const [location, setLocation] = useState("Not set");
-    const [locationSub, setLocationSub] = useState("");
+    const [location, setLocation] =
+        useState("Not set");
 
-    const [weather, setWeather] = useState("Not set");
-    const [weatherSub, setWeatherSub] = useState("");
-
-    const [soilType, setSoilType] = useState("");
-
-    const [season, setSeason] = useState("");
-    const [cropSuggestions, setCropSuggestions] = useState([]);
-
-    const [locationLoading, setLocationLoading] = useState(false);
+    const [locationSub, setLocationSub] =
+        useState("");
 
 
-    // ================= CROP DATA =================
+    // --------------------------------------------------
+    // WEATHER
+    // --------------------------------------------------
 
-    const SEASON_CROPS = {
-        Winter: {
-            Sandy: ["Wheat", "Barley", "Peas", "Carrot"],
-            Clay: ["Wheat", "Barley", "Peas", "Mustard"],
-            Loamy: ["Wheat", "Peas", "Potato", "Carrot"],
-            Silty: ["Wheat", "Peas", "Barley"],
-            Peaty: ["Potato", "Carrot", "Peas"],
-            Chalky: ["Barley", "Peas", "Mustard"]
-        },
+    const [weather, setWeather] =
+        useState("Not set");
 
-        Summer: {
-            Sandy: ["Groundnut", "Watermelon", "Cucumber", "Millet"],
-            Clay: ["Maize", "Cotton", "Soybean"],
-            Loamy: ["Maize", "Groundnut", "Vegetables"],
-            Silty: ["Maize", "Rice", "Vegetables"],
-            Peaty: ["Vegetables", "Potato"],
-            Chalky: ["Millet", "Groundnut"]
-        },
-
-        Monsoon: {
-            Sandy: ["Groundnut", "Millet", "Maize"],
-            Clay: ["Rice", "Cotton", "Soybean"],
-            Loamy: ["Rice", "Maize", "Soybean"],
-            Silty: ["Rice", "Maize"],
-            Peaty: ["Rice", "Vegetables"],
-            Chalky: ["Millet", "Maize"]
-        },
-
-        "Post-Monsoon": {
-            Sandy: ["Wheat", "Mustard", "Peas"],
-            Clay: ["Wheat", "Mustard", "Chickpea"],
-            Loamy: ["Wheat", "Potato", "Peas"],
-            Silty: ["Wheat", "Barley", "Peas"],
-            Peaty: ["Potato", "Vegetables"],
-            Chalky: ["Barley", "Mustard", "Peas"]
-        }
-    };
+    const [weatherSub, setWeatherSub] =
+        useState("");
 
 
-    // ================= GET SEASON =================
+    // --------------------------------------------------
+    // SOIL
+    // --------------------------------------------------
 
-    const getCurrentSeason = () => {
+    const [soilType, setSoilType] =
+        useState("");
 
-        const month = new Date().getMonth() + 1;
 
-        if (month >= 11 || month <= 2) {
+    const [season, setSeason] =
+        useState("");
+
+
+    const [cropSuggestions, setCropSuggestions] =
+        useState([]);
+
+
+    // --------------------------------------------------
+    // LOCATION LOADING
+    // --------------------------------------------------
+
+    const [locationLoading, setLocationLoading] =
+        useState(false);
+
+
+    // --------------------------------------------------
+    // IMD
+    // --------------------------------------------------
+
+    const [imdLoading, setImdLoading] =
+        useState(false);
+
+
+    const [imdWarning, setImdWarning] =
+        useState(null);
+
+
+    const [imdMessage, setImdMessage] =
+        useState("");
+
+
+    // ==================================================
+    // SEASON
+    // ==================================================
+
+    function getCurrentSeason() {
+
+        const month =
+            new Date().getMonth() + 1;
+
+        if (
+            month >= 11 ||
+            month <= 2
+        ) {
             return "Winter";
         }
 
-        if (month >= 3 && month <= 5) {
+        if (
+            month >= 3 &&
+            month <= 5
+        ) {
             return "Summer";
         }
 
-        if (month >= 6 && month <= 9) {
+        if (
+            month >= 6 &&
+            month <= 9
+        ) {
             return "Monsoon";
         }
 
         return "Post-Monsoon";
+    }
+
+
+    // ==================================================
+    // CROP DATA
+    // ==================================================
+
+    const SEASON_CROPS = {
+
+        Winter: {
+
+            Sandy:
+                ["Wheat", "Barley", "Peas", "Carrot"],
+
+            Clay:
+                ["Wheat", "Barley", "Peas", "Mustard"],
+
+            Loamy:
+                ["Wheat", "Peas", "Potato", "Carrot"],
+
+            Silty:
+                ["Wheat", "Peas", "Barley"],
+
+            Peaty:
+                ["Potato", "Carrot", "Peas"],
+
+            Chalky:
+                ["Barley", "Peas", "Mustard"]
+
+        },
+
+        Summer: {
+
+            Sandy:
+                ["Groundnut", "Watermelon", "Cucumber", "Millet"],
+
+            Clay:
+                ["Maize", "Cotton", "Soybean"],
+
+            Loamy:
+                ["Maize", "Groundnut", "Vegetables"],
+
+            Silty:
+                ["Maize", "Rice", "Vegetables"],
+
+            Peaty:
+                ["Vegetables", "Potato"],
+
+            Chalky:
+                ["Millet", "Groundnut"]
+
+        },
+
+        Monsoon: {
+
+            Sandy:
+                ["Groundnut", "Millet", "Maize"],
+
+            Clay:
+                ["Rice", "Cotton", "Soybean"],
+
+            Loamy:
+                ["Rice", "Maize", "Soybean"],
+
+            Silty:
+                ["Rice", "Maize"],
+
+            Peaty:
+                ["Rice", "Vegetables"],
+
+            Chalky:
+                ["Millet", "Maize"]
+
+        },
+
+        "Post-Monsoon": {
+
+            Sandy:
+                ["Wheat", "Mustard", "Peas"],
+
+            Clay:
+                ["Wheat", "Mustard", "Chickpea"],
+
+            Loamy:
+                ["Wheat", "Potato", "Peas"],
+
+            Silty:
+                ["Wheat", "Barley", "Peas"],
+
+            Peaty:
+                ["Potato", "Vegetables"],
+
+            Chalky:
+                ["Barley", "Mustard", "Peas"]
+
+        }
+
     };
 
 
-    // ================= LOAD FARM PROFILE =================
+    // ==================================================
+    // LOAD SAVED DATA
+    // ==================================================
 
     useEffect(() => {
 
-        const currentSeason = getCurrentSeason();
+        const currentSeason =
+            getCurrentSeason();
 
-        setSeason(currentSeason);
+        setSeason(
+            currentSeason
+        );
 
 
-        const savedProfile =
-            localStorage.getItem("farmProfile");
+        const saved =
+            localStorage.getItem(
+                "farmProfile"
+            );
 
-        if (savedProfile) {
+        if (!saved) {
+            return;
+        }
 
-            try {
 
-                const profile =
-                    JSON.parse(savedProfile);
+        try {
 
-                if (profile.location) {
-                    setLocation(profile.location);
-                }
+            const profile =
+                JSON.parse(saved);
 
-                if (profile.locationSub) {
-                    setLocationSub(profile.locationSub);
-                }
 
-                if (profile.weather) {
-                    setWeather(profile.weather);
-                }
+            if (profile.location) {
 
-                if (profile.weatherSub) {
-                    setWeatherSub(profile.weatherSub);
-                }
-
-                if (profile.soilType) {
-
-                    setSoilType(profile.soilType);
-
-                    updateCropSuggestions(
-                        profile.soilType,
-                        currentSeason
-                    );
-                }
-
-            } catch (error) {
-
-                console.error(
-                    "Failed to load farm profile:",
-                    error
+                setLocation(
+                    profile.location
                 );
 
             }
+
+
+            if (profile.locationSub) {
+
+                setLocationSub(
+                    profile.locationSub
+                );
+
+            }
+
+
+            if (profile.weather) {
+
+                setWeather(
+                    profile.weather
+                );
+
+            }
+
+
+            if (profile.weatherSub) {
+
+                setWeatherSub(
+                    profile.weatherSub
+                );
+
+            }
+
+
+            if (profile.soilType) {
+
+                setSoilType(
+                    profile.soilType
+                );
+
+                updateCropSuggestions(
+                    profile.soilType,
+                    currentSeason
+                );
+
+            }
+
+
+            // If location already exists,
+            // check IMD automatically.
+
+            if (
+                profile.district
+            ) {
+
+                checkIMD(
+                    profile.district
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                error
+            );
 
         }
 
     }, []);
 
 
-    // ================= SAVE FARM PROFILE =================
+    // ==================================================
+    // SAVE PROFILE
+    // ==================================================
 
-    const saveFarmProfile = (updatedData) => {
+    function saveProfile(data) {
 
         const oldProfile =
             JSON.parse(
-                localStorage.getItem("farmProfile") || "{}"
+
+                localStorage.getItem(
+                    "farmProfile"
+                ) || "{}"
+
             );
 
-        const newProfile = {
-            ...oldProfile,
-            ...updatedData
-        };
-
         localStorage.setItem(
+
             "farmProfile",
-            JSON.stringify(newProfile)
+
+            JSON.stringify({
+
+                ...oldProfile,
+
+                ...data
+
+            })
+
         );
-    };
+
+    }
 
 
-    // ================= CROP SUGGESTIONS =================
+    // ==================================================
+    // CROPS
+    // ==================================================
 
-    const updateCropSuggestions = (
+    function updateCropSuggestions(
         soil,
-        currentSeason = season
-    ) => {
+        currentSeason
+    ) {
 
-        if (!soil || !currentSeason) {
+        if (
+            !soil ||
+            !currentSeason
+        ) {
 
             setCropSuggestions([]);
 
@@ -177,87 +369,229 @@ function Home() {
         }
 
         const crops =
-            SEASON_CROPS[currentSeason]?.[soil] || [];
+            SEASON_CROPS[
+                currentSeason
+            ]?.[soil] || [];
 
-        setCropSuggestions(crops);
-    };
+        setCropSuggestions(
+            crops
+        );
+    }
 
 
-    // ================= SOIL CHANGE =================
+    function handleSoilChange(event) {
 
-    const handleSoilChange = (event) => {
+        const value =
+            event.target.value;
 
-        const value = event.target.value;
+        setSoilType(
+            value
+        );
 
-        setSoilType(value);
+        saveProfile({
 
-        saveFarmProfile({
-            soilType: value
+            soilType:
+                value
+
         });
 
         updateCropSuggestions(
             value,
             season
         );
-    };
+
+    }
 
 
-    // ================= WEATHER =================
+    // ==================================================
+    // GET PUSH SUBSCRIPTION
+    // ==================================================
 
-    const fetchWeather = async (
-        latitude,
-        longitude
-    ) => {
+    async function getSubscription() {
 
         try {
 
-            setWeather("Loading...");
-            setWeatherSub("");
+            if (
+                !("serviceWorker" in navigator)
+            ) {
+
+                return null;
+
+            }
+
+            const registration =
+                await navigator
+                    .serviceWorker
+                    .ready;
+
+            return await registration
+                .pushManager
+                .getSubscription();
+
+        } catch (error) {
+
+            console.error(
+                error
+            );
+
+            return null;
+        }
+    }
+
+
+    // ==================================================
+    // REGISTER FARMER
+    // ==================================================
+
+    async function registerFarmer(
+        district,
+        state,
+        latitude,
+        longitude
+    ) {
+
+        const subscription =
+            await getSubscription();
+
+        if (!subscription) {
+
+            console.log(
+                "Notifications are not enabled."
+            );
+
+            return false;
+        }
+
+
+        const response =
+            await fetch(
+
+                `${API_BASE}/api/notifications/register-location`,
+
+                {
+
+                    method:
+                        "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            endpoint:
+                                subscription.endpoint,
+
+                            district,
+
+                            state,
+
+                            latitude,
+
+                            longitude
+
+                        })
+
+                }
+
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "Farmer registration:",
+            data
+        );
+
+
+        return response.ok;
+
+    }
+
+
+    // ==================================================
+    // WEATHER
+    // ==================================================
+
+    async function fetchWeather(
+        latitude,
+        longitude
+    ) {
+
+        try {
+
+            setWeather(
+                "Loading..."
+            );
+
 
             const url =
+
                 `https://api.open-meteo.com/v1/forecast` +
+
                 `?latitude=${latitude}` +
+
                 `&longitude=${longitude}` +
+
                 `&current=temperature_2m,relative_humidity_2m,precipitation` +
+
                 `&timezone=auto`;
+
 
             const response =
                 await fetch(url);
 
-            if (!response.ok) {
-                throw new Error(
-                    "Weather request failed"
-                );
-            }
 
             const data =
                 await response.json();
 
+
             const current =
                 data.current;
+
 
             const temperature =
                 current.temperature_2m;
 
+
             const humidity =
                 current.relative_humidity_2m;
 
-            const precipitation =
+
+            const rain =
                 current.precipitation;
+
 
             setWeather(
                 `${temperature}°C`
             );
 
+
             setWeatherSub(
-                `Humidity: ${humidity}% • Rain: ${precipitation} mm`
+
+                `Humidity: ${humidity}% • Rain: ${rain} mm`
+
             );
 
-            saveFarmProfile({
-                weather: `${temperature}°C`,
+
+            saveProfile({
+
+                weather:
+                    `${temperature}°C`,
+
                 weatherSub:
-                    `Humidity: ${humidity}% • Rain: ${precipitation} mm`
+
+                    `Humidity: ${humidity}% • Rain: ${rain} mm`
+
             });
+
 
         } catch (error) {
 
@@ -266,37 +600,142 @@ function Home() {
                 error
             );
 
-            setWeather("Unavailable");
-            setWeatherSub(
-                "Could not fetch weather"
+            setWeather(
+                "Unavailable"
             );
 
         }
-    };
+
+    }
 
 
-    // ================= LOCATION =================
+    // ==================================================
+    // CHECK IMD
+    // ==================================================
 
-    const detectFarmLocation = () => {
+    async function checkIMD(
+        district
+    ) {
 
-        //alert system whole file have to be changed
-        if (!navigator.geolocation) {
-
-            alert(
-                "Geolocation is not supported by your browser."
-            );
-
+        if (!district) {
             return;
         }
 
-        setLocationLoading(true);
 
-        setLocation("Detecting...");
-        setLocationSub("");
+        setImdLoading(
+            true
+        );
+
+
+        setImdMessage(
+            "Checking latest IMD warning..."
+        );
+
+
+        try {
+
+            const response =
+                await fetch(
+
+                    `${API_BASE}/api/imd/warning?district=${encodeURIComponent(district)}`
+
+                );
+
+
+            const data =
+                await response.json();
+
+
+            console.log(
+                "IMD response:",
+                data
+            );
+
+
+            if (
+                data.success &&
+                data.warning
+            ) {
+
+                setImdWarning(
+                    data.warning
+                );
+
+                setImdMessage(
+                    "Latest warning received from IMD."
+                );
+
+            } else {
+
+                setImdWarning(
+                    null
+                );
+
+                setImdMessage(
+
+                    "🟢 No active IMD warning found for your district."
+
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "IMD error:",
+                error
+            );
+
+
+            setImdWarning(
+                null
+            );
+
+
+            setImdMessage(
+
+                "Unable to connect to IMD right now."
+
+            );
+
+        } finally {
+
+            setImdLoading(
+                false
+            );
+
+        }
+
+    }
+
+
+    // ==================================================
+    // LOCATION
+    // ==================================================
+
+    function detectLocation() {
+
+        if (
+            !navigator.geolocation
+        ) {
+
+            alert(
+                "Geolocation is not supported."
+            );
+
+            return;
+
+        }
+
+
+        setLocationLoading(
+            true
+        );
+
 
         navigator.geolocation.getCurrentPosition(
 
-            async (position) => {
+            async position => {
 
                 const latitude =
                     position.coords.latitude;
@@ -307,176 +746,268 @@ function Home() {
 
                 try {
 
-                    // Reverse geocoding
+                    // ----------------------------------
+                    // REVERSE GEOCODING
+                    // ----------------------------------
+
                     const response =
                         await fetch(
+
                             `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`
+
                         );
+
 
                     const data =
                         await response.json();
 
+
                     const city =
                         data.city ||
                         data.locality ||
-                        data.principalSubdivision ||
-                        "Unknown location";
+                        "Unknown";
+
 
                     const state =
                         data.principalSubdivision ||
                         "";
 
-                    setLocation(city);
 
-                    setLocationSub(
+                    /*
+                     * Try to find actual district.
+                     */
+
+                    let district =
+                        data.locality ||
+                        data.city ||
+                        "";
+
+
+                    const administrative =
+                        data.localityInfo
+                            ?.administrative || [];
+
+
+                    const districtObject =
+                        administrative.find(
+                            item => {
+
+                                const text =
+
+                                    `${item.name || ""} ${item.description || ""}`
+                                        .toLowerCase();
+
+                                return (
+                                    text.includes(
+                                        "district"
+                                    ) ||
+                                    text.includes(
+                                        "county"
+                                    )
+                                );
+
+                            }
+                        );
+
+
+                    if (
+                        districtObject?.name
+                    ) {
+
+                        district =
+                            districtObject.name;
+
+                    }
+
+
+                    console.log(
+                        "City:",
+                        city
+                    );
+
+                    console.log(
+                        "District:",
+                        district
+                    );
+
+                    console.log(
+                        "State:",
                         state
                     );
 
-                    saveFarmProfile({
-                        location: city,
-                        locationSub: state,
+
+                    // ----------------------------------
+                    // UI
+                    // ----------------------------------
+
+                    setLocation(
+                        city
+                    );
+
+
+                    setLocationSub(
+
+                        `${district}, ${state}`
+
+                    );
+
+
+                    // ----------------------------------
+                    // SAVE
+                    // ----------------------------------
+
+                    saveProfile({
+
+                        location:
+                            city,
+
+                        locationSub:
+
+                            `${district}, ${state}`,
+
+                        district,
+
+                        state,
+
                         latitude,
+
                         longitude
+
                     });
 
 
-                    // Get weather
+                    // ----------------------------------
+                    // WEATHER
+                    // ----------------------------------
+
                     await fetchWeather(
                         latitude,
                         longitude
+                    );
+
+
+                    // ----------------------------------
+                    // REGISTER FARMER
+                    // ----------------------------------
+
+                    await registerFarmer(
+
+                        district,
+
+                        state,
+
+                        latitude,
+
+                        longitude
+
+                    );
+
+
+                    // ----------------------------------
+                    // IMD
+                    // ----------------------------------
+
+                    await checkIMD(
+                        district
                     );
 
                 } catch (error) {
 
                     console.error(
-                        "Location error:",
                         error
                     );
 
                     setLocation(
-                        "Location detected"
-                    );
-
-                    setLocationSub(
-                        `${latitude.toFixed(4)}, ${longitude.toFixed(4)}`
-                    );
-
-                    saveFarmProfile({
-                        location:
-                            "Location detected",
-                        locationSub:
-                            `${latitude.toFixed(4)}, ${longitude.toFixed(4)}`,
-                        latitude,
-                        longitude
-                    });
-
-                    await fetchWeather(
-                        latitude,
-                        longitude
+                        "Detected"
                     );
 
                 } finally {
 
-                    setLocationLoading(false);
+                    setLocationLoading(
+                        false
+                    );
 
                 }
 
             },
 
-            (error) => {
+            error => {
 
                 console.error(
-                    "Geolocation error:",
                     error
                 );
 
-                setLocation(
-                    "Location unavailable"
+                alert(
+                    "Please allow location permission."
                 );
 
-                setLocationSub(
-                    "Please allow location access"
+                setLocationLoading(
+                    false
                 );
-
-                setLocationLoading(false);
 
             },
 
             {
-                enableHighAccuracy: true,
-                timeout: 10000,
-                maximumAge: 300000
+
+                enableHighAccuracy:
+                    true,
+
+                timeout:
+                    10000,
+
+                maximumAge:
+                    300000
+
             }
 
         );
-    };
+
+    }
 
 
-    // ================= THEME =================
+    // ==================================================
+    // THEME
+    // ==================================================
 
-    const toggleTheme = () => {
+    function toggleTheme() {
 
-        document.body.classList.toggle("dark");
+        document.body.classList.toggle(
+            "dark"
+        );
 
-        const isDark =
-            document.body.classList.contains("dark");
+        const dark =
+            document.body.classList.contains(
+                "dark"
+            );
 
         localStorage.setItem(
             "cropHealthTheme",
-            isDark ? "dark" : "light"
-        );
-    };
-
-
-    // Load saved theme
-    useEffect(() => {
-
-        const savedTheme =
-            localStorage.getItem(
-                "cropHealthTheme"
-            );
-
-        if (savedTheme === "dark") {
-
-            document.body.classList.add("dark");
-
-        }
-
-    }, []);
-
-
-    // ================= CONTACT FORM =================
-
-    const handleContactSubmit = (event) => {
-        //make this more better
-
-
-
-
-
-        event.preventDefault();
-
-        alert(
-            "Your message has been submitted."
+            dark ? "dark" : "light"
         );
 
-        event.target.reset();
-    };
+    }
 
 
-    // ================= JSX =================
+    // ==================================================
+    // UI
+    // ==================================================
 
     return (
+
         <>
 
-            {/* ================= NAVBAR ================= */}
+            {/* =========================================
+                NAVBAR
+            ========================================= */}
 
             <header>
 
                 <nav>
 
                     <div className="logo">
+
                         🌱 FasalRakshak
+
                     </div>
 
 
@@ -510,6 +1041,10 @@ function Home() {
                             About
                         </Link>
 
+
+                        <NotificationButton />
+
+
                         <button
                             id="themeToggle"
                             onClick={toggleTheme}
@@ -524,7 +1059,9 @@ function Home() {
             </header>
 
 
-            {/* ================= HERO ================= */}
+            {/* =========================================
+                HERO
+            ========================================= */}
 
             <section className="hero">
 
@@ -533,22 +1070,18 @@ function Home() {
                 </h1>
 
                 <p>
-                    A platform to identify crop diseases,
-                    understand crop health and help farmers
-                    through digital assistance.
-                </p>
 
-                <Link
-                    className="btn"
-                    to="/disease"
-                >
-                    Start Detection
-                </Link>
+                    A platform to identify crop diseases,
+                    understand crop health and help farmers.
+
+                </p>
 
             </section>
 
 
-            {/* ================= FARM CONTEXT ================= */}
+            {/* =========================================
+                FARM PROFILE
+            ========================================= */}
 
             <div className="page-container">
 
@@ -556,23 +1089,33 @@ function Home() {
                     🌾 Your Farm Profile
                 </h1>
 
+
                 <p>
+
                     Detect your location for local weather,
                     choose your soil type, and get seasonal
                     crop suggestions.
+
                 </p>
 
 
                 <div className="farm-actions">
 
                     <button
-                        onClick={detectFarmLocation}
-                        disabled={locationLoading}
+                        onClick={
+                            detectLocation
+                        }
+                        disabled={
+                            locationLoading
+                        }
                     >
 
                         {locationLoading
+
                             ? "📍 Detecting..."
+
                             : "📍 Detect My Location"
+
                         }
 
                     </button>
@@ -588,15 +1131,21 @@ function Home() {
                     <div className="farm-card">
 
                         <h4>
-                            Location
+                            LOCATION
                         </h4>
 
+
                         <div className="farm-value">
+
                             {location}
+
                         </div>
 
+
                         <div className="farm-sub">
+
                             {locationSub}
+
                         </div>
 
                     </div>
@@ -607,15 +1156,21 @@ function Home() {
                     <div className="farm-card">
 
                         <h4>
-                            Weather
+                            WEATHER
                         </h4>
 
+
                         <div className="farm-value">
+
                             {weather}
+
                         </div>
 
+
                         <div className="farm-sub">
+
                             {weatherSub}
+
                         </div>
 
                     </div>
@@ -626,12 +1181,20 @@ function Home() {
                     <div className="farm-card">
 
                         <h4>
-                            Soil Type
+                            SOIL TYPE
                         </h4>
 
+
                         <select
-                            value={soilType}
-                            onChange={handleSoilChange}
+
+                            value={
+                                soilType
+                            }
+
+                            onChange={
+                                handleSoilChange
+                            }
+
                         >
 
                             <option value="">
@@ -669,12 +1232,221 @@ function Home() {
                 </div>
 
 
-                {/* SEASON */}
+                {/* =========================================
+                    IMD ALERT
+                ========================================= */}
+
+                <div
+                    className="imd-alert-card"
+                    style={{
+                        marginTop: "35px",
+                        padding: "28px",
+                        borderRadius: "20px",
+                        border: "1px solid #d9e6d8",
+                        background: "#f8fff7",
+                        boxShadow:
+                            "0 8px 25px rgba(0,0,0,0.06)"
+                    }}
+                >
+
+                    <div
+                        style={{
+                            display: "flex",
+                            justifyContent:
+                                "space-between",
+                            alignItems:
+                                "center",
+                            gap: "20px",
+                            flexWrap:
+                                "wrap"
+                        }}
+                    >
+
+                        <div>
+
+                            <h2
+                                style={{
+                                    margin:
+                                        "0 0 8px",
+                                    color:
+                                        "#247a32"
+                                }}
+                            >
+
+                                🌦️ IMD Farm Alerts
+
+                            </h2>
+
+
+                            <p
+                                style={{
+                                    margin:
+                                        "0",
+                                    color:
+                                        "#555"
+                                }}
+                            >
+
+                                Official India Meteorological
+                                Department district warning.
+
+                            </p>
+
+                        </div>
+
+
+                        <button
+
+                            onClick={() =>
+                                checkIMD(
+                                    JSON.parse(
+                                        localStorage.getItem(
+                                            "farmProfile"
+                                        ) || "{}"
+                                    ).district
+                                )
+                            }
+
+                            disabled={
+                                imdLoading
+                            }
+
+                        >
+
+                            {imdLoading
+
+                                ? "Checking..."
+
+                                : "🔄 Check IMD"
+
+                            }
+
+                        </button>
+
+                    </div>
+
+
+                    {/* MESSAGE */}
+
+                    <div
+                        style={{
+                            marginTop:
+                                "20px"
+                        }}
+                    >
+
+                        {imdWarning ? (
+
+                            <div
+                                style={{
+                                    padding:
+                                        "20px",
+                                    borderRadius:
+                                        "15px",
+                                    background:
+                                        imdWarning.colour ===
+                                        "Red"
+
+                                            ? "#ffe5e5"
+
+                                            : imdWarning.colour ===
+                                              "Orange"
+
+                                            ? "#fff0df"
+
+                                            : "#fffbdc"
+                                }}
+                            >
+
+                                <h3
+                                    style={{
+                                        marginTop:
+                                            0
+                                    }}
+                                >
+
+                                    {imdWarning.emoji}{" "}
+
+                                    IMD{" "}
+
+                                    {imdWarning.colour}{" "}
+                                    Warning
+
+                                </h3>
+
+
+                                <h3>
+
+                                    {imdWarning.name}
+
+                                </h3>
+
+
+                                <p>
+
+                                    <strong>
+                                        District:
+                                    </strong>{" "}
+
+                                    {imdWarning.district}
+
+                                </p>
+
+
+                                <p>
+
+                                    {imdWarning.advice}
+
+                                </p>
+
+
+                                <small>
+
+                                    Source: India
+                                    Meteorological Department
+
+                                </small>
+
+                            </div>
+
+                        ) : (
+
+                            <div
+                                style={{
+                                    padding:
+                                        "18px",
+                                    borderRadius:
+                                        "12px",
+                                    background:
+                                        "#eef9ee"
+                                }}
+                            >
+
+                                {imdMessage ||
+
+                                    "Detect your location to receive IMD alerts."
+
+                                }
+
+                            </div>
+
+                        )}
+
+                    </div>
+
+                </div>
+
+
+                {/* =========================================
+                    CROP SUGGESTIONS
+                ========================================= */}
 
                 <h2
                     style={{
-                        textAlign: "center",
-                        marginTop: "10px"
+                        textAlign:
+                            "center",
+                        marginTop:
+                            "40px"
                     }}
                 >
 
@@ -685,25 +1457,25 @@ function Home() {
                 </h2>
 
 
-                {/* CROP SUGGESTIONS */}
-
                 <div className="crop-suggestions">
 
                     {cropSuggestions.length === 0 ? (
 
                         <p>
-                            Select your soil type to see
-                            crop suggestions.
+
+                            Select your soil type
+                            to see crop suggestions.
+
                         </p>
 
                     ) : (
 
                         cropSuggestions.map(
-                            (crop, index) => (
+                            crop => (
 
                                 <div
                                     className="card"
-                                    key={index}
+                                    key={crop}
                                 >
 
                                     <h3>
@@ -722,70 +1494,9 @@ function Home() {
             </div>
 
 
-            {/* ================= FARMER SUPPORT ================= */}
-
-            <div className="page-container">
-
-                <h1>
-                    Farmer Support
-                </h1>
-
-                <p>
-                    Get information about crops,
-                    diseases and prevention methods.
-                </p>
-
-
-                <div className="cards">
-
-                    <div className="card">
-
-                        <h3>
-                            Disease Prevention
-                        </h3>
-
-                        <p>
-                            Learn how to protect crops
-                            from diseases using better
-                            farming practices.
-                        </p>
-
-                    </div>
-
-
-                    <div className="card">
-
-                        <h3>
-                            Crop Information
-                        </h3>
-
-                        <p>
-                            Get information about crop
-                            health, growth and maintenance.
-                        </p>
-
-                    </div>
-
-
-                    <div className="card">
-
-                        <h3>
-                            Smart Assistance
-                        </h3>
-
-                        <p>
-                            Use voice and text support
-                            for farming related questions.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {/* ================= QUICK FEATURES ================= */}
+            {/* =========================================
+                FEATURES
+            ========================================= */}
 
             <div className="page-container">
 
@@ -842,55 +1553,9 @@ function Home() {
             </div>
 
 
-            {/* ================= CONTACT ================= */}
-
-            <form
-                id="contactForm"
-                onSubmit={handleContactSubmit}
-            >
-
-                <input
-                    type="text"
-                    name="name"
-                    placeholder="Your Name"
-                    required
-                />
-
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="Your Email"
-                    required
-                />
-
-                <textarea
-                    name="message"
-                    placeholder="Your Message"
-                    required
-                />
-
-                <input
-                    type="text"
-                    name="_gotcha"
-                    style={{
-                        display: "none"
-                    }}
-                />
-
-                <button type="submit">
-                    Send Message
-                </button>
-
-                <div
-                    style={{
-                        marginTop: "15px"
-                    }}
-                />
-
-            </form>
-
-
-            {/* ================= FOOTER ================= */}
+            {/* =========================================
+                FOOTER
+            ========================================= */}
 
             <footer>
 
@@ -899,19 +1564,21 @@ function Home() {
                 </h3>
 
                 <p>
-                    Smart agriculture support platform
-                    for better crop health.
+                    Smart agriculture support
+                    platform for better crop health.
                 </p>
 
                 <p>
-                    © 2026 FasalRakshak.
-                    All rights reserved.
+                    IMD warning data is used
+                    for weather alerts.
                 </p>
 
             </footer>
 
         </>
+
     );
 }
+
 
 export default Home;

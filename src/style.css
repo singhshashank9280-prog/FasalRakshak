@@ -790,3 +790,71 @@ body.dark #captureCanvas {
     background: #444;
 
 }
+
+
+/* =========================================
+   NOTIFICATION BUTTON
+   ========================================= */
+
+.notification-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.notification-icon {
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+
+    font-size: 21px;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: all 0.2s ease;
+}
+
+.notification-icon:hover {
+    background: #eef7ee;
+    transform: scale(1.08);
+}
+
+.notification-icon.enabled {
+    background: #eef7ee;
+}
+
+.notification-icon:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.notification-message {
+    position: absolute;
+
+    top: 48px;
+    right: 0;
+
+    width: 220px;
+
+    padding: 10px 14px;
+
+    background: white;
+
+    border-radius: 8px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+
+    font-size: 13px;
+
+    color: #333;
+
+    z-index: 1000;
+}
