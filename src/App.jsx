@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+import Login from "./components/Login/Login";
+import AdminDashboard from "./Pages/AdminDashboard.jsx";
 import Home from "./Pages/home.jsx";
 import CropCalendar from "./Pages/CropCalendar.jsx";
 import Disease from "./Pages/Disease.jsx";
@@ -10,7 +12,8 @@ import Voice from "./components/Voice";
 import Language from "./Pages/Language";
 import About from "./Pages/About";
 import LanguageWidget from "./components/LanguageWidget";
-import AdminDashboard from "./Pages/AdminDashboard";
+
+
 
 function App() {
     return (
@@ -21,9 +24,20 @@ function App() {
                 {/* ==================================================
                     MAIN SCROLLABLE WEBSITE
                 ================================================== */}
-
+                {/* Login opens first */}
                 <Route
                     path="/"
+                    element={<Login />}
+                />
+
+                <Route
+                    path="/login"
+                    element={<Login />}
+                />
+
+                {/* Home */}
+                <Route
+                    path="/home"
                     element={<Home />}
                 />
 
@@ -75,8 +89,9 @@ function App() {
                     ADMIN
                 ================================================== */}
 
+                {/* Admin Dashboard */}
                 <Route
-                    path="/admin"
+                    path="/admin-dashboard"
                     element={<AdminDashboard />}
                 />
 

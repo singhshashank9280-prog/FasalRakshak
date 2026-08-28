@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./AdminDashboard.css";
+// import "./style.css";
 
 function AdminDashboard() {
     // ============================================================
@@ -142,8 +143,8 @@ function AdminDashboard() {
         reportFilter === "All"
             ? reports
             : reports.filter(
-                  (report) => report.status === reportFilter
-              );
+                (report) => report.status === reportFilter
+            );
 
     // ============================================================
     // HANDLERS
@@ -180,11 +181,10 @@ function AdminDashboard() {
 
     const broadcastAdvisory = () => {
         alert(
-            `Advisory broadcast started for ${advisory.region} via ${
-                Object.entries(advisory.channels)
-                    .filter(([, enabled]) => enabled)
-                    .map(([channel]) => channel.toUpperCase())
-                    .join(", ")
+            `Advisory broadcast started for ${advisory.region} via ${Object.entries(advisory.channels)
+                .filter(([, enabled]) => enabled)
+                .map(([channel]) => channel.toUpperCase())
+                .join(", ")
             }`
         );
     };
@@ -1399,44 +1399,44 @@ function AdminDashboard() {
                                         {report.status ===
                                             "Pending" && (
 
-                                            <div className="report-actions">
+                                                <div className="report-actions">
 
-                                                <button
-                                                    className="confirm-btn"
-                                                    onClick={() =>
-                                                        alert(
-                                                            "Report confirmed"
-                                                        )
-                                                    }
-                                                >
-                                                    ✓ Confirm
-                                                </button>
+                                                    <button
+                                                        className="confirm-btn"
+                                                        onClick={() =>
+                                                            alert(
+                                                                "Report confirmed"
+                                                            )
+                                                        }
+                                                    >
+                                                        ✓ Confirm
+                                                    </button>
 
-                                                <button
-                                                    className="reject-btn"
-                                                    onClick={() =>
-                                                        alert(
-                                                            "Report rejected"
-                                                        )
-                                                    }
-                                                >
-                                                    ✕ Reject
-                                                </button>
+                                                    <button
+                                                        className="reject-btn"
+                                                        onClick={() =>
+                                                            alert(
+                                                                "Report rejected"
+                                                            )
+                                                        }
+                                                    >
+                                                        ✕ Reject
+                                                    </button>
 
-                                                <button
-                                                    className="inspect-btn"
-                                                    onClick={() =>
-                                                        alert(
-                                                            "Field inspection requested"
-                                                        )
-                                                    }
-                                                >
-                                                    ⚠ Field Inspection
-                                                </button>
+                                                    <button
+                                                        className="inspect-btn"
+                                                        onClick={() =>
+                                                            alert(
+                                                                "Field inspection requested"
+                                                            )
+                                                        }
+                                                    >
+                                                        ⚠ Field Inspection
+                                                    </button>
 
-                                            </div>
+                                                </div>
 
-                                        )}
+                                            )}
 
                                     </div>
 
