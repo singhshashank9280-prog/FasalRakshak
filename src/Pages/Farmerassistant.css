@@ -1,0 +1,1066 @@
+/* ============================================================
+   FASALRAKSHAK — FARMER ASSISTANT
+   Farmer-friendly, clean and responsive UI.
+   Built on the same Field & Harvest tokens as the rest of the
+   app (--primary leaf green, --accent wheat gold, --soil
+   earth brown) — see fasalrakshak.css :root for definitions.
+   This file only styles the Farmer Assistant page; it does
+   not redefine .fa-hero anywhere else in the app.
+   ============================================================ */
+
+.farmer-assistant-page {
+    width: min(1100px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 40px 0 60px;
+}
+
+/* ============================================================
+   HERO
+   Plain, centered, text-first — farmers land here to ask a
+   question, not to admire a hero graphic. The wheat accent
+   marks the emoji so it reads as the page's one warm touch.
+   ============================================================ */
+
+.fa-hero {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.fa-hero h1 {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--soil);
+}
+
+.fa-hero p {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 1.08rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+/* ============================================================
+   CARD BASE
+   ============================================================ */
+
+.farmer-assistant-page .card {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+    padding: 25px;
+}
+
+/* ============================================================
+   LANGUAGE CARD
+   ============================================================ */
+
+.fa-language-card {
+    margin-bottom: 20px;
+}
+
+.fa-language-card h2 {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.fa-card-subtext {
+    margin: 0 0 18px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* Large farmer-friendly select */
+
+.fa-language-select {
+    width: 100%;
+    height: 58px;
+    padding: 0 18px;
+
+    border: 2px solid var(--border);
+    border-radius: 12px;
+
+    background: var(--surface-soft);
+    color: var(--text);
+
+    font-size: 1.1rem;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.fa-language-select:hover {
+    border-color: var(--accent);
+}
+
+.fa-language-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+.fa-language-select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   QUESTION CARD
+   ============================================================ */
+
+.fa-question-card {
+    margin-bottom: 20px;
+}
+
+.fa-question-card h2 {
+    margin: 0 0 15px;
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* ============================================================
+   QUESTION TEXTAREA
+   ============================================================ */
+
+.fa-question-textarea {
+    display: block;
+    width: 100%;
+    min-height: 150px;
+
+    box-sizing: border-box;
+
+    padding: 18px;
+
+    border: 2px solid var(--border);
+    border-radius: 14px;
+
+    background: var(--surface-soft);
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 1.05rem;
+    line-height: 1.6;
+
+    resize: vertical;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.fa-question-textarea::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.8;
+}
+
+.fa-question-textarea:hover {
+    border-color: var(--accent);
+}
+
+.fa-question-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+.fa-question-textarea:disabled {
+    opacity: 0.6;
+}
+
+/* ============================================================
+   ACTION BUTTONS
+   ============================================================ */
+
+.fa-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+
+    margin-top: 16px;
+}
+
+.fa-btn {
+    min-height: 56px;
+
+    border: none;
+    border-radius: 12px;
+
+    padding: 12px 20px;
+
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.fa-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.fa-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.fa-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Primary — the confident "ask" action stays leaf green,
+   matching every other primary action in the app. */
+
+.fa-btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+
+    box-shadow: var(--shadow-sm);
+}
+
+.fa-btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+    box-shadow: var(--shadow-md);
+}
+
+/* Secondary — voice / speak actions get a warm wheat tint so
+   they read as a distinct, inviting mode rather than a
+   deemphasized green ghost button. */
+
+.fa-btn-secondary {
+    background: var(--accent-light);
+    color: var(--soil);
+
+    border: 1px solid transparent;
+}
+
+.fa-btn-secondary:hover:not(:disabled) {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ============================================================
+   LISTENING / TRANSCRIPT
+   ============================================================ */
+
+.fa-status-card {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.fa-status-title {
+    margin: 0 0 8px;
+
+    font-size: 1.1rem;
+    font-weight: 700;
+
+    color: var(--text);
+}
+
+.fa-status-subtext {
+    margin: 0;
+
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.fa-status-listening {
+    border: 2px solid var(--accent) !important;
+    background: var(--accent-light) !important;
+}
+
+/* Animated microphone indicator — a warm wheat pulse rather
+   than green, so "listening" reads distinctly from "success". */
+
+.fa-status-listening::before {
+    content: "";
+
+    display: inline-block;
+
+    width: 12px;
+    height: 12px;
+
+    margin-right: 8px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+    vertical-align: middle;
+
+    animation: fa-pulse 1.2s infinite;
+}
+
+@keyframes fa-pulse {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.8);
+        opacity: 0.4;
+    }
+}
+
+/* ============================================================
+   ERROR
+   ============================================================ */
+
+.fa-error-card {
+    margin-bottom: 20px;
+
+    background: #fbe9e5 !important;
+    border: 1px solid #d98b78 !important;
+}
+
+.fa-error-title {
+    margin: 0 0 8px;
+
+    color: #96311f;
+    font-weight: 700;
+}
+
+.fa-error-subtext {
+    margin: 0;
+
+    color: #7a3520;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   AI RESPONSE
+   ============================================================ */
+
+.fa-response-card {
+    margin-bottom: 30px;
+
+    border: 2px solid var(--primary) !important;
+
+    background: var(--surface) !important;
+}
+
+.fa-response-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 18px;
+}
+
+.fa-response-header h2 {
+    margin: 0;
+
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.fa-response-badge {
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    background: var(--accent-light);
+    color: var(--soil);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.fa-response-text {
+    margin: 0 0 20px;
+
+    color: var(--text);
+
+    font-size: 1.05rem;
+    line-height: 1.75;
+
+    white-space: pre-wrap;
+}
+
+/* ============================================================
+   TOPICS
+   ============================================================ */
+
+.fa-topics-section {
+    margin-top: 20px;
+}
+
+.fa-topics-section > h2 {
+    margin: 0 0 18px;
+
+    text-align: center;
+
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.fa-topics-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+/* Topic card */
+
+.fa-topic-card {
+    text-align: center;
+
+    padding: 24px 18px !important;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.fa-topic-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.fa-topic-icon {
+    width: 60px;
+    height: 60px;
+
+    margin: 0 auto 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--primary-light);
+
+    font-size: 1.8rem;
+}
+
+.fa-topic-card h3 {
+    margin: 0 0 8px;
+
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.fa-topic-card p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    .farmer-assistant-page {
+        width: min(100% - 24px, 700px);
+        padding: 25px 0 45px;
+    }
+
+    .fa-hero h1 {
+        font-size: 2rem;
+    }
+
+    .fa-hero p {
+        font-size: 1rem;
+    }
+
+    .farmer-assistant-page .card {
+        padding: 20px;
+    }
+
+    .fa-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .fa-btn {
+        width: 100%;
+    }
+
+    .fa-topics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ============================================================
+   SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    .farmer-assistant-page {
+        width: calc(100% - 20px);
+        padding-top: 20px;
+    }
+
+    .fa-hero h1 {
+        font-size: 1.7rem;
+    }
+
+    .fa-hero p {
+        font-size: 0.95rem;
+    }
+
+    .farmer-assistant-page .card {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .fa-language-select {
+        height: 54px;
+        font-size: 1rem;
+    }
+
+    .fa-question-textarea {
+        min-height: 130px;
+        font-size: 1rem;
+    }
+
+    .fa-response-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .fa-response-text {
+        font-size: 1rem;
+        line-height: 1.65;
+    }
+
+    .fa-topics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fa-topic-card {
+        padding: 20px !important;
+    }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fa-status-listening::before {
+        animation: none;
+    }
+
+    .fa-btn,
+    .fa-topic-card {
+        transition: none;
+    }
+}
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+
+body.dark .fa-hero h1 {
+    color: #f3efe0;
+}
+
+body.dark .fa-error-card {
+    background: rgba(217, 108, 76, 0.14) !important;
+    border-color: #c96a4e !important;
+}
+
+body.dark .fa-error-title {
+    color: #f0a89c;
+}
+
+body.dark .fa-error-subtext {
+    color: #f0c4ba;
+}
+
+body.dark .fa-status-listening {
+    border-color: #d9a441 !important;
+    background: #2a2415 !important;
+}
+
+body.dark .fa-response-card {
+    border-color: var(--primary) !important;
+}
+
+body.dark .fa-response-badge {
+    background: #34301c;
+    color: #e8c877;
+}
+
+body.dark .fa-topic-icon {
+    background: var(--primary-light);
+}
+
+.fa-stop-speaking {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.fa-stop-speaking:hover {
+    background: var(--surface-soft);
+}
+
+body.dark .fa-stop-speaking {
+    border-color: var(--accent);
+    background: #23301f;
+}
+
+body.dark .fa-stop-speaking:hover {
+    background: var(--surface-soft);
+}
+
+/* ============================================================
+   GEMINI RESPONSE MARKDOWN
+   ============================================================ */
+
+.fa-response-content {
+    color: var(--text);
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+
+/* Paragraph */
+
+.fa-md-paragraph {
+    margin: 0 0 0.9rem;
+    color: var(--text);
+}
+
+/* Markdown headings */
+
+.fa-md-heading {
+    color: var(--text);
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 1.4rem 0 0.7rem;
+    line-height: 1.4;
+}
+
+/* First heading shouldn't have huge top spacing */
+
+.fa-response-content .fa-md-heading:first-child {
+    margin-top: 0;
+}
+
+/* Space between markdown blocks */
+
+.fa-md-space {
+    height: 0.25rem;
+}
+
+/* Horizontal divider */
+
+.fa-md-divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 1.25rem 0;
+}
+
+/* Bullet — wheat gold marker keeps list markers distinct from
+   body text without relying on default browser bullets. */
+
+.fa-md-bullet {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin: 0.45rem 0;
+    padding-left: 0.25rem;
+}
+
+.fa-md-bullet-icon {
+    color: var(--accent);
+    font-size: 1.25rem;
+    line-height: 1.45;
+    flex-shrink: 0;
+}
+
+/* Numbered list */
+
+.fa-md-numbered {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin: 0.65rem 0;
+}
+
+.fa-md-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 1.7rem;
+    height: 1.7rem;
+
+    border-radius: 50%;
+
+    background: var(--primary-light);
+    color: var(--primary-dark);
+
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    flex-shrink: 0;
+}
+
+body.dark .fa-md-number {
+    background: var(--primary-light);
+    color: #cfe0a8;
+}
+
+/* Bold text */
+
+.fa-response-content strong {
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* Italic text */
+
+.fa-response-content em {
+    font-style: italic;
+}
+
+/* Response action area */
+
+.fa-response-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+/* Better response readability on mobile */
+
+@media (max-width: 640px) {
+
+    .fa-response-content {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .fa-md-heading {
+        font-size: 1.05rem;
+    }
+
+    .fa-md-bullet {
+        gap: 0.5rem;
+    }
+}
+/* ============================================================
+   FARMER ASSISTANT HERO
+============================================================ */
+
+.fa-hero {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+
+    box-sizing: border-box;
+}
+
+
+/* Inner hero content */
+
+.fa-hero-content {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 70px 40px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 60px;
+}
+
+
+/* Hero text */
+
+.fa-hero-text {
+    flex: 1;
+    max-width: 680px;
+}
+
+
+.fa-hero-badge {
+    display: inline-block;
+
+    margin-bottom: 18px;
+    padding: 8px 15px;
+
+    border-radius: 20px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+.fa-hero-text h1 {
+    margin: 0 0 18px;
+
+    font-size: 48px;
+    line-height: 1.15;
+}
+
+
+.fa-hero-text h1 span {
+    display: block;
+}
+
+
+.fa-hero-text p {
+    max-width: 620px;
+
+    margin-bottom: 30px;
+
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+
+/* Hero feature row */
+
+.fa-hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+.fa-hero-feature {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px 15px;
+
+    border-radius: 12px;
+}
+
+
+.fa-hero-feature > span {
+    font-size: 23px;
+}
+
+
+.fa-hero-feature strong,
+.fa-hero-feature small {
+    display: block;
+}
+
+
+.fa-hero-feature strong {
+    font-size: 14px;
+}
+
+
+.fa-hero-feature small {
+    margin-top: 3px;
+
+    font-size: 12px;
+}
+
+
+/* Hero visual */
+
+.fa-hero-visual {
+    position: relative;
+
+    width: 300px;
+    height: 300px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.fa-hero-circle {
+    width: 210px;
+    height: 210px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 90px;
+}
+
+
+/* Floating icons */
+
+.fa-hero-floating {
+    position: absolute;
+
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    font-size: 24px;
+}
+
+
+.fa-float-1 {
+    top: 20px;
+    right: 25px;
+}
+
+
+.fa-float-2 {
+    bottom: 30px;
+    left: 15px;
+}
+
+
+.fa-float-3 {
+    top: 105px;
+    right: -5px;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 900px) {
+
+    .fa-hero-content {
+        flex-direction: column;
+        text-align: center;
+
+        padding: 55px 25px;
+    }
+
+
+    .fa-hero-text {
+        max-width: 700px;
+    }
+
+
+    .fa-hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+
+    .fa-hero-features {
+        justify-content: center;
+    }
+
+
+    .fa-hero-visual {
+        width: 250px;
+        height: 250px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .fa-hero-content {
+        padding: 45px 20px;
+    }
+
+
+    .fa-hero-text h1 {
+        font-size: 36px;
+    }
+
+
+    .fa-hero-text p {
+        font-size: 15px;
+    }
+
+
+    .fa-hero-features {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+
+    .fa-hero-feature {
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+
+    .fa-hero-visual {
+        width: 210px;
+        height: 210px;
+    }
+
+
+    .fa-hero-circle {
+        width: 150px;
+        height: 150px;
+
+        font-size: 65px;
+    }
+
+}

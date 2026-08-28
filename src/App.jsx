@@ -5,6 +5,7 @@ import CropCalendar from "./Pages/CropCalendar.jsx";
 import Disease from "./Pages/Disease.jsx";
 import History from "./Pages/history";
 import Camera from "./Pages/camera";
+import FarmerAssistant from "./Pages/Farmerassistant.jsx";
 import Voice from "./components/Voice";
 import Language from "./Pages/Language";
 import About from "./Pages/About";
@@ -17,10 +18,19 @@ function App() {
 
             <Routes>
 
+                {/* ==================================================
+                    MAIN SCROLLABLE WEBSITE
+                ================================================== */}
+
                 <Route
                     path="/"
                     element={<Home />}
                 />
+
+                {/* ==================================================
+                    INDIVIDUAL PAGES
+                    Keep these so direct URLs still work.
+                ================================================== */}
 
                 <Route
                     path="/disease"
@@ -42,7 +52,7 @@ function App() {
                     element={<Camera />}
                 />
 
-                <Route
+                {/* <Route
                     path="/voice"
                     element={<Voice />}
                 />
@@ -50,12 +60,21 @@ function App() {
                 <Route
                     path="/language"
                     element={<Language />}
+                /> */}
+                <Route
+                    path="/assistant"
+                    element={<FarmerAssistant />}
                 />
 
                 <Route
                     path="/about"
                     element={<About />}
                 />
+
+                {/* ==================================================
+                    ADMIN
+                ================================================== */}
+
                 <Route
                     path="/admin"
                     element={<AdminDashboard />}
@@ -63,6 +82,7 @@ function App() {
 
             </Routes>
 
+            {/* Global language widget */}
             <LanguageWidget />
 
         </BrowserRouter>

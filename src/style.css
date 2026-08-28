@@ -1,594 +1,1216 @@
-/* ==========================
-   RESET & GLOBAL
-========================== */
+/* =========================================================
+   FASALRAKSHAK — FIELD & HARVEST UI
+   A design grounded in the actual materials of the farm:
+   turned soil, ripening wheat, monsoon-washed leaves, and
+   the dawn light farmers work by. Warm paper surfaces, one
+   confident gold accent, slow organic motion — nothing that
+   reads as a generic "agri-tech SaaS" green screen.
+   ========================================================= */
+
+/* ---------- GOOGLE FONTS ----------
+   Fraunces: a soft-edged variable serif with real warmth —
+   carries the "grown, not manufactured" personality in
+   headlines. Manrope: a clean, rounded geometric sans built
+   for legibility on small screens in bright sunlight — the
+   body workhorse. */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+
+/* =========================================================
+   ROOT
+   ========================================================= */
+
+:root {
+    /* ---- Field & Harvest palette ---- */
+    --primary: #3c6e47;            /* deep leaf green */
+    --primary-dark: #28492e;       /* shadow green */
+    --primary-light: #dce9d6;      /* soft leaf tint */
+
+    --accent: #d9a441;             /* ripe wheat / turmeric gold — the signature color */
+    --accent-light: #f7ecd3;       /* pale wheat tint */
+
+    --soil: #4a3b2a;               /* deep earth brown */
+    --soil-light: #a98f6e;         /* dry soil tan */
+
+    --background: #f3efe4;         /* warm husk paper, not sterile white */
+    --surface: #fffdf8;
+    --surface-soft: #f8f3e6;
+
+    --text: #2b2416;
+    --text-secondary: #5f5946;
+    --text-muted: #8b8471;
+
+    --border: #e6dcc3;
+
+    --shadow-sm:
+        0 2px 10px rgba(74, 59, 42, 0.07);
+
+    --shadow-md:
+        0 12px 32px rgba(74, 59, 42, 0.12);
+
+    --shadow-lg:
+        0 24px 60px rgba(40, 73, 46, 0.16);
+
+    --radius-sm: 10px;
+    --radius-md: 18px;
+    --radius-lg: 26px;
+
+    --transition: 0.25s ease;
+
+    /* type roles */
+    --font-display: "Fraunces", "Georgia", serif;
+    --font-body: "Manrope", sans-serif;
+}
+
+
+/* =========================================================
+   GLOBAL RESET
+   ========================================================= */
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-    font-family: "Poppins", Arial, sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
 
 body {
-    background: #f4f8f2;
-    color: #333;
-}
-
-
-/* ==========================
-   HEADER & NAVBAR
-========================== */
-
-header {
-    background: white;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 70px;
-}
-
-
-.logo {
-    font-size: 28px;
-    font-weight: 700;
-    color: #2e7d32;
-}
-
-
-.nav-links {
-    display: flex;
-    gap: 25px;
-}
-
-
-.nav-links a {
-
-    text-decoration: none;
-    color: #333;
-    font-size: 16px;
-    font-weight: 500;
-
-    transition: 0.3s;
-}
-
-
-.nav-links a:hover {
-    color: #2e7d32;
-}
-
-
-
-/* ==========================
-   HOME HERO SECTION
-========================== */
-
-
-.hero {
-
-    min-height: 80vh;
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
-    align-items: center;
-
-    text-align: center;
-
-    padding: 40px;
-
-}
-
-
-
-.hero h1 {
-
-    font-size: 50px;
-
-    color: #1b5e20;
-
-    margin-bottom: 20px;
-
-}
-
-
-
-.hero p {
-
-    font-size: 20px;
-
-    max-width: 750px;
-
-    line-height: 1.7;
-
-    color: #555;
-
-    margin-bottom: 35px;
-
-}
-
-
-
-
-
-/* ==========================
-   BUTTON DESIGN
-========================== */
-
-
-button,
-.btn {
-
-
-    display: inline-block;
-
-    background: #2e7d32;
-
-    color: white;
-
-    border: none;
-
-    padding: 14px 30px;
-
-    border-radius: 30px;
-
-    cursor: pointer;
-
-    font-size: 16px;
-
-    text-decoration: none;
-
-    transition: 0.3s;
-
-}
-
-
-button:hover,
-.btn:hover {
-
-    background: #1b5e20;
-
-    transform: translateY(-3px);
-
-}
-
-
-
-
-/* ==========================
-   PAGE SECTIONS
-========================== */
-
-
-.page-container {
-
-
-    width: 85%;
-
-    max-width: 1100px;
-
-    margin: 50px auto;
-
-
-    background: white;
-
-
-    padding: 40px;
-
-
-    border-radius: 20px;
-
-
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.08);
-
-
-}
-
-
-
-.page-container h1 {
-
-
-    text-align: center;
-
-    color: #2e7d32;
-
-    margin-bottom: 20px;
-
-}
-
-
-
-.page-container p {
-
-    text-align: center;
-
+    font-family: var(--font-body);
+    background: var(--background);
+    color: var(--text);
     line-height: 1.6;
 
-    margin-bottom: 25px;
+    background-image:
+        radial-gradient(circle at 12% 8%, rgba(217, 164, 65, 0.05), transparent 32%),
+        radial-gradient(circle at 88% 92%, rgba(60, 110, 71, 0.06), transparent 34%);
 
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
 }
 
-
-
-
-
-/* ==========================
-   INPUTS
-========================== */
-
-
-input[type="file"],
+button,
 input,
 textarea,
 select {
+    font-family: inherit;
+}
 
+button,
+select,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
 
-    display: block;
+a {
+    color: inherit;
+}
 
-    width: 80%;
-
-    margin: 15px auto;
-
-
-    padding: 14px;
-
-
-    border-radius: 10px;
-
-
-    border: 1px solid #ccc;
-
-
-    font-size: 16px;
-
-
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 
 
+/* =========================================================
+   NAVBAR
+   ========================================================= */
 
-textarea {
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 
-    height: 120px;
+    background: rgba(255, 253, 248, 0.9);
 
-    resize: none;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 
+    border-bottom: 1px solid rgba(74, 59, 42, 0.08);
 }
 
+nav {
+    width: min(1400px, 94%);
+    margin: auto;
 
-
-
-
-/* ==========================
-   CAMERA
-========================== */
-
-
-video,
-canvas {
-
-
-    display: block;
-
-    margin: 20px auto;
-
-
-    width: 320px;
-
-    height: 240px;
-
-
-    border-radius: 15px;
-
-
-    border: 3px solid #2e7d32;
-
-
-}
-
-/* ==========================
-   LIVE CAMERA DESIGN
-========================== */
-
-
-.camera-box {
+    min-height: 74px;
 
     display: flex;
-
-    justify-content: center;
-
-    margin: 30px 0;
-
-}
-
-
-
-#cameraView {
-
-    width: 500px;
-
-    height: 350px;
-
-    object-fit: cover;
-
-    border-radius: 20px;
-
-    border: 4px solid #2e7d32;
-
-    background: black;
-
-}
-
-
-
-
-.camera-buttons {
-
-    display: flex;
-
-    justify-content: center;
-
-    gap: 20px;
-
-    margin: 25px 0;
-
-}
-
-
-
-
-#captureCanvas {
-
-
-    display: block;
-
-    margin: 25px auto;
-
-
-    width: 500px;
-
-    height: 350px;
-
-
-    border-radius: 20px;
-
-
-    border: 3px solid #81c784;
-
-
-    background: #eee;
-
-}
-
-
-
-
-/* ==========================
-   CARDS
-========================== */
-
-
-.cards {
-
-
-    display: flex;
-
-    justify-content: center;
+    align-items: center;
+    justify-content: space-between;
 
     gap: 30px;
+}
 
+.logo {
+    font-family: var(--font-display);
+
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-optical-sizing: auto;
+
+    color: var(--primary-dark);
+
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 4px;
     flex-wrap: wrap;
-
 }
 
+.nav-links a {
+    position: relative;
 
+    padding: 9px 13px;
 
-.card {
+    text-decoration: none;
 
+    color: var(--text-secondary);
 
-    background: #ffffff;
-
-
-    width: 280px;
-
-
-    padding: 30px;
-
-
-    border-radius: 15px;
-
-
-    text-align: center;
-
-
-    box-shadow:
-        0 5px 20px rgba(0, 0, 0, 0.1);
-
-
-    transition: 0.3s;
-
-
-}
-
-
-
-.card:hover {
-
-
-    transform: translateY(-8px);
-
-
-}
-
-
-
-.card h3 {
-
-    color: #2e7d32;
-
-    margin-bottom: 15px;
-
-}
-
-
-
-
-
-/* ==========================
-   RESULT / POPUP
-========================== */
-
-
-#result,
-#answer,
-#voiceText {
-
-
-    margin-top: 20px;
-
-    padding: 15px;
-
-    background: #e8f5e9;
+    font-size: 0.9rem;
+    font-weight: 600;
 
     border-radius: 10px;
 
-    text-align: center;
+    transition:
+        color var(--transition),
+        background var(--transition);
+}
 
+.nav-links a:hover {
+    color: var(--primary-dark);
+    background: var(--primary-light);
 }
 
 
+/* =========================================================
+   HERO (legacy simple hero — still used where .fa-hero
+   full-featured hero below is not present)
+   ========================================================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+
+    width: min(1400px, 94%);
+    min-height: 480px;
+
+    margin: 32px auto 0;
+
+    padding: 90px 8%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    border-radius: 34px;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(217, 164, 65, 0.22),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 70% 100%,
+            rgba(60, 110, 71, 0.16),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #eef2e2 0%,
+            #f8f5ea 55%,
+            #ede4cd 100%
+        );
+
+    box-shadow: var(--shadow-lg);
+}
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    right: -100px;
+    bottom: -130px;
+
+    border-radius: 50%;
+
+    background: rgba(60, 110, 71, 0.1);
+}
+
+.hero::after {
+    content: "🌾";
+
+    position: absolute;
+
+    right: 9%;
+    bottom: 35px;
+
+    font-size: 8rem;
+
+    opacity: 0.18;
+
+    transform: rotate(-10deg);
+}
+
+.hero h1 {
+    position: relative;
+    z-index: 2;
+
+    max-width: 800px;
+
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    line-height: 1.08;
+
+    letter-spacing: -1.5px;
+
+    color: var(--soil);
+
+    margin-bottom: 22px;
+}
+
+.hero p {
+    position: relative;
+    z-index: 2;
+
+    max-width: 680px;
+
+    font-size: 1.1rem;
+
+    color: var(--text-secondary);
+
+    margin-bottom: 32px;
+}
 
 
+/* =========================================================
+   BUTTONS
+   ========================================================= */
 
-/* ==========================
-   FOOTER
-========================== */
+.btn,
+button {
+    border: none;
 
+    cursor: pointer;
 
-footer {
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
 
+.btn {
+    width: fit-content;
 
-    background: #1b5e20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
+    padding: 13px 22px;
+
+    border-radius: 12px;
+
+    background: var(--primary);
     color: white;
 
+    font-weight: 700;
 
-    text-align: center;
+    text-decoration: none;
 
+    box-shadow:
+        0 8px 18px rgba(40, 73, 46, 0.22);
+}
 
-    padding: 30px;
+.btn:hover {
+    background: var(--primary-dark);
 
+    transform: translateY(-2px);
 
-    margin-top: 60px;
+    box-shadow:
+        0 12px 26px rgba(40, 73, 46, 0.3);
+}
 
+button {
+    padding: 12px 18px;
 
+    border-radius: 11px;
+
+    background: var(--primary);
+    color: white;
+
+    font-weight: 700;
+}
+
+button:hover:not(:disabled) {
+    background: var(--primary-dark);
+
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
 }
 
 
-footer h3 {
+/* =========================================================
+   MAIN PAGE SECTIONS
+   ========================================================= */
 
-    font-size: 25px;
+.page-container {
+    width: min(1200px, 92%);
+
+    margin: 90px auto;
+
+    scroll-margin-top: 100px;
+}
+
+.page-container > h1 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+
+    letter-spacing: -0.5px;
+
+    color: var(--text);
 
     margin-bottom: 10px;
+}
 
+.page-container > h1::first-letter {
+    color: var(--accent);
+}
+
+.page-container > p {
+    max-width: 720px;
+
+    color: var(--text-secondary);
+
+    margin-bottom: 32px;
+
+    font-size: 1rem;
 }
 
 
+/* =========================================================
+   FARM PROFILE
+   ========================================================= */
 
+#farm-profile {
+    position: relative;
 
-/* ==========================
-   FARM CONTEXT SECTION
-========================== */
+    padding: 45px;
 
-.farm-context {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-    margin: 25px 0;
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-md);
 }
 
-.farm-card {
-    background: #f4f8f2;
-    border: 1px solid #dfeee0;
-    border-radius: 15px;
-    padding: 20px;
-    text-align: center;
+#farm-profile::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 6px;
+
+    border-radius: 26px 26px 0 0;
+
+    /* plowed-row stripe rather than a flat gradient bar */
+    background: repeating-linear-gradient(
+        90deg,
+        var(--primary) 0px,
+        var(--primary) 22px,
+        var(--accent) 22px,
+        var(--accent) 30px
+    );
 }
 
-.farm-card h4 {
-    color: #2e7d32;
-    margin-bottom: 10px;
-    font-size: 15px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+#farm-profile > h1 {
+    margin-top: 5px;
 }
 
-.farm-card .farm-value {
-    font-size: 22px;
-    font-weight: 600;
-    margin-bottom: 6px;
-}
 
-.farm-card .farm-sub {
-    font-size: 13px;
-    color: #666;
-}
+/* =========================================================
+   FARM ACTIONS
+   ========================================================= */
 
 .farm-actions {
     display: flex;
+    justify-content: flex-start;
+
+    margin: 25px 0;
+}
+
+.farm-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* =========================================================
+   FARM CONTEXT
+   ========================================================= */
+
+.farm-context {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-bottom: 40px;
+}
+
+.farm-card {
+    min-height: 145px;
+
+    padding: 22px;
+
+    display: flex;
+    flex-direction: column;
     justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin: 20px 0;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--surface-soft),
+            var(--surface)
+        );
+
+    border: 1px solid var(--border);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.farm-card:hover {
+    transform: translateY(-4px);
+
+    border-color: rgba(217, 164, 65, 0.4);
+
+    box-shadow: var(--shadow-md);
+}
+
+.farm-card h4 {
+    font-size: 0.82rem;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.8px;
+
+    color: var(--text-muted);
+
+    margin-bottom: 8px;
+}
+
+.farm-value {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+
+    font-size: 1.3rem;
+
+    font-weight: 600;
+
+    color: var(--text);
+
+    word-break: break-word;
+}
+
+.farm-sub {
+    margin-top: 4px;
+
+    font-size: 0.82rem;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================================
+   SOIL SELECT
+   ========================================================= */
+
+.farm-card select {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    margin-top: 5px;
+
+    border-radius: 11px;
+
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    outline: none;
+
+    cursor: pointer;
+
+    font-size: 0.92rem;
+}
+
+.farm-card select:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(60, 110, 71, 0.15);
+}
+
+
+/* =========================================================
+   CROP SUGGESTIONS
+   ========================================================= */
+
+#farm-profile > h2 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+
+    color: var(--text);
+
+    font-size: 1.25rem;
 }
 
 .crop-suggestions {
-    display: flex;
-    justify-content: center;
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
     gap: 15px;
-    flex-wrap: wrap;
+
     margin-top: 20px;
 }
 
-.crop-chip {
-    background: #e8f5e9;
-    border: 1px solid #a5d6a7;
-    color: #1b5e20;
-    padding: 10px 18px;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 500;
+.crop-suggestions .card {
+    min-height: 110px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 20px;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--accent-light),
+            #ffffff
+        );
+
+    border: 1px solid #ecdfb9;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
 }
 
-.farm-summary-banner {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.crop-suggestions .card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: var(--shadow-md);
+}
+
+.crop-suggestions .card h3 {
+    color: var(--primary-dark);
+
+    font-size: 1rem;
+}
+
+
+/* =========================================================
+   FEATURE SECTIONS
+   ========================================================= */
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
     gap: 20px;
-    flex-wrap: wrap;
-    background: #e8f5e9;
-    border: 1px solid #a5d6a7;
-    border-radius: 15px;
-    padding: 15px 20px;
-    margin-bottom: 25px;
-    font-size: 14px;
+}
+
+.card {
+    padding: 28px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: var(--shadow-md);
+
+    border-color:
+        rgba(217, 164, 65, 0.35);
+}
+
+.card h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+
+    font-size: 1.1rem;
+
+    color: var(--text);
+
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--text-secondary);
+
+    font-size: 0.92rem;
+
+    margin-bottom: 20px;
+}
+
+.card .btn {
+    margin-top: auto;
+}
+
+
+/* =========================================================
+   SECTION ACCENTS
+   Each feature gets a distinct point on the field→harvest
+   gradient, so sections read as related but individually
+   placed — like different plots in the same farm.
+   ========================================================= */
+
+#disease .card:first-child {
+    border-top: 4px solid #4c7a4a;
+}
+
+#camera .card:first-child {
+    border-top: 4px solid #5f8f57;
+}
+
+#voice .card:first-child {
+    border-top: 4px solid #cf9a3c;
+}
+
+#crop-calendar .card:first-child {
+    border-top: 4px solid #7fa85c;
+}
+
+#language .card:first-child {
+    border-top: 4px solid #d9a441;
+}
+
+#history .card:first-child {
+    border-top: 4px solid #3c6e47;
+}
+
+#farmer-support .card:first-child {
+    border-top: 4px solid #28492e;
+}
+
+#about .card:first-child {
+    border-top: 4px solid #a9762c;
+}
+
+
+/* =========================================================
+   FARMER SUPPORT
+   ========================================================= */
+
+#farmer-support {
+    padding: 55px;
+
+    border-radius: var(--radius-lg);
+
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(217, 164, 65, 0.14),
+            transparent 32%
+        ),
+        var(--surface);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow-md);
+}
+
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+
+#about {
+    text-align: center;
+}
+
+#about > p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#about .cards {
+    text-align: left;
+}
+
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+
+#contact {
+    max-width: 850px;
+
+    padding: 45px;
+
+    border-radius: var(--radius-lg);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow-md);
+}
+
+#contact form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+#contact input,
+#contact textarea {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    border-radius: 11px;
+
+    border: 1px solid var(--border);
+
+    background: var(--surface-soft);
+
+    color: var(--text);
+
+    font-size: 0.95rem;
+
+    outline: none;
+
+    transition:
+        border var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+#contact textarea {
+    min-height: 150px;
+
+    resize: vertical;
+}
+
+#contact input:focus,
+#contact textarea:focus {
+    border-color: var(--primary);
+
+    background: var(--surface);
+
+    box-shadow:
+        0 0 0 3px rgba(60, 110, 71, 0.12);
+}
+
+#contact button {
+    align-self: flex-start;
+
+    padding: 13px 25px;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    margin-top: 100px;
+
+    padding: 55px 20px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--soil),
+            var(--primary-dark)
+        );
+
+    color: white;
+}
+
+footer h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+
+    font-size: 1.5rem;
+
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: rgba(255, 255, 255, 0.72);
+
+    font-size: 0.88rem;
+
+    margin-top: 7px;
+}
+
+
+/* =========================================================
+   FLOATING DARK MODE BUTTON
+   ========================================================= */
+
+#themeToggle {
+    display: flex !important;
+
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    z-index: 2000;
+
+    width: 48px;
+    height: 48px;
+
+    padding: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--surface);
+
+    color: var(--soil);
+
+    border: 1px solid var(--border);
+
+    box-shadow:
+        0 8px 25px rgba(74, 59, 42, 0.18);
+
+    font-size: 1.1rem;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+#themeToggle:hover {
+    transform: translateY(-4px) rotate(8deg);
+
+    background: var(--accent);
+
+    color: var(--soil);
+}
+
+
+/* =========================================================
+   DARK MODE
+   A night-field palette: deep mossy soil rather than
+   neutral charcoal, with the wheat accent warmed slightly
+   so it still reads as gold under low light.
+   ========================================================= */
+
+body.dark {
+    --background: #12160f;
+
+    --surface: #1a1f15;
+
+    --surface-soft: #20261a;
+
+    --text: #f1efe4;
+
+    --text-secondary: #b7b49f;
+
+    --text-muted: #8a8770;
+
+    --border: #303526;
+
+    --primary-light: #23301f;
+
+    --accent-light: #34301c;
+
+    --shadow-sm:
+        0 2px 8px rgba(0, 0, 0, 0.28);
+
+    --shadow-md:
+        0 10px 30px rgba(0, 0, 0, 0.35);
+
+    --shadow-lg:
+        0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+
+/* ---------- DARK NAVBAR ---------- */
+
+body.dark header {
+    background: rgba(18, 22, 15, 0.9);
+
+    border-bottom-color:
+        rgba(217, 164, 65, 0.12);
+}
+
+body.dark .nav-links a {
+    color: #b9c2ab;
+}
+
+body.dark .nav-links a:hover {
+    color: #e8c877;
+
+    background: #23301f;
+}
+
+body.dark .logo {
+    color: #d9a441;
+}
+
+
+/* ---------- DARK HERO ---------- */
+
+body.dark .hero {
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(217, 164, 65, 0.1),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 70% 100%,
+            rgba(60, 110, 71, 0.1),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #191f14,
+            #14180f 60%,
+            #1c2216
+        );
+
+    border: 1px solid #2b3122;
+}
+
+body.dark .hero h1 {
+    color: #f3efe0;
+}
+
+body.dark .hero p {
+    color: #adb096;
+}
+
+
+/* ---------- DARK CARDS ---------- */
+
+body.dark .farm-card,
+body.dark .card,
+body.dark #farm-profile,
+body.dark #farmer-support,
+body.dark #contact {
+    background:
+        linear-gradient(
+            145deg,
+            #1a1f15,
+            #151912
+        );
+
+    border-color: #303526;
+}
+
+body.dark .farm-card:hover,
+body.dark .card:hover {
+    border-color:
+        rgba(217, 164, 65, 0.35);
+}
+
+
+/* ---------- DARK CROP CARDS ---------- */
+
+body.dark .crop-suggestions .card {
+    background:
+        linear-gradient(
+            135deg,
+            #201c11,
+            #1a1f15
+        );
+
+    border-color: #362f1b;
+}
+
+body.dark .crop-suggestions .card h3 {
+    color: #e8c877;
+}
+
+
+/* ---------- DARK INPUTS ---------- */
+
+body.dark .farm-card select,
+body.dark #contact input,
+body.dark #contact textarea {
+    background: #10140d;
+
+    color: var(--text);
+
+    border-color: #313a28;
+}
+
+body.dark .farm-card select:focus,
+body.dark #contact input:focus,
+body.dark #contact textarea:focus {
+    border-color: #d9a441;
+
+    box-shadow:
+        0 0 0 3px rgba(217, 164, 65, 0.15);
+}
+
+
+/* ---------- DARK BUTTON ---------- */
+
+body.dark #themeToggle {
+    background: #202718;
+
+    color: #e8dfc4;
+
+    border-color: #38402a;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+
+/* =========================================================
+   SELECTION
+   ========================================================= */
+
+::selection {
+    background: rgba(217, 164, 65, 0.32);
+
+    color: var(--soil);
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--soil-light);
+
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+
+/* =========================================================
+   DISEASE DETECTION PAGE
+   ========================================================= */
+
+
+/* =========================================================
+   FARM SUMMARY
+   ========================================================= */
+
+.farm-summary-banner {
+    padding: 18px 22px;
+
+    border-radius: var(--radius-md);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--surface),
+            var(--surface-soft)
+        );
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.farm-summary-banner p {
+    margin: 0;
+
+    color: var(--text-secondary);
+}
+
+.farm-summary-banner strong {
+    color: var(--text);
 }
 
 .farm-summary-banner a {
-    color: #2e7d32;
-    font-weight: 600;
+    color: var(--primary);
+
+    font-weight: 700;
+
     text-decoration: none;
 }
 
@@ -596,197 +1218,2289 @@ footer h3 {
     text-decoration: underline;
 }
 
-body.dark .farm-card {
-    background: #1f3b1f;
-    border-color: #2e7d32;
+
+/* =========================================================
+   CROP IMAGE UPLOAD
+   ========================================================= */
+
+.crop-upload-area {
+    width: 100%;
+    max-width: 700px;
+    min-height: 240px;
+
+    /* CENTER THE UPLOAD BOX */
+    margin: 25px auto 20px;
+
+    border: 2px dashed var(--soil-light);
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--surface-soft),
+            var(--surface)
+        );
+
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        transform 0.25s ease;
+
+    cursor: pointer;
+}
+
+.crop-upload-area:hover {
+    border-color: var(--accent);
+
+    background: var(--accent-light);
+}
+
+.crop-upload-area.dragging {
+    border-color: var(--accent);
+
+    background: var(--accent-light);
+
+    transform: scale(1.01);
+}
+
+
+/* =========================================================
+   UPLOAD CONTENT
+   ========================================================= */
+
+.crop-upload-content {
+    min-height: 240px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+    cursor: pointer;
+}
+
+.crop-upload-icon {
+    width: 64px;
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 15px;
+
+    border-radius: 50%;
+
+    background: var(--accent-light);
+
+    font-size: 1.8rem;
+}
+
+.crop-upload-content h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+
+    font-size: 1.2rem;
+
+    color: var(--text);
+
+    margin-bottom: 7px;
+}
+
+.crop-upload-content p {
+    margin-bottom: 3px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.95rem;
+}
+
+.crop-upload-content span {
+    color: var(--text-muted);
+
+    font-size: 0.85rem;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   UPLOAD BUTTON
+   ========================================================= */
+
+.crop-upload-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 18px;
+
+    border-radius: 10px;
+
+    background: var(--primary);
+
     color: white;
+
+    font-size: 0.9rem;
+
+    font-weight: 700;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
 }
 
-body.dark .farm-card .farm-sub {
-    color: #bbb;
+.crop-upload-area:hover .crop-upload-button {
+    background: var(--primary-dark);
+
+    transform: translateY(-1px);
 }
 
-body.dark .crop-chip {
-    background: #1f3b1f;
-    border-color: #388e3c;
-    color: #a5d6a7;
+
+/* =========================================================
+   IMAGE PREVIEW
+   ========================================================= */
+
+#previewImage {
+    max-width: 100%;
+
+    max-height: 500px;
+
+    margin-top: 15px;
+
+    border-radius: 14px;
+
+    display: block;
 }
+
+
+/* =========================================================
+   RESULT WRAPPER
+   ========================================================= */
+
+.result-box {
+    padding: 30px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-md);
+}
+
+.result-box h2 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+
+    color: var(--text);
+
+    font-size: 1.7rem;
+
+    margin-bottom: 20px;
+}
+
+.result-box p {
+    color: var(--text-secondary);
+
+    margin-bottom: 14px;
+}
+
+.result-box strong {
+    color: var(--text);
+}
+
+
+/* =========================================================
+   RESULT STATUS
+   ========================================================= */
+
+.result-status {
+    padding: 12px;
+
+    border-radius: 8px;
+
+    margin-bottom: 15px;
+}
+
+.online-status {
+    background: var(--primary-light);
+
+    color: var(--primary-dark);
+}
+
+.offline-status {
+    background: var(--accent-light);
+
+    color: #8a651f;
+}
+
+
+/* =========================================================
+   RESULT LISTS
+   ========================================================= */
+
+.result-box ul {
+    margin: 8px 0 20px;
+
+    padding-left: 22px;
+}
+
+.result-box li {
+    color: var(--text-secondary);
+
+    margin-bottom: 8px;
+}
+
+.result-box li strong {
+    color: var(--primary);
+}
+
+
+/* =========================================================
+   SEVERITY
+   ========================================================= */
+
+.severity-bar {
+    width: 100%;
+
+    height: 14px;
+
+    background: #e7e0cd;
+
+    border-radius: 6px;
+
+    overflow: hidden;
+
+    margin-bottom: 10px;
+}
+
+.severity-fill {
+    height: 100%;
+
+    background: #c0392b;
+
+    transition: width 0.5s ease;
+}
+
+
+/* =========================================================
+   ERROR
+   ========================================================= */
+
+.error-box {
+    background: #fbe9e5;
+
+    color: #96311f;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    margin-top: 15px;
+}
+
+
+/* =========================================================
+   DARK MODE — DISEASE PAGE
+   ========================================================= */
 
 body.dark .farm-summary-banner {
-    background: #1f3b1f;
-    border-color: #388e3c;
-    color: white;
+    background:
+        linear-gradient(
+            145deg,
+            #1a1f15,
+            #151912
+        );
+
+    border-color: #303526;
+}
+
+body.dark .crop-upload-area {
+    background:
+        linear-gradient(
+            145deg,
+            #1a1f15,
+            #151912
+        );
+
+    border-color: #38402a;
+}
+
+body.dark .crop-upload-area:hover {
+    background: #2a2415;
+
+    border-color: #d9a441;
+}
+
+body.dark .crop-upload-area.dragging {
+    background: #2a2415;
+
+    border-color: #d9a441;
+}
+
+body.dark .crop-upload-icon {
+    background: #2a2415;
+}
+
+body.dark .result-box {
+    background:
+        linear-gradient(
+            145deg,
+            #1a1f15,
+            #151912
+        );
+
+    border-color: #303526;
+}
+
+body.dark .online-status {
+    background: #23301f;
+
+    color: #cfe0a8;
+}
+
+body.dark .offline-status {
+    background: #2a2415;
+
+    color: #e8c877;
+}
+
+body.dark .severity-bar {
+    background: #362f22;
+}
+
+body.dark .error-box {
+    background: #2c1a15;
+
+    color: #f0a89c;
 }
 
 
-/* ==========================
-   RESPONSIVE DESIGN
-========================== */
+/* =========================================================
+   CAMERA / IMAGE CAPTURE
+   ========================================================= */
+
+.camera-page {
+    margin-top: 75px;
+}
 
 
-@media(max-width:900px) {
+/* ---------- CAMERA HEADING ---------- */
 
+.camera-heading {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 18px;
+
+    margin-bottom: 30px;
+}
+
+.section-icon {
+    width: 55px;
+    height: 55px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    background: var(--primary-light);
+
+    font-size: 1.7rem;
+}
+
+.camera-heading h1 {
+    margin-bottom: 8px;
+}
+
+.camera-heading p {
+    margin-bottom: 0;
+}
+
+
+/* ---------- CAMERA CARD ---------- */
+
+.camera-card {
+    padding: 28px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-md);
+}
+
+
+/* ---------- CAMERA PREVIEW ---------- */
+
+.camera-preview {
+    position: relative;
+
+    width: 100%;
+
+    min-height: 430px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: var(--soil);
+}
+
+.camera-video {
+    display: none;
+
+    width: 100%;
+
+    max-height: 600px;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+}
+
+.camera-video.active {
+    display: block;
+}
+
+
+/* ---------- CAMERA PLACEHOLDER ---------- */
+
+.camera-placeholder {
+    text-align: center;
+
+    padding: 50px 20px;
+
+    color: #cfc6ac;
+}
+
+.camera-placeholder-icon {
+    width: 85px;
+    height: 85px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(217, 164, 65, 0.16);
+
+    font-size: 2.4rem;
+}
+
+.camera-placeholder h3 {
+    margin-bottom: 8px;
+
+    color: white;
+
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+}
+
+.camera-placeholder p {
+    max-width: 400px;
+
+    margin: auto;
+
+    color: #b8ae91;
+}
+.camera-hero {
+    margin-bottom: 30px;
+}
+
+.camera-hero h1 {
+    margin-bottom: 10px;
+}
+
+.camera-hero p {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+
+/* ---------- CAMERA GUIDE ---------- */
+
+.camera-guide {
+    position: absolute;
+
+    left: 50%;
+    bottom: 18px;
+
+    transform: translateX(-50%);
+
+    width: max-content;
+
+    max-width: 90%;
+
+    padding: 9px 15px;
+
+    border-radius: 30px;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    color: white;
+
+    font-size: 0.82rem;
+
+    text-align: center;
+
+    backdrop-filter: blur(8px);
+}
+
+
+/* ---------- CAMERA BUTTONS ---------- */
+
+.camera-buttons {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 22px;
+}
+
+.camera-primary-btn {
+    min-width: 190px;
+
+    padding: 14px 24px;
+
+    border-radius: 13px;
+
+    font-size: 0.95rem;
+}
+
+.capture-btn {
+    min-width: 210px;
+}
+
+.camera-stop-btn {
+    padding: 13px 20px;
+
+    background: var(--surface-soft);
+
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+}
+
+.camera-stop-btn:hover {
+    background: #fbe9e5;
+
+    color: #96311f;
+
+    border-color: #eccabe;
+}
+
+
+/* ---------- CAPTURED IMAGE ---------- */
+
+.captured-section {
+    margin-top: 75px;
+}
+
+.captured-section h2 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+
+    font-size: 1.8rem;
+
+    margin-bottom: 6px;
+}
+
+.section-description {
+    color: var(--text-secondary);
+
+    margin-bottom: 22px;
+}
+
+.captured-preview {
+    min-height: 280px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    border: 2px dashed var(--border);
+
+    background: var(--surface-soft);
+}
+
+.captured-preview.has-image {
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+
+    padding: 15px;
+}
+
+.captured-preview canvas {
+    display: block;
+
+    max-width: 100%;
+
+    max-height: 600px;
+
+    border-radius: 14px;
+}
+
+.empty-capture {
+    text-align: center;
+
+    color: var(--text-muted);
+}
+
+.empty-capture span {
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-size: 2.5rem;
+}
+
+.empty-capture p {
+    margin: 0;
+}
+
+.hidden-canvas {
+    display: none !important;
+}
+
+
+/* ---------- ANALYZE BUTTON ---------- */
+
+.analyze-camera-btn {
+    display: flex;
+
+    width: 100%;
+
+    max-width: 320px;
+
+    margin: 22px auto 0;
+
+    padding: 15px 25px;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    font-size: 0.98rem;
+}
+
+.analyze-camera-btn:disabled {
+    opacity: 0.5;
+}
+
+
+/* ---------- CAMERA ERROR ---------- */
+
+.camera-error {
+    margin-top: 25px;
+
+    padding: 18px 20px;
+
+    border: 1px solid #eccabe;
+
+    border-radius: 16px;
+
+    background: #fef5f0;
+
+    color: #7a3520;
+}
+
+.error-title {
+    margin-bottom: 5px;
+
+    font-weight: 700;
+}
+
+.camera-error p {
+    margin: 0;
+
+    color: #8f5340;
+}
+
+
+/* ---------- CAMERA RESULT ---------- */
+
+.camera-result-wrapper {
+    margin-top: 30px;
+}
+
+.camera-result {
+    padding: 28px;
+}
+
+.camera-result h2 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+
+    margin-bottom: 18px;
+}
+
+.camera-result p {
+    color: var(--text-secondary);
+}
+
+.camera-result strong {
+    color: var(--text);
+}
+
+.analysis-text {
+    white-space: pre-wrap;
+
+    line-height: 1.7;
+}
+
+.confidence-box {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 18px 0;
+
+    padding: 15px 18px;
+
+    border-radius: 13px;
+
+    background: var(--surface-soft);
+
+    border: 1px solid var(--border);
+}
+
+.confidence-box span {
+    color: var(--text-secondary);
+}
+
+.confidence-box strong {
+    color: var(--primary);
+
+    font-size: 1.2rem;
+}
+
+
+/* ---------- CAMERA TIPS ---------- */
+
+.camera-tips {
+    margin-top: 90px;
+}
+
+.camera-tip-card {
+    position: relative;
+
+    overflow: hidden;
+}
+
+.tip-icon {
+    width: 45px;
+    height: 45px;
+
+    margin-bottom: 16px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: var(--accent-light);
+
+    font-size: 1.3rem;
+}
+
+
+/* ---------- DARK CAMERA ---------- */
+
+body.dark .camera-placeholder {
+    color: #b6ae94;
+}
+
+body.dark .camera-card,
+body.dark .camera-result {
+    background:
+        linear-gradient(
+            145deg,
+            #1a1f15,
+            #151912
+        );
+
+    border-color: #303526;
+}
+
+body.dark .captured-preview {
+    background: #151912;
+
+    border-color: #38402a;
+}
+
+body.dark .camera-stop-btn {
+    background: #20261a;
+
+    color: #b9c2ab;
+
+    border-color: #38402a;
+}
+
+body.dark .camera-stop-btn:hover {
+    background: #2c1a15;
+
+    color: #f0a89c;
+
+    border-color: #5a352a;
+}
+
+body.dark .camera-error {
+    background: #251510;
+
+    border-color: #5a352a;
+
+    color: #f0b8ac;
+}
+
+body.dark .camera-error p {
+    color: #d9a290;
+}
+
+body.dark .online-mode {
+    background: #23301f;
+
+    color: #cfe0a8;
+}
+
+body.dark .offline-mode {
+    background: #362f1b;
+
+    color: #e8c877;
+}
+
+
+/* =========================================================
+   CROP CALENDAR
+   ========================================================= */
+
+.crop-information {
+    margin-top: 20px;
+}
+
+
+/* ---------- FORM ---------- */
+
+.crop-form {
+    display: grid;
+
+    grid-template-columns:
+        1.1fr
+        1.2fr
+        1.1fr
+        1.4fr;
+
+    gap: 18px;
+
+    margin-top: 25px;
+
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+
+    margin-bottom: 8px;
+
+    font-size: 14px;
+
+    color: var(--text);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    background: var(--surface);
+
+    font-size: 14px;
+
+    color: var(--text);
+
+    outline: none;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(60, 110, 71, 0.14);
+}
+
+.form-group select {
+    cursor: pointer;
+
+    appearance: auto;
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
+}
+
+
+/* ---------- CALENDAR ACTIONS ---------- */
+
+.calendar-actions {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 25px;
+
+    flex-wrap: wrap;
+}
+
+.calendar-actions button {
+    padding: 12px 20px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        opacity 0.2s;
+}
+
+.calendar-actions button:hover {
+    transform: translateY(-1px);
+
+    opacity: 0.9;
+}
+
+.calendar-actions button:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* ---------- WEATHER ---------- */
+
+.weather-info {
+    text-align: center;
+
+    margin-top: 18px;
+
+    font-size: 14px;
+}
+
+.weather-error {
+    text-align: center;
+
+    color: #96311f;
+
+    margin-top: 15px;
+
+    font-size: 14px;
+}
+
+
+/* ---------- CALENDAR INTRO ---------- */
+
+.calendar-intro {
+    text-align: center;
+
+    padding: 45px 25px;
+
+    margin-bottom: 25px;
+}
+
+.calendar-intro h1 {
+    margin-bottom: 15px;
+}
+
+.calendar-intro p {
+    max-width: 750px;
+
+    margin: 0 auto;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
 
     nav {
+        min-height: 68px;
+    }
+
+    .nav-links {
+        gap: 2px;
+    }
+
+    .nav-links a {
+        padding: 7px 9px;
+
+        font-size: 0.82rem;
+    }
+
+    .farm-context {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .crop-suggestions {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .cards {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        min-height: 430px;
+    }
+
+    .crop-form {
+        grid-template-columns:
+            1fr
+            1fr;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    header {
+        position: relative;
+    }
+
+    nav {
+        width: 92%;
+
+        padding: 15px 0;
 
         flex-direction: column;
 
-        gap: 20px;
+        align-items: flex-start;
 
+        gap: 12px;
     }
-
 
     .nav-links {
+        width: 100%;
 
-        flex-wrap: wrap;
+        justify-content: flex-start;
 
-        justify-content: center;
+        overflow-x: auto;
 
+        flex-wrap: nowrap;
+
+        padding-bottom: 5px;
     }
 
+    .nav-links a {
+        flex-shrink: 0;
+    }
+
+    .hero {
+        width: 92%;
+
+        min-height: 430px;
+
+        margin-top: 20px;
+
+        padding: 55px 28px;
+
+        border-radius: 25px;
+    }
 
     .hero h1 {
+        font-size: 2.3rem;
 
-        font-size: 35px;
-
+        letter-spacing: -1px;
     }
 
+    .hero p {
+        font-size: 0.98rem;
+    }
+
+    .hero::after {
+        right: 5%;
+
+        font-size: 5rem;
+    }
 
     .page-container {
+        width: 92%;
 
-        width: 90%;
+        margin: 65px auto;
+    }
 
-        padding: 25px;
+    #farm-profile,
+    #farmer-support,
+    #contact {
+        padding: 28px 22px;
 
+        border-radius: 21px;
+    }
+
+    .farm-context {
+        grid-template-columns: 1fr;
+    }
+
+    .crop-suggestions {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 23px;
+    }
+
+    #themeToggle {
+        right: 17px;
+
+        bottom: 17px;
+
+        width: 45px;
+
+        height: 45px;
+    }
+
+    /* Disease */
+
+    .crop-upload-area {
+        min-height: 220px;
+
+        border-radius: 21px;
+    }
+
+    .crop-upload-content {
+        min-height: 220px;
+
+        padding: 28px 18px;
+    }
+
+    .result-box {
+        padding: 23px;
+
+        border-radius: 21px;
+    }
+
+    #previewImage {
+        max-height: 350px;
+    }
+
+    .farm-summary-banner {
+        padding: 16px 18px;
+    }
+
+    /* Camera */
+
+    .camera-page {
+        margin-top: 55px;
+    }
+
+    .camera-heading {
+        gap: 13px;
+    }
+
+    .section-icon {
+        width: 48px;
+        height: 48px;
+
+        font-size: 1.4rem;
+    }
+
+    .camera-card {
+        padding: 18px;
+
+        border-radius: 21px;
+    }
+
+    .camera-preview {
+        min-height: 340px;
+
+        border-radius: 16px;
+    }
+
+    .camera-buttons {
+        flex-direction: column;
+    }
+
+    .camera-primary-btn,
+    .camera-stop-btn {
+        width: 100%;
+    }
+
+    .captured-preview {
+        min-height: 230px;
+    }
+
+    .analyze-camera-btn {
+        max-width: none;
+    }
+
+    /* Calendar */
+
+    .crop-form {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-actions {
+        flex-direction: column;
+    }
+
+    .calendar-actions button {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+    .logo {
+        font-size: 1.15rem;
+    }
+
+    .hero {
+        min-height: 390px;
+
+        padding: 45px 22px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .page-container > h1 {
+        font-size: 1.7rem;
+    }
+
+    .farm-card {
+        padding: 19px;
+    }
+
+    #contact button {
+        width: 100%;
+    }
+
+    /* Disease */
+
+    .crop-upload-area {
+        min-height: 210px;
+    }
+
+    .crop-upload-content {
+        min-height: 210px;
+    }
+
+    .crop-upload-icon {
+        width: 55px;
+        height: 55px;
+
+        font-size: 1.5rem;
+    }
+
+    .result-box {
+        padding: 20px;
+    }
+
+    .result-box h2 {
+        font-size: 1.4rem;
+    }
+
+    /* Camera */
+
+    .camera-heading {
+        align-items: flex-start;
+    }
+
+    .section-icon {
+        display: none;
+    }
+
+    .camera-preview {
+        min-height: 300px;
+    }
+
+    .camera-placeholder {
+        padding: 35px 15px;
+    }
+
+    .camera-placeholder-icon {
+        width: 70px;
+        height: 70px;
+
+        font-size: 2rem;
+    }
+
+    .camera-guide {
+        font-size: 0.75rem;
+    }
+
+    .camera-result {
+        padding: 20px;
+    }
+}
+
+
+/* ============================================================
+   HERO SECTION (feature-rich hero used on the Farmer
+   Assistant / landing entry points — .fa-hero)
+   ============================================================ */
+
+.fa-hero {
+    position: relative;
+    overflow: hidden;
+    margin: 30px auto 40px;
+    max-width: 1200px;
+    border-radius: 28px;
+    padding: 55px 65px;
+    background: linear-gradient(
+        135deg,
+        #eef1e2 0%,
+        #f8f5ea 55%,
+        #ecdfc0 100%
+    );
+    border: 1px solid rgba(60, 110, 71, 0.14);
+}
+
+.fa-hero::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(217, 164, 65, 0.14);
+    top: -150px;
+    right: -80px;
+}
+
+.fa-hero::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(60, 110, 71, 0.1);
+    bottom: -120px;
+    left: -80px;
+}
+
+.fa-hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.fa-hero-text {
+    max-width: 680px;
+}
+
+.fa-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 15px;
+    margin-bottom: 18px;
+    border-radius: 30px;
+    background: rgba(217, 164, 65, 0.18);
+    color: var(--soil);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.fa-hero h1 {
+    margin: 0 0 18px;
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.08;
+    color: var(--soil);
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.fa-hero h1 span {
+    display: block;
+    color: var(--primary);
+}
+
+.fa-hero-text > p {
+    margin: 0;
+    max-width: 620px;
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.fa-hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.fa-hero-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    background: rgba(255, 253, 248, 0.78);
+    border: 1px solid rgba(60, 110, 71, 0.12);
+    border-radius: 14px;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.fa-hero-feature:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+}
+
+.fa-hero-feature > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--primary-light);
+    font-size: 19px;
+}
+
+.fa-hero-feature strong {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 13px;
+}
+
+.fa-hero-feature small {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+/* Hero visual — a "rising sun over the field" motif rendered
+   in pure CSS: warm gold core, soft green horizon ring, and
+   three orbiting motifs (grain, drop, leaf) that drift gently
+   as if stirred by wind rather than bouncing like UI chrome. */
+
+.fa-hero-visual {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fa-hero-circle {
+    width: 220px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(
+        150deg,
+        var(--accent) 0%,
+        #e8bd66 45%,
+        var(--primary) 100%
+    );
+    box-shadow:
+        0 20px 45px rgba(74, 59, 42, 0.22),
+        inset 0 0 0 16px rgba(255, 253, 248, 0.4);
+    font-size: 105px;
+    animation: faCircleBreathe 6s ease-in-out infinite;
+}
+
+@keyframes faCircleBreathe {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.035);
+    }
+}
+
+.fa-hero-floating {
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: 0 8px 25px rgba(74, 59, 42, 0.18);
+    font-size: 23px;
+}
+
+.fa-float-1 {
+    top: 22px;
+    right: 22px;
+    animation: faFloatOne 5s ease-in-out infinite;
+}
+
+.fa-float-2 {
+    bottom: 25px;
+    right: 8px;
+    animation: faFloatTwo 5.5s ease-in-out infinite;
+}
+
+.fa-float-3 {
+    bottom: 45px;
+    left: 12px;
+    animation: faFloatThree 5s ease-in-out infinite;
+}
+
+/* Gentle sway rather than a mechanical bob — slight rotation
+   mixed with vertical drift, like grain moving in a breeze. */
+
+@keyframes faFloatOne {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(4deg);
+    }
+}
+
+@keyframes faFloatTwo {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(8px) rotate(-5deg);
+    }
+}
+
+@keyframes faFloatThree {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(5deg);
+    }
+}
+
+body.dark .fa-hero {
+    background: linear-gradient(
+        135deg,
+        #191f14,
+        #14180f 60%,
+        #201a10
+    );
+    border-color: #2b3122;
+}
+
+body.dark .fa-hero-badge {
+    background: rgba(217, 164, 65, 0.16);
+    color: #e8c877;
+}
+
+body.dark .fa-hero h1 {
+    color: #f3efe0;
+}
+
+body.dark .fa-hero h1 span {
+    color: #8fbf85;
+}
+
+body.dark .fa-hero-text > p {
+    color: #adb096;
+}
+
+body.dark .fa-hero-feature {
+    background: rgba(26, 31, 21, 0.78);
+    border-color: rgba(217, 164, 65, 0.14);
+}
+
+body.dark .fa-hero-feature > span {
+    background: #23301f;
+}
+
+body.dark .fa-hero-feature strong {
+    color: #cfe0a8;
+}
+
+body.dark .fa-hero-feature small {
+    color: #8a8770;
+}
+
+body.dark .fa-hero-floating {
+    background: #1a1f15;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 800px) {
+    .fa-hero {
+        margin: 20px 15px 30px;
+        padding: 40px 25px;
+    }
+
+    .fa-hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .fa-hero-text {
+        max-width: 100%;
+    }
+
+    .fa-hero-text > p {
+        margin: auto;
+    }
+
+    .fa-hero-features {
+        justify-content: center;
+    }
+
+    .fa-hero-visual {
+        width: 240px;
+        height: 240px;
+    }
+
+    .fa-hero-circle {
+        width: 175px;
+        height: 175px;
+        font-size: 80px;
+    }
+}
+
+@media (max-width: 500px) {
+    .fa-hero {
+        padding: 30px 18px;
+        border-radius: 20px;
+    }
+
+    .fa-hero h1 {
+        font-size: 36px;
+    }
+
+    .fa-hero-text > p {
+        font-size: 15px;
+    }
+
+    .fa-hero-features {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .fa-hero-feature {
+        text-align: left;
+    }
+
+    .fa-hero-visual {
+        transform: scale(0.85);
+        margin: -10px 0;
+    }
+}
+/* ============================================================
+   HISTORY PAGE - EXTENDED STYLES
+   Add this at the END of style.css
+   ============================================================ */
+
+
+/* ============================================================
+   HISTORY OVERVIEW
+   ============================================================ */
+
+.history-overview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+
+    margin-bottom: 35px;
+    padding: 30px;
+
+    background: #ffffff;
+    border: 1px solid #e5eadf;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 25px rgba(45, 74, 45, 0.08);
+}
+
+
+/* Left side */
+
+.history-overview > div:first-child {
+    flex: 1;
+}
+
+
+.history-overview h2 {
+    margin: 8px 0 8px;
+
+    font-size: 28px;
+    color: #234d20;
+}
+
+
+.history-overview p {
+    margin: 0;
+
+    color: #667366;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* Small section label */
+
+.section-label {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    background: #edf7e9;
+    color: #397332;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   HISTORY ACTION AREA
+   ============================================================ */
+
+.history-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   DETECTION COUNT
+   ============================================================ */
+
+.history-count-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 150px;
+
+    padding: 14px 18px;
+
+    background: #f5f9f2;
+
+    border: 1px solid #dce9d7;
+    border-radius: 14px;
+}
+
+
+.history-count-box > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 12px;
+
+    background: #e3f1df;
+
+    font-size: 21px;
+}
+
+
+.history-count-box div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+
+.history-count-box strong {
+    font-size: 23px;
+    line-height: 1;
+
+    color: #285d24;
+}
+
+
+.history-count-box small {
+    color: #71806f;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   CLEAR HISTORY BUTTON
+   ============================================================ */
+
+.history-clear-button {
+    border: none;
+
+    padding: 13px 18px;
+
+    border-radius: 12px;
+
+    background: #fff1f0;
+    color: #b53a32;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.history-clear-button:hover:not(:disabled) {
+    background: #ffe3e0;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 14px rgba(181, 58, 50, 0.12);
+}
+
+
+.history-clear-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+
+.history-clear-button:disabled {
+    background: #f1f1f1;
+    color: #aaa;
+
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   HISTORY RECORDS
+   ============================================================ */
+
+.history-records {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+
+/* ============================================================
+   INDIVIDUAL HISTORY RECORD
+   ============================================================ */
+
+.history-record {
+    display: flex;
+    align-items: center;
+
+    gap: 22px;
+
+    padding: 18px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5eadf;
+    border-radius: 16px;
+
+    box-shadow: 0 5px 18px rgba(45, 74, 45, 0.06);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.history-record:hover {
+    transform: translateY(-3px);
+
+    border-color: #c9ddc2;
+
+    box-shadow: 0 10px 25px rgba(45, 74, 45, 0.10);
+}
+
+
+/* ============================================================
+   HISTORY IMAGE
+   ============================================================ */
+
+.history-record-image {
+    width: 150px;
+    height: 110px;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    background: #edf4ea;
+}
+
+
+.history-record-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+.history-no-image {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 32px;
+
+    background: #edf4ea;
+}
+
+
+/* ============================================================
+   HISTORY INFORMATION
+   ============================================================ */
+
+.history-record-info {
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+.history-record-label {
+    display: inline-block;
+
+    margin-bottom: 7px;
+
+    color: #668064;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+
+.history-record-info h3 {
+    margin: 0 0 8px;
+
+    color: #234d20;
+
+    font-size: 20px;
+}
+
+
+.history-record-date {
+    margin: 0;
+
+    color: #7a8478;
+
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   CONFIDENCE
+   ============================================================ */
+
+.history-confidence {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 110px;
+
+    padding: 13px 16px;
+
+    border-radius: 13px;
+
+    background: #f1f8ee;
+
+    border: 1px solid #dbead5;
+}
+
+
+.history-confidence span {
+    margin-bottom: 4px;
+
+    color: #71806f;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+.history-confidence strong {
+    color: #2f6b29;
+
+    font-size: 22px;
+}
+
+
+/* ============================================================
+   EMPTY HISTORY STATE
+   ============================================================ */
+
+.history-empty {
+    text-align: center;
+
+    padding: 55px 30px;
+
+    border: 1px dashed #cbdcc5;
+    border-radius: 18px;
+
+    background: #fafcf9;
+}
+
+
+.history-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 18px;
+
+    border-radius: 50%;
+
+    background: #edf6e9;
+
+    font-size: 32px;
+}
+
+
+.history-empty h3 {
+    margin: 0 0 8px;
+
+    color: #2b5428;
+
+    font-size: 21px;
+}
+
+
+.history-empty p {
+    max-width: 520px;
+
+    margin: 0 auto 22px;
+
+    color: #707a6e;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   MOBILE RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    .history-overview {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 25px;
     }
 
 
-}
+    .history-actions {
+        justify-content: space-between;
+    }
 
-/* ==========================
-   DARK MODE
-========================== */
 
-body.dark {
-
-    background: #121212;
-
-    color: #ffffff;
+    .history-count-box {
+        flex: 1;
+    }
 
 }
 
 
+@media (max-width: 650px) {
 
-body.dark header {
+    .history-overview {
+        padding: 22px;
+    }
 
-    background: #1e1e1e;
 
-}
+    .history-overview h2 {
+        font-size: 23px;
+    }
 
 
+    .history-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
 
-body.dark nav {
 
-    background: #1e1e1e;
+    .history-count-box {
+        width: 100%;
+        box-sizing: border-box;
+    }
 
-}
 
+    .history-clear-button {
+        width: 100%;
+    }
 
 
-body.dark .page-container {
+    .history-record {
+        align-items: flex-start;
+        flex-wrap: wrap;
 
-    background: #232323;
+        gap: 15px;
+    }
 
-    color: white;
 
-}
+    .history-record-image {
+        width: 100%;
+        height: 180px;
+    }
 
 
+    .history-record-info {
+        width: calc(100% - 0px);
+        flex-basis: 100%;
+    }
 
-body.dark .card {
 
-    background: #2d2d2d;
+    .history-confidence {
+        flex-direction: row;
+        gap: 8px;
 
-    color: white;
+        min-width: auto;
 
-}
+        padding: 9px 13px;
+    }
 
 
+    .history-confidence span {
+        margin-bottom: 0;
+    }
 
-body.dark .nav-links a {
 
-    color: white;
+    .history-confidence strong {
+        font-size: 17px;
+    }
 
-}
 
-
-
-body.dark .nav-links a:hover {
-
-    color: #81c784;
-
-}
-
-
-
-body.dark footer {
-
-    background: #0d3b18;
-
-}
-
-
-
-body.dark input,
-body.dark textarea,
-body.dark select {
-
-    background: #333;
-
-    color: white;
-
-    border: 1px solid #666;
-
-}
-
-
-
-body.dark button {
-
-    background: #388e3c;
-
-}
-
-
-
-body.dark button:hover {
-
-    background: #2e7d32;
-
-}
-
-
-
-body.dark .result-box {
-
-    background: #1f3b1f;
-
-    color: white;
-
-}
-
-
-
-body.dark #cameraView {
-
-    border-color: #81c784;
-
-}
-
-
-
-body.dark #captureCanvas {
-
-    background: #444;
+    .history-empty {
+        padding: 40px 20px;
+    }
 
 }

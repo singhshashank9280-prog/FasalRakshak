@@ -163,8 +163,7 @@ function Home() {
                         `Humidity: ${profile.weather.humidity}% • Rain: ${profile.weather.precipitation} mm`
                     );
 
-                }
-                else {
+                } else {
 
                     setWeather(profile.weather);
 
@@ -262,7 +261,6 @@ function Home() {
             setWeather("Loading...");
             setWeatherSub("");
 
-
             const url =
                 `https://api.open-meteo.com/v1/forecast` +
                 `?latitude=${latitude}` +
@@ -270,10 +268,8 @@ function Home() {
                 `&current=temperature_2m,relative_humidity_2m,precipitation,weather_code` +
                 `&timezone=auto`;
 
-
             const response =
                 await fetch(url);
-
 
             if (!response.ok) {
 
@@ -283,14 +279,11 @@ function Home() {
 
             }
 
-
             const data =
                 await response.json();
 
-
             const current =
                 data.current;
-
 
             const temperature =
                 current.temperature_2m;
@@ -306,16 +299,13 @@ function Home() {
                     current.weather_code
                 );
 
-
             setWeather(
                 `${Math.round(temperature)}°C - ${weatherLabel}`
             );
 
-
             setWeatherSub(
                 `Humidity: ${humidity}% • Rain: ${precipitation} mm`
             );
-
 
             saveFarmProfile({
 
@@ -399,7 +389,6 @@ function Home() {
             return;
         }
 
-
         setLocationLoading(true);
 
         setLocation("Detecting...");
@@ -407,7 +396,6 @@ function Home() {
         setLocationSub(
             "Please allow location access."
         );
-
 
         navigator.geolocation.getCurrentPosition(
 
@@ -419,19 +407,13 @@ function Home() {
                 const longitude =
                     position.coords.longitude;
 
-
                 console.log(
                     "Location detected:",
                     latitude,
                     longitude
                 );
 
-
                 try {
-
-                    // =================================================
-                    // REVERSE GEOCODING
-                    // =================================================
 
                     const url =
                         `https://api.bigdatacloud.net/data/reverse-geocode-client` +
@@ -439,10 +421,8 @@ function Home() {
                         `&longitude=${longitude}` +
                         `&localityLanguage=en`;
 
-
                     const response =
                         await fetch(url);
-
 
                     if (!response.ok) {
 
@@ -452,10 +432,8 @@ function Home() {
 
                     }
 
-
                     const data =
                         await response.json();
-
 
                     const city =
                         data.city ||
@@ -464,16 +442,13 @@ function Home() {
                         data.principalSubdivision ||
                         "Unknown location";
 
-
                     const state =
                         data.principalSubdivision ||
                         "";
 
-
                     setLocation(city);
 
                     setLocationSub(state);
-
 
                     saveFarmProfile({
 
@@ -487,7 +462,6 @@ function Home() {
 
                     });
 
-
                 }
                 catch (error) {
 
@@ -496,16 +470,13 @@ function Home() {
                         error
                     );
 
-
                     setLocation(
                         "Location detected"
                     );
 
-
                     setLocationSub(
                         `${latitude.toFixed(4)}, ${longitude.toFixed(4)}`
                     );
-
 
                     saveFarmProfile({
 
@@ -523,21 +494,14 @@ function Home() {
 
                 }
 
-
-                // =================================================
-                // WEATHER
-                // =================================================
-
                 await fetchWeather(
                     latitude,
                     longitude
                 );
 
-
                 setLocationLoading(false);
 
             },
-
 
             (error) => {
 
@@ -545,7 +509,6 @@ function Home() {
                     "Geolocation error:",
                     error
                 );
-
 
                 if (error.code === 1) {
 
@@ -592,11 +555,9 @@ function Home() {
 
                 }
 
-
                 setLocationLoading(false);
 
             },
-
 
             {
                 enableHighAccuracy: true,
@@ -671,9 +632,11 @@ function Home() {
 
     return (
 
-        <>
+        <div>
 
-            {/* ================= NAVBAR ================= */}
+            {/* ==================================================
+                NAVBAR
+            ================================================== */}
 
             <header>
 
@@ -683,8 +646,7 @@ function Home() {
                         🌱 FasalRakshak
                     </div>
 
-
-                    <div className="nav-links">
+                   <div className="nav-links">
 
                         <Link to="/">
                             Home
@@ -698,16 +660,12 @@ function Home() {
                             Image Capture
                         </Link>
 
-                        <Link to="/voice">
-                            Voice Assistant
+                        <Link to="/assistant">
+                            Farmer Assistant
                         </Link>
 
                         <Link to="/crop-calendar">
                             Crop Calendar
-                        </Link>
-
-                        <Link to="/language">
-                            Language
                         </Link>
 
                         <Link to="/history">
@@ -718,10 +676,12 @@ function Home() {
                             About
                         </Link>
 
-
                         <button
                             id="themeToggle"
                             onClick={toggleTheme}
+                            style={{
+                                display: "none"
+                            }}
                         >
                             🌙 Dark Mode
                         </button>
@@ -733,9 +693,14 @@ function Home() {
             </header>
 
 
-            {/* ================= HERO ================= */}
+            {/* ==================================================
+                HOME / HERO
+            ================================================== */}
 
-            <section className="hero">
+            <section
+                id="home"
+                className="hero"
+            >
 
                 <h1>
                     Welcome to FasalRakshak 🌱
@@ -747,7 +712,6 @@ function Home() {
                     through digital assistance.
                 </p>
 
-
                 <Link
                     className="btn"
                     to="/disease"
@@ -758,9 +722,14 @@ function Home() {
             </section>
 
 
-            {/* ================= FARM PROFILE ================= */}
+            {/* ==================================================
+                FARM PROFILE
+            ================================================== */}
 
-            <div className="page-container">
+            <section
+                id="farm-profile"
+                className="page-container"
+            >
 
                 <h1>
                     🌾 Your Farm Profile
@@ -771,7 +740,6 @@ function Home() {
                     choose your soil type, and get seasonal
                     crop suggestions.
                 </p>
-
 
                 <div className="farm-actions">
 
@@ -791,7 +759,6 @@ function Home() {
 
 
                 <div className="farm-context">
-
 
                     {/* LOCATION */}
 
@@ -879,8 +846,6 @@ function Home() {
                 </div>
 
 
-                {/* SEASON */}
-
                 <h2
                     style={{
                         textAlign: "center",
@@ -890,8 +855,6 @@ function Home() {
                     Seasonal Crop Suggestions ({season})
                 </h2>
 
-
-                {/* CROP SUGGESTIONS */}
 
                 <div className="crop-suggestions">
 
@@ -917,21 +880,369 @@ function Home() {
                                     </h3>
 
                                 </div>
-
                             )
-
                         )
 
                     )}
 
                 </div>
 
-            </div>
+            </section>
 
 
-            {/* ================= FARMER SUPPORT ================= */}
+           
 
-            <div className="page-container">
+
+            {/* ==================================================
+                DISEASE DETECTION
+            ================================================== */}
+
+            <section
+                id="disease"
+                className="page-container"
+            >
+
+                <h1>
+                    🔬 Disease Detection
+                </h1>
+
+                <p>
+                    Identify possible crop diseases
+                    using artificial intelligence.
+                </p>
+
+                <div className="cards">
+
+                    <div className="card">
+
+                        <h3>
+                            🌱 AI Crop Analysis
+                        </h3>
+
+                        <p>
+                            Upload an image of your crop
+                            and FasalRakshak will analyze
+                            it for possible diseases.
+                        </p>
+
+                        <Link
+                            className="btn"
+                            to="/disease"
+                        >
+                            Open Disease Detection
+                        </Link>
+
+                    </div>
+
+
+                    <div className="card">
+
+                        <h3>
+                            🤖 Smart Diagnosis
+                        </h3>
+
+                        <p>
+                            Get disease information,
+                            confidence and recommended
+                            prevention methods.
+                        </p>
+
+                    </div>
+
+
+                    <div className="card">
+
+                        <h3>
+                            📋 Detection History
+                        </h3>
+
+                        <p>
+                            Previous detections can be
+                            reviewed from your history.
+                        </p>
+
+                        <Link
+                            className="btn"
+                            to="/history"
+                        >
+                            View History
+                        </Link>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            {/* ==================================================
+                IMAGE CAPTURE
+            ================================================== */}
+
+            <section
+                id="camera"
+                className="page-container"
+            >
+
+                <h1>
+                    📷 Image Capture
+                </h1>
+
+                <p>
+                    Capture or upload a crop image
+                    for disease analysis.
+                </p>
+
+                <div className="cards">
+
+                    <div className="card">
+
+                        <h3>
+                            📸 Capture Crop Image
+                        </h3>
+
+                        <p>
+                            Use your device camera to
+                            capture an image directly.
+                        </p>
+
+                        <Link
+                            className="btn"
+                            to="/camera"
+                        >
+                            Open Camera
+                        </Link>
+
+                    </div>
+
+
+                    <div className="card">
+
+                        <h3>
+                            🖼️ Upload Image
+                        </h3>
+
+                        <p>
+                            Select an existing crop image
+                            from your device.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            {/* ==================================================
+                CROP CALENDAR
+            ================================================== */}
+
+            <section
+                id="crop-calendar"
+                className="page-container"
+            >
+
+                <h1>
+                    📅 Crop Calendar
+                </h1>
+
+                <p>
+                    Track crop growth stages and identify
+                    potential risks at the right time.
+                </p>
+
+                <div className="cards">
+
+                    <div className="card">
+
+                        <h3>
+                            🌱 Growth Stages
+                        </h3>
+
+                        <p>
+                            Understand important stages
+                            of your crop's development.
+                        </p>
+
+                    </div>
+
+
+                    <div className="card">
+
+                        <h3>
+                            ⚠️ Risk Alerts
+                        </h3>
+
+                        <p>
+                            Receive early information about
+                            possible crop health risks.
+                        </p>
+
+                    </div>
+
+
+                    <Link
+                        to="/crop-calendar"
+                        className="card"
+                        style={{
+                            textDecoration: "none",
+                            color: "inherit"
+                        }}
+                    >
+
+                        <h3>
+                            📅 Open Crop Calendar
+                        </h3>
+
+                        <p>
+                            View the complete crop calendar.
+                        </p>
+
+                    </Link>
+
+                </div>
+
+            </section>
+
+
+            {/* ==================================================
+                FARMER ASSISTANT
+            ================================================== */}
+
+            <section
+                id="farmer-assistant"
+                className="page-container"
+            >
+
+                <h1>
+                    🤖 Farmer Assistant
+                </h1>
+
+                <p>
+                    Get smart assistance for farming-related
+                    questions, crop health and agricultural problems.
+                </p>
+
+                <div className="cards">
+
+                    <div className="card">
+
+                        <h3>
+                            🗣️ Ask Your Question
+                        </h3>
+
+                        <p>
+                            Ask questions naturally using text or
+                            voice and get useful farming guidance.
+                        </p>
+
+                        <Link
+                            className="btn"
+                            to="/farmer-assistant"
+                        >
+                            Open Farmer Assistant
+                        </Link>
+
+                    </div>
+
+                    <div className="card">
+
+                        <h3>
+                            🌾 Crop & Disease Support
+                        </h3>
+
+                        <p>
+                            Get information about crops, diseases,
+                            prevention methods and crop health.
+                        </p>
+
+                    </div>
+
+                    <div className="card">
+
+                        <h3>
+                            🌍 Multi-Language Support
+                        </h3>
+
+                        <p>
+                            FasalRakshak supports multiple languages
+                            across the website to make agricultural
+                            information easier to access.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            {/* ==================================================
+                HISTORY
+            ================================================== */}
+
+            <section
+                id="history"
+                className="page-container"
+            >
+
+                <h1>
+                    📋 Detection History
+                </h1>
+
+                <p>
+                    Review previous crop disease
+                    detection results.
+                </p>
+
+                <div className="cards">
+
+                    <div className="card">
+
+                        <h3>
+                            🕒 Previous Detections
+                        </h3>
+
+                        <p>
+                            Keep track of crop images
+                            and their analysis results.
+                        </p>
+
+                        <Link
+                            className="btn"
+                            to="/history"
+                        >
+                            Open History
+                        </Link>
+
+                    </div>
+
+
+                    <div className="card">
+
+                        <h3>
+                            📊 Monitor Crop Health
+                        </h3>
+
+                        <p>
+                            Use previous results to
+                            understand crop health trends.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+             {/* ==================================================
+                FARMER SUPPORT
+            ================================================== */}
+
+            <section
+                id="farmer-support"
+                className="page-container"
+            >
 
                 <h1>
                     Farmer Support
@@ -941,7 +1252,6 @@ function Home() {
                     Get information about crops,
                     diseases and prevention methods.
                 </p>
-
 
                 <div className="cards">
 
@@ -989,29 +1299,41 @@ function Home() {
 
                 </div>
 
-            </div>
+            </section>
 
 
-            {/* ================= QUICK FEATURES ================= */}
+            {/* ==================================================
+                ABOUT
+            ================================================== */}
 
-            <div className="page-container">
+            <section
+                id="about"
+                className="page-container"
+            >
 
                 <h1>
-                    Our Features
+                    About FasalRakshak
                 </h1>
 
+                <p>
+                    FasalRakshak is a smart agriculture
+                    support platform designed to help
+                    farmers identify crop diseases,
+                    understand crop health and access
+                    digital agricultural assistance.
+                </p>
 
                 <div className="cards">
 
                     <div className="card">
 
                         <h3>
-                            📷 Image Detection
+                            🌱 Crop Health
                         </h3>
 
                         <p>
-                            Upload crop images and
-                            analyze health conditions.
+                            AI-assisted crop disease
+                            identification and information.
                         </p>
 
                     </div>
@@ -1020,12 +1342,12 @@ function Home() {
                     <div className="card">
 
                         <h3>
-                            🎤 Voice Assistant
+                            🤖 Smart Assistance
                         </h3>
 
                         <p>
-                            Ask farming questions
-                            using voice.
+                            Digital assistance for
+                            farming-related questions.
                         </p>
 
                     </div>
@@ -1034,88 +1356,84 @@ function Home() {
                     <div className="card">
 
                         <h3>
-                            🌍 Multiple Languages
+                            👨‍🌾 Farmer Focused
                         </h3>
 
                         <p>
-                            Support for Indian
-                            regional languages.
+                            Built to make useful agricultural
+                            information easier to access.
                         </p>
 
                     </div>
-
-
-                    <Link
-                        to="/crop-calendar"
-                        className="card"
-                        style={{ textDecoration: "none", color: "inherit" }}
-                    >
-
-                        <h3>
-                            📅 Crop Calendar
-                        </h3>
-
-                        <p>
-                            Track expected growth stages and
-                            get early risk alerts for your crop.
-                        </p>
-
-                    </Link>
 
                 </div>
 
-            </div>
+            </section>
 
 
-            {/* ================= CONTACT ================= */}
+            {/* ==================================================
+                CONTACT
+            ================================================== */}
 
-            <form
-                id="contactForm"
-                onSubmit={handleContactSubmit}
+            <section
+                id="contact"
+                className="page-container"
             >
 
-                <input
-                    type="text"
-                    name="name"
-                    placeholder="Your Name"
-                    required
-                />
+                <h1>
+                    Contact Us
+                </h1>
 
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="Your Email"
-                    required
-                />
+                <p>
+                    Have feedback or questions?
+                    Send us a message.
+                </p>
 
-                <textarea
-                    name="message"
-                    placeholder="Your Message"
-                    required
-                />
+                <form
+                    id="contactForm"
+                    onSubmit={handleContactSubmit}
+                >
 
-                <input
-                    type="text"
-                    name="_gotcha"
-                    style={{
-                        display: "none"
-                    }}
-                />
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Your Name"
+                        required
+                    />
 
-                <button type="submit">
-                    Send Message
-                </button>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Your Email"
+                        required
+                    />
 
-                <div
-                    style={{
-                        marginTop: "15px"
-                    }}
-                />
+                    <textarea
+                        name="message"
+                        placeholder="Your Message"
+                        required
+                    />
 
-            </form>
+                    <input
+                        type="text"
+                        name="_gotcha"
+                        style={{
+                            display: "none"
+                        }}
+                    />
+
+                    <button type="submit">
+                        Send Message
+                    </button>
+
+                </form>
+
+            </section>
 
 
-            {/* ================= FOOTER ================= */}
+            {/* ==================================================
+                FOOTER
+            ================================================== */}
 
             <footer>
 
@@ -1135,7 +1453,7 @@ function Home() {
 
             </footer>
 
-        </>
+        </div>
 
     );
 

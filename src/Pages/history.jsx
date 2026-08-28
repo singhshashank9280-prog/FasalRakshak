@@ -6,11 +6,9 @@ import {
     clearHistory as clearHistoryStorage
 } from "../Services/history";
 
-
 function History() {
 
-    const [history, setHistory] =
-        useState([]);
+    const [history, setHistory] = useState([]);
 
 
     // ========================================================
@@ -37,13 +35,9 @@ function History() {
                 "Clear all detection history? This cannot be undone."
             );
 
-
         if (!confirmed) {
-
             return;
-
         }
-
 
         clearHistoryStorage();
 
@@ -57,9 +51,12 @@ function History() {
     // ========================================================
 
     return (
+
         <>
 
-            {/* ================= NAVBAR ================= */}
+            {/* ==================================================
+                NAVBAR
+            ================================================== */}
 
             <header>
 
@@ -84,16 +81,12 @@ function History() {
                             Image Capture
                         </Link>
 
-                        <Link to="/voice">
-                            Voice Assistant
+                        <Link to="/assistant">
+                            Farmer Assistant
                         </Link>
 
                         <Link to="/crop-calendar">
                             Crop Calendar
-                        </Link>
-
-                        <Link to="/language">
-                            Language
                         </Link>
 
                         <Link to="/history">
@@ -111,211 +104,231 @@ function History() {
             </header>
 
 
-            {/* ================= HISTORY ================= */}
+            {/* ==================================================
+                MAIN
+            ================================================== */}
 
-            <div className="page-container">
-
-                <h1>
-                    Detection History 🕒
-                </h1>
+            <main>
 
 
-                <p>
-                    A record of your past crop disease
-                    detections, stored on this device.
-                </p>
+                {/* ==================================================
+                    HERO
+                ================================================== */}
 
+                <section
+                    id="home"
+                    className="hero"
+                >
 
-                {/* ================= SUMMARY ================= */}
-
-                {history.length > 0 && (
+                    <h1>
+                        Detection History 🕒
+                    </h1>
 
                     <p>
-
-                        <strong>
-                            Total detections:
-                        </strong>{" "}
-
-                        {history.length}
-
+                        Review your previous crop disease
+                        analyses and track your detection results.
                     </p>
 
-                )}
+                </section>
 
 
-                {/* ================= CLEAR BUTTON ================= */}
+                {/* ==================================================
+                    HISTORY OVERVIEW
+                ================================================== */}
 
-                <button
-                    onClick={clearHistory}
-                    disabled={history.length === 0}
-                    style={{
-                        background:
-                            history.length === 0
-                                ? "#999"
-                                : "#c0392b"
-                    }}
-                >
-                    🗑️ Clear History
-                </button>
+                <section className="page-container">
 
+                    <div className="history-overview">
 
-                {/* ================= EMPTY STATE ================= */}
+                        <div>
 
-                {history.length === 0 ? (
+                            <span className="section-label">
+                                📊 Analysis Overview
+                            </span>
 
-                    <div
-                        className="result-box"
-                        style={{
-                            marginTop: "20px"
-                        }}
-                    >
+                            <h2>
+                                Your Detection Records
+                            </h2>
 
-                        <h3>
-                            📭 No Detection History
-                        </h3>
+                            <p>
+                                View the crop conditions you have
+                                analyzed using FasalRakshak.
+                            </p>
 
-                        <p>
-                            No detections yet. Go to
-                            Disease Detection to analyze
-                            a crop leaf.
-                        </p>
+                        </div>
 
 
-                        <Link to="/disease">
+                        <div className="history-actions">
 
-                            <button>
-                                🌱 Detect a Disease
-                            </button>
+                            <div className="history-count-box">
 
-                        </Link>
+                                <span>
+                                    🌿
+                                </span>
 
-                    </div>
+                                <div>
 
-                ) : (
+                                    <strong>
+                                        {history.length}
+                                    </strong>
 
-                    /* ================= HISTORY LIST ================= */
-
-                    <div
-                        className="cards"
-                        style={{
-                            marginTop: "20px"
-                        }}
-                    >
-
-                        {history.map(
-                            (entry, index) => (
-
-                                <div
-                                    className="card"
-                                    style={{
-                                        width: "250px"
-                                    }}
-                                    key={
-                                        `${entry.timestamp}-${index}`
-                                    }
-                                >
-
-                                    {/* IMAGE */}
-
-                                    {entry.imageSrc ? (
-
-                                        <img
-                                            src={
-                                                entry.imageSrc
-                                            }
-                                            alt={
-                                                entry.diseaseName
-                                            }
-                                            style={{
-                                                width: "100%",
-                                                height: "160px",
-                                                objectFit:
-                                                    "cover",
-                                                borderRadius:
-                                                    "10px",
-                                                marginBottom:
-                                                    "10px"
-                                            }}
-                                        />
-
-                                    ) : (
-
-                                        <div
-                                            style={{
-                                                height:
-                                                    "160px",
-                                                display:
-                                                    "flex",
-                                                alignItems:
-                                                    "center",
-                                                justifyContent:
-                                                    "center",
-                                                background:
-                                                    "#eee",
-                                                borderRadius:
-                                                    "10px",
-                                                marginBottom:
-                                                    "10px"
-                                            }}
-                                        >
-
-                                            🌱 No Image
-
-                                        </div>
-
-                                    )}
-
-
-                                    {/* DISEASE */}
-
-                                    <h3>
-                                        {
-                                            entry.diseaseName
-                                        }
-                                    </h3>
-
-
-                                    {/* CONFIDENCE */}
-
-                                    <p>
-
-                                        <strong>
-                                            Confidence:
-                                        </strong>{" "}
-
-                                        {entry.confidence}%
-
-                                    </p>
-
-
-                                    {/* TIMESTAMP */}
-
-                                    <p
-                                        style={{
-                                            fontSize:
-                                                "13px",
-                                            color:
-                                                "#777"
-                                        }}
-                                    >
-                                        {
-                                            entry.timestamp
-                                        }
-                                    </p>
+                                    <small>
+                                        Total Detections
+                                    </small>
 
                                 </div>
 
-                            )
-                        )}
+                            </div>
+
+
+                            <button
+                                type="button"
+                                className="history-clear-button"
+                                onClick={clearHistory}
+                                disabled={
+                                    history.length === 0
+                                }
+                            >
+                                🗑️ Clear History
+                            </button>
+
+                        </div>
 
                     </div>
 
-                )}
 
-            </div>
+                    {/* ==================================================
+                        EMPTY STATE
+                    ================================================== */}
+
+                    {history.length === 0 ? (
+
+                        <div className="result-box history-empty">
+
+                            <div className="history-empty-icon">
+                                📭
+                            </div>
+
+                            <h3>
+                                No Detection History
+                            </h3>
+
+                            <p>
+                                You haven't analyzed any crops yet.
+                                Start a disease detection to see your
+                                results here.
+                            </p>
+
+                            <Link to="/disease">
+
+                                <button>
+                                    🌱 Start Disease Detection
+                                </button>
+
+                            </Link>
+
+                        </div>
+
+                    ) : (
+
+                        /* ==================================================
+                            HISTORY RECORDS
+                        ================================================== */
+
+                        <div className="history-records">
+
+                            {history.map(
+                                (entry, index) => (
+
+                                    <div
+                                        className="history-record"
+                                        key={
+                                            `${entry.timestamp}-${index}`
+                                        }
+                                    >
 
 
-            {/* ================= FOOTER ================= */}
+                                        {/* IMAGE */}
+
+                                        <div className="history-record-image">
+
+                                            {entry.imageSrc ? (
+
+                                                <img
+                                                    src={entry.imageSrc}
+                                                    alt={
+                                                        entry.diseaseName ||
+                                                        "Crop detection"
+                                                    }
+                                                />
+
+                                            ) : (
+
+                                                <div className="history-no-image">
+                                                    🌱
+                                                </div>
+
+                                            )}
+
+                                        </div>
+
+
+                                        {/* MAIN INFORMATION */}
+
+                                        <div className="history-record-info">
+
+                                            <span className="history-record-label">
+                                                🔍 Detection Result
+                                            </span>
+
+
+                                            <h3>
+                                                {
+                                                    entry.diseaseName
+                                                }
+                                            </h3>
+
+
+                                            <p className="history-record-date">
+                                                📅 {entry.timestamp}
+                                            </p>
+
+                                        </div>
+
+
+                                        {/* CONFIDENCE */}
+
+                                        <div className="history-confidence">
+
+                                            <span>
+                                                Confidence
+                                            </span>
+
+                                            <strong>
+                                                {
+                                                    entry.confidence
+                                                }%
+                                            </strong>
+
+                                        </div>
+
+                                    </div>
+
+                                )
+                            )}
+
+                        </div>
+
+                    )}
+
+                </section>
+
+            </main>
+
+
+            {/* ==================================================
+                FOOTER
+            ================================================== */}
 
             <footer>
 
@@ -336,6 +349,7 @@ function History() {
             </footer>
 
         </>
+
     );
 
 }

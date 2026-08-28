@@ -4,11 +4,7 @@ import { Link } from "react-router-dom";
 import { loadCropModel } from "../Services/cropModel";
 import { analyzeCropHybrid } from "../Services/hybridDetection";
 
-import {
-    DISEASE_INFO,
-    ALT_CROPS
-} from "../data/diseaseInfo";
-
+import { DISEASE_INFO, ALT_CROPS } from "../data/diseaseInfo";
 import { saveToHistory } from "../Services/history";
 
 function Disease() {
@@ -19,14 +15,10 @@ function Disease() {
 
     const [selectedImage, setSelectedImage] = useState(null);
     const [previewUrl, setPreviewUrl] = useState("");
-
     const [result, setResult] = useState(null);
-
     const [isAnalyzing, setIsAnalyzing] = useState(false);
-
     const [error, setError] = useState("");
 
-    // Farm profile
     const [farmProfile, setFarmProfile] = useState(null);
 
 
@@ -38,19 +30,13 @@ function Disease() {
 
         loadCropModel()
             .then(() => {
-
-                console.log(
-                    "✅ Local crop model test passed!"
-                );
-
+                console.log("✅ Local crop model test passed!");
             })
             .catch((error) => {
-
                 console.error(
                     "❌ Local crop model test failed:",
                     error
                 );
-
             });
 
     }, []);
@@ -75,7 +61,8 @@ function Disease() {
                         JSON.parse(savedProfile)
                     );
 
-                } catch (error) {
+                }
+                catch (error) {
 
                     console.error(
                         "Failed to load farm profile:",
@@ -90,7 +77,6 @@ function Disease() {
 
         loadProfile();
 
-        // Update if user comes back from Home
         window.addEventListener(
             "storage",
             loadProfile
@@ -136,24 +122,13 @@ function Disease() {
 
     // ========================================================
     // WEATHER DISPLAY
-    // Handles new object format + old string format
     // ========================================================
 
     const getWeatherDisplay = () => {
 
         if (!farmProfile?.weather) {
-
             return "Weather not set";
-
         }
-
-        // New format:
-        // weather: {
-        //     temp,
-        //     humidity,
-        //     precipitation,
-        //     label
-        // }
 
         if (
             typeof farmProfile.weather === "object"
@@ -207,9 +182,6 @@ function Disease() {
 
         }
 
-        // Old format:
-        // weather: "28°C"
-
         return String(
             farmProfile.weather
         );
@@ -238,7 +210,6 @@ function Disease() {
         }
 
         setSelectedImage(file);
-
         setResult(null);
         setError("");
 
@@ -256,30 +227,30 @@ function Disease() {
 
     const imageToDataURL = (file) => {
 
-        return new Promise((resolve, reject) => {
+        return new Promise(
+            (resolve, reject) => {
 
-            const reader =
-                new FileReader();
+                const reader =
+                    new FileReader();
 
-            reader.onload = () => {
+                reader.onload = () => {
+                    resolve(reader.result);
+                };
 
-                resolve(reader.result);
+                reader.onerror = () => {
 
-            };
+                    reject(
+                        new Error(
+                            "Failed to read image."
+                        )
+                    );
 
-            reader.onerror = () => {
+                };
 
-                reject(
-                    new Error(
-                        "Failed to read image."
-                    )
-                );
+                reader.readAsDataURL(file);
 
-            };
-
-            reader.readAsDataURL(file);
-
-        });
+            }
+        );
 
     };
 
@@ -383,7 +354,6 @@ function Disease() {
                 );
 
             }
-
             else if (
                 detectionResult.mode === "offline"
             ) {
@@ -407,7 +377,6 @@ function Disease() {
             }
 
         }
-
         catch (error) {
 
             console.error(
@@ -421,7 +390,6 @@ function Disease() {
             );
 
         }
-
         finally {
 
             setIsAnalyzing(false);
@@ -441,9 +409,7 @@ function Disease() {
             !result ||
             result.mode !== "offline"
         ) {
-
             return null;
-
         }
 
         return (
@@ -451,20 +417,12 @@ function Disease() {
                 result.prediction
             ] || {
 
-                name:
-                    result.prediction,
-
-                cropFamily:
-                    "Unknown",
-
+                name: result.prediction,
+                cropFamily: "Unknown",
                 cause:
                     "No information available for this class.",
-
-                precautions:
-                    "-",
-
-                remedy:
-                    "-"
+                precautions: "-",
+                remedy: "-"
 
             }
         );
@@ -479,9 +437,7 @@ function Disease() {
     const renderResult = () => {
 
         if (!result) {
-
             return null;
-
         }
 
 
@@ -496,8 +452,6 @@ function Disease() {
             const analysis =
                 result.analysis;
 
-            // Gemini returned plain text
-
             if (
                 typeof analysis === "string"
             ) {
@@ -507,24 +461,16 @@ function Disease() {
                     <div className="result-box">
 
                         <div
-                            style={{
-                                background: "#e8f5e9",
-                                padding: "12px",
-                                borderRadius: "8px",
-                                marginBottom: "15px"
-                            }}
+                            className="result-status online-status"
                         >
-
                             <strong>
                                 🌐 Online — Gemini AI
                             </strong>
-
                         </div>
 
                         <p
                             style={{
-                                whiteSpace:
-                                    "pre-wrap",
+                                whiteSpace: "pre-wrap",
                                 lineHeight: "1.6"
                             }}
                         >
@@ -537,26 +483,16 @@ function Disease() {
 
             }
 
-
-            // Gemini returned structured data
-
             return (
 
                 <div className="result-box">
 
                     <div
-                        style={{
-                            background: "#e8f5e9",
-                            padding: "12px",
-                            borderRadius: "8px",
-                            marginBottom: "15px"
-                        }}
+                        className="result-status online-status"
                     >
-
                         <strong>
                             🌐 Online — Gemini AI
                         </strong>
-
                     </div>
 
                     <h2>
@@ -565,47 +501,31 @@ function Disease() {
                     </h2>
 
                     <p>
-
-                        <strong>
-                            Disease:
-                        </strong>{" "}
-
+                        <strong>Disease:</strong>{" "}
                         {analysis?.disease ||
                             "Unknown"}
-
                     </p>
 
                     <p>
-
-                        <strong>
-                            Cause:
-                        </strong>{" "}
-
+                        <strong>Cause:</strong>{" "}
                         {analysis?.cause ||
                             "Not available"}
-
                     </p>
 
                     <p>
-
                         <strong>
                             Precautions:
                         </strong>{" "}
-
                         {analysis?.precautions ||
                             "Not available"}
-
                     </p>
 
                     <p>
-
                         <strong>
                             Remedy:
                         </strong>{" "}
-
                         {analysis?.remedy ||
                             "Not available"}
-
                     </p>
 
                 </div>
@@ -634,11 +554,8 @@ function Disease() {
                     .toLowerCase()
                     .includes("healthy");
 
-            let severity =
-                0;
-
-            let recovery =
-                "";
+            let severity = 0;
+            let recovery = "";
 
             if (isHealthy) {
 
@@ -648,7 +565,6 @@ function Disease() {
                     "Not applicable — crop is healthy.";
 
             }
-
             else if (
                 confidence >= 80
             ) {
@@ -659,7 +575,6 @@ function Disease() {
                     "Moderate to low — act quickly.";
 
             }
-
             else if (
                 confidence >= 60
             ) {
@@ -670,7 +585,6 @@ function Disease() {
                     "Good — early stage, monitor closely.";
 
             }
-
             else {
 
                 severity = 25;
@@ -680,8 +594,6 @@ function Disease() {
 
             }
 
-
-            // Alternative crops
 
             const alternatives =
                 ALT_CROPS[
@@ -693,136 +605,71 @@ function Disease() {
 
                 <div className="result-box">
 
-                    {/* MODE */}
-
                     <div
-                        style={{
-                            background: "#fff3cd",
-                            padding: "10px",
-                            borderRadius: "8px",
-                            marginBottom: "12px"
-                        }}
+                        className="result-status offline-status"
                     >
-
                         <strong>
                             📴 Offline — Local Model
                         </strong>
-
                     </div>
-
-
-                    {/* DISEASE */}
 
                     <h2>
                         {info.name}
                     </h2>
 
-
-                    {/* CONFIDENCE */}
-
                     <p>
-
                         <strong>
                             Confidence:
                         </strong>{" "}
-
                         {confidence}%
-
                     </p>
 
-
-                    {/* SEVERITY */}
-
                     <p>
-
                         <strong>
                             Estimated severity:
                         </strong>
-
                     </p>
 
-                    <div
-                        style={{
-                            background:
-                                "#e0e0e0",
-                            borderRadius:
-                                "6px",
-                            height:
-                                "14px",
-                            overflow:
-                                "hidden",
-                            marginBottom:
-                                "10px"
-                        }}
-                    >
+                    <div className="severity-bar">
 
                         <div
+                            className="severity-fill"
                             style={{
-                                height:
-                                    "100%",
                                 width:
-                                    `${severity}%`,
-                                background:
-                                    "#e53935"
+                                    `${severity}%`
                             }}
                         />
 
                     </div>
 
-
-                    {/* RECOVERY */}
-
                     <p>
-
                         <strong>
                             Recovery chance:
                         </strong>{" "}
-
                         {recovery}
-
                     </p>
 
-
-                    {/* CAUSE */}
-
                     <p>
-
                         <strong>
                             Likely cause:
                         </strong>{" "}
-
                         {info.cause}
-
                     </p>
 
-
-                    {/* PRECAUTIONS */}
-
                     <p>
-
                         <strong>
                             Precautions:
                         </strong>{" "}
-
                         {info.precautions}
-
                     </p>
 
-
-                    {/* REMEDY */}
-
                     <p>
-
                         <strong>
                             Remedy:
                         </strong>{" "}
-
                         {info.remedy}
-
                     </p>
 
-
-                    {/* OTHER POSSIBILITIES */}
 
                     {result.predictions &&
                         result.predictions.length > 1 && (
@@ -830,11 +677,9 @@ function Disease() {
                             <>
 
                                 <p>
-
                                     <strong>
                                         Other possibilities:
                                     </strong>
-
                                 </p>
 
                                 <ul>
@@ -842,7 +687,9 @@ function Disease() {
                                     {result.predictions
                                         .slice(1, 3)
                                         .map(
-                                            (prediction) => {
+                                            (
+                                                prediction
+                                            ) => {
 
                                                 const otherInfo =
                                                     DISEASE_INFO[
@@ -861,18 +708,13 @@ function Disease() {
                                                             prediction.className
                                                         }
                                                     >
-
                                                         {otherName}
-
                                                         {" - "}
-
                                                         {Math.round(
                                                             prediction.probability *
                                                             100
                                                         )}
-
                                                         %
-
                                                     </li>
 
                                                 );
@@ -887,18 +729,14 @@ function Disease() {
                         )}
 
 
-                    {/* ALTERNATIVE CROPS */}
-
                     {alternatives.length > 0 && (
 
                         <>
 
                             <p>
-
                                 <strong>
                                     Alternative crops:
                                 </strong>
-
                             </p>
 
                             <ul>
@@ -974,16 +812,12 @@ function Disease() {
                             Image Capture
                         </Link>
 
-                        <Link to="/voice">
-                            Voice Assistant
+                        <Link to="/assistant">
+                            Farmer Assistant
                         </Link>
 
                         <Link to="/crop-calendar">
                             Crop Calendar
-                        </Link>
-
-                        <Link to="/language">
-                            Language
                         </Link>
 
                         <Link to="/history">
@@ -999,6 +833,23 @@ function Disease() {
                 </nav>
 
             </header>
+
+
+            {/* ================= INTRO ================= */}
+
+            <section className="hero">
+
+                <h1>
+                    Crop Disease Detection 🌱
+                </h1>
+
+                <p>
+                    Upload a crop image and analyze the
+                    health condition of your crop using
+                    AI-powered disease detection.
+                </p>
+
+            </section>
 
 
             {/* ================= FARM SUMMARY ================= */}
@@ -1020,10 +871,12 @@ function Disease() {
 
                             <Link to="/">
                                 Farm Profile
-                            </Link>{" "}
+                            </Link>
 
-                            on the Home page to see local
-                            weather and seasonal crop tips here.
+                            {" "}
+                            on the Home page to see
+                            local weather and seasonal
+                            crop tips here.
 
                         </p>
 
@@ -1042,7 +895,12 @@ function Disease() {
 
                                 <>
                                     {" "}
-                                    ({farmProfile.locationSub})
+                                    (
+                                    {
+                                        farmProfile.locationSub
+                                    }
+                                    )
+
                                 </>
 
                             )}
@@ -1050,20 +908,17 @@ function Disease() {
                             &nbsp;|&nbsp;
 
                             ☁️{" "}
-
                             {getWeatherDisplay()}
 
                             &nbsp;|&nbsp;
 
                             🌱 Soil:{" "}
-
                             {farmProfile.soilType ||
                                 "not set"}
 
                             &nbsp;|&nbsp;
 
                             🗓️{" "}
-
                             {getCurrentSeason()}
 
                             &nbsp;|&nbsp;
@@ -1081,83 +936,159 @@ function Disease() {
             </div>
 
 
-            {/* ================= DISEASE DETECTION ================= */}
+            {/* ================= IMAGE UPLOAD ================= */}
 
-            <div className="page-container">
+            <section className="page-container">
 
-                <h1>
-                    Crop Disease Detection 🌱
-                </h1>
+                <h2>
+                    Upload Crop Image
+                </h2>
 
                 <p>
-                    Upload a crop image and analyze the
-                    health condition of your crop.
+                    Upload a clear photo of a crop leaf
+                    or plant for analysis.
                 </p>
 
 
-                {/* ================= IMAGE UPLOAD ================= */}
+                <div
+                    className="crop-upload-area"
+                    onDragOver={(event) => {
 
-                <input
-                    type="file"
-                    id="cropImage"
-                    accept="image/*"
-                    onChange={
-                        handleImageChange
-                    }
-                />
+                        event.preventDefault();
+
+                        event.currentTarget.classList.add(
+                            "dragging"
+                        );
+
+                    }}
+                    onDragLeave={(event) => {
+
+                        event.preventDefault();
+
+                        event.currentTarget.classList.remove(
+                            "dragging"
+                        );
+
+                    }}
+                    onDrop={(event) => {
+
+                        event.preventDefault();
+
+                        event.currentTarget.classList.remove(
+                            "dragging"
+                        );
+
+                        const file =
+                            event.dataTransfer.files[0];
+
+                        if (
+                            file &&
+                            file.type.startsWith(
+                                "image/"
+                            )
+                        ) {
+
+                            setSelectedImage(file);
+
+                            setResult(null);
+
+                            setError("");
+
+                            const url =
+                                URL.createObjectURL(
+                                    file
+                                );
+
+                            setPreviewUrl(url);
+
+                        }
+
+                    }}
+                >
+
+                    <input
+                        type="file"
+                        id="cropImage"
+                        accept="image/*"
+                        onChange={handleImageChange}
+                        style={{
+                            display: "none"
+                        }}
+                    />
+
+
+                    <label
+                        htmlFor="cropImage"
+                        className="crop-upload-content"
+                    >
+
+                        <div className="crop-upload-icon">
+                            📷
+                        </div>
+
+                        <h3>
+                            Upload Crop Image
+                        </h3>
+
+                        <p>
+                            Drag and drop your crop photo here
+                        </p>
+
+                        <span>
+                            or click here to select an image
+                        </span>
+
+                        <div className="crop-upload-button">
+                            Select Image
+                        </div>
+
+                    </label>
+
+                </div>
 
 
                 {/* ================= IMAGE PREVIEW ================= */}
 
                 {previewUrl && (
 
-                    <img
-                        id="previewImage"
-                        src={previewUrl}
-                        alt="Crop Preview"
-                        style={{
-                            maxWidth: "100%",
-                            marginTop: "15px"
-                        }}
-                    />
+                    <div className="image-preview-container">
+
+                        <img
+                            id="previewImage"
+                            src={previewUrl}
+                            alt="Crop Preview"
+                            className="crop-preview"
+                        />
+
+                    </div>
 
                 )}
-
-                <br />
 
 
                 {/* ================= DETECT BUTTON ================= */}
 
-                <button
-                    onClick={detectDisease}
-                    disabled={isAnalyzing}
-                >
+                <div className="farm-actions">
 
-                    {isAnalyzing
-                        ? "🔍 Analyzing..."
-                        : "Detect Disease"}
+                    <button
+                        onClick={detectDisease}
+                        disabled={isAnalyzing}
+                    >
 
-                </button>
+                        {isAnalyzing
+                            ? "🔍 Analyzing..."
+                            : "🔬 Detect Disease"
+                        }
+
+                    </button>
+
+                </div>
 
 
                 {/* ================= ERROR ================= */}
 
                 {error && (
 
-                    <div
-                        style={{
-                            background:
-                                "#fdecea",
-                            color:
-                                "#b71c1c",
-                            padding:
-                                "12px",
-                            borderRadius:
-                                "8px",
-                            marginTop:
-                                "15px"
-                        }}
-                    >
+                    <div className="error-box">
 
                         <strong>
                             ❌ Analysis failed
@@ -1178,10 +1109,17 @@ function Disease() {
 
                     <div
                         style={{
-                            marginTop:
-                                "20px"
+                            marginTop: "20px"
                         }}
                     >
+
+                        <h2
+                            style={{
+                                textAlign: "center"
+                            }}
+                        >
+                            Analysis Result
+                        </h2>
 
                         {renderResult()}
 
@@ -1189,12 +1127,12 @@ function Disease() {
 
                 )}
 
-            </div>
+            </section>
 
 
             {/* ================= HOW IT WORKS ================= */}
 
-            <div className="page-container">
+            <section className="page-container">
 
                 <h1>
                     How It Works
@@ -1243,7 +1181,7 @@ function Disease() {
 
                 </div>
 
-            </div>
+            </section>
 
 
             {/* ================= FOOTER ================= */}
@@ -1271,6 +1209,5 @@ function Disease() {
     );
 
 }
-
 
 export default Disease;

@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-
 function CropCalendar() {
 
     // ========================================================
     // CROP GROWTH STAGE DATA
-    // (approximate agronomic stage windows, in days after sowing)
     // ========================================================
 
     const CROP_STAGE_DATA = {
@@ -124,6 +122,10 @@ function CropCalendar() {
     };
 
 
+    // ========================================================
+    // FARMER CONDITION OPTIONS
+    // ========================================================
+
     const FARMER_CONDITION_OPTIONS = [
         "Healthy",
         "Leaf Yellowing",
@@ -135,22 +137,61 @@ function CropCalendar() {
 
 
     // ========================================================
-    // IRRIGATION SCHEDULING DATA
-    // (irrigation interval in days, and how many days before
-    //  harvest to stop irrigating)
+    // IRRIGATION / TASK DATA
     // ========================================================
 
     const CROP_TASK_INFO = {
-        Wheat: { irrigationIntervalDays: 12, stopIrrigationDaysBeforeHarvest: 15 },
-        Rice: { irrigationIntervalDays: 4, stopIrrigationDaysBeforeHarvest: 10 },
-        Maize: { irrigationIntervalDays: 8, stopIrrigationDaysBeforeHarvest: 12 },
-        Cotton: { irrigationIntervalDays: 10, stopIrrigationDaysBeforeHarvest: 20 },
-        Soybean: { irrigationIntervalDays: 8, stopIrrigationDaysBeforeHarvest: 12 },
-        Groundnut: { irrigationIntervalDays: 8, stopIrrigationDaysBeforeHarvest: 15 },
-        Mustard: { irrigationIntervalDays: 12, stopIrrigationDaysBeforeHarvest: 15 },
-        Potato: { irrigationIntervalDays: 6, stopIrrigationDaysBeforeHarvest: 10 },
-        Sugarcane: { irrigationIntervalDays: 10, stopIrrigationDaysBeforeHarvest: 25 },
-        Barley: { irrigationIntervalDays: 12, stopIrrigationDaysBeforeHarvest: 15 }
+
+        Wheat: {
+            irrigationIntervalDays: 12,
+            stopIrrigationDaysBeforeHarvest: 15
+        },
+
+        Rice: {
+            irrigationIntervalDays: 4,
+            stopIrrigationDaysBeforeHarvest: 10
+        },
+
+        Maize: {
+            irrigationIntervalDays: 8,
+            stopIrrigationDaysBeforeHarvest: 12
+        },
+
+        Cotton: {
+            irrigationIntervalDays: 10,
+            stopIrrigationDaysBeforeHarvest: 20
+        },
+
+        Soybean: {
+            irrigationIntervalDays: 8,
+            stopIrrigationDaysBeforeHarvest: 12
+        },
+
+        Groundnut: {
+            irrigationIntervalDays: 8,
+            stopIrrigationDaysBeforeHarvest: 15
+        },
+
+        Mustard: {
+            irrigationIntervalDays: 12,
+            stopIrrigationDaysBeforeHarvest: 15
+        },
+
+        Potato: {
+            irrigationIntervalDays: 6,
+            stopIrrigationDaysBeforeHarvest: 10
+        },
+
+        Sugarcane: {
+            irrigationIntervalDays: 10,
+            stopIrrigationDaysBeforeHarvest: 25
+        },
+
+        Barley: {
+            irrigationIntervalDays: 12,
+            stopIrrigationDaysBeforeHarvest: 15
+        }
+
     };
 
 
@@ -161,17 +202,21 @@ function CropCalendar() {
     const [crop, setCrop] = useState("");
     const [location, setLocation] = useState("");
     const [sowingDate, setSowingDate] = useState("");
-    const [farmerCondition, setFarmerCondition] = useState("Healthy");
+    const [farmerCondition, setFarmerCondition] =
+        useState("Healthy");
 
     const [weather, setWeather] = useState(null);
-    const [weatherLoading, setWeatherLoading] = useState(false);
-    const [weatherError, setWeatherError] = useState("");
+    const [weatherLoading, setWeatherLoading] =
+        useState(false);
+
+    const [weatherError, setWeatherError] =
+        useState("");
 
     const [result, setResult] = useState(null);
 
 
     // ========================================================
-    // PREFILL FROM SAVED FARM PROFILE
+    // LOAD SAVED DATA
     // ========================================================
 
     useEffect(() => {
@@ -179,34 +224,48 @@ function CropCalendar() {
         const savedProfile =
             localStorage.getItem("farmProfile");
 
-        if (!savedProfile) {
-            return;
-        }
+        if (savedProfile) {
 
-        try {
+            try {
 
-            const profile =
-                JSON.parse(savedProfile);
+                const profile =
+                    JSON.parse(savedProfile);
 
-            if (profile.locationSub) {
-                setLocation(profile.locationSub);
+                if (profile.locationSub) {
+
+                    setLocation(
+                        profile.locationSub
+                    );
+
+                }
+                else if (
+                    profile.location &&
+                    profile.location !== "Not set"
+                ) {
+
+                    setLocation(
+                        profile.location
+                    );
+
+                }
+
             }
-            else if (profile.location && profile.location !== "Not set") {
-                setLocation(profile.location);
+            catch (error) {
+
+                console.error(
+                    "Failed to load farm profile:",
+                    error
+                );
+
             }
 
         }
-        catch (error) {
 
-            console.error(
-                "Failed to load farm profile:",
-                error
-            );
-
-        }
 
         const savedCalendar =
-            localStorage.getItem("cropCalendarProfile");
+            localStorage.getItem(
+                "cropCalendarProfile"
+            );
 
         if (!savedCalendar) {
             return;
@@ -217,10 +276,23 @@ function CropCalendar() {
             const saved =
                 JSON.parse(savedCalendar);
 
-            if (saved.crop) setCrop(saved.crop);
-            if (saved.location) setLocation(saved.location);
-            if (saved.sowingDate) setSowingDate(saved.sowingDate);
-            if (saved.farmerCondition) setFarmerCondition(saved.farmerCondition);
+            if (saved.crop) {
+                setCrop(saved.crop);
+            }
+
+            if (saved.location) {
+                setLocation(saved.location);
+            }
+
+            if (saved.sowingDate) {
+                setSowingDate(saved.sowingDate);
+            }
+
+            if (saved.farmerCondition) {
+                setFarmerCondition(
+                    saved.farmerCondition
+                );
+            }
 
         }
         catch (error) {
@@ -236,7 +308,7 @@ function CropCalendar() {
 
 
     // ========================================================
-    // WEATHER LOOKUP (uses browser geolocation, same source as Home)
+    // WEATHER LOOKUP
     // ========================================================
 
     const fetchWeatherForCurrentLocation = () => {
@@ -259,8 +331,10 @@ function CropCalendar() {
 
                 try {
 
-                    const { latitude, longitude } =
-                        position.coords;
+                    const {
+                        latitude,
+                        longitude
+                    } = position.coords;
 
                     const url =
                         `https://api.open-meteo.com/v1/forecast` +
@@ -269,19 +343,34 @@ function CropCalendar() {
                         `&current=temperature_2m,relative_humidity_2m,precipitation,weather_code` +
                         `&timezone=auto`;
 
-                    const response = await fetch(url);
+                    const response =
+                        await fetch(url);
 
                     if (!response.ok) {
-                        throw new Error("Weather request failed");
+
+                        throw new Error(
+                            "Weather request failed"
+                        );
+
                     }
 
-                    const data = await response.json();
-                    const current = data.current;
+                    const data =
+                        await response.json();
+
+                    const current =
+                        data.current;
 
                     setWeather({
-                        temp: current.temperature_2m,
-                        humidity: current.relative_humidity_2m,
-                        precipitation: current.precipitation
+
+                        temp:
+                            current.temperature_2m,
+
+                        humidity:
+                            current.relative_humidity_2m,
+
+                        precipitation:
+                            current.precipitation
+
                     });
 
                 }
@@ -298,7 +387,9 @@ function CropCalendar() {
 
                 }
                 finally {
+
                     setWeatherLoading(false);
+
                 }
 
             },
@@ -313,14 +404,19 @@ function CropCalendar() {
 
             },
 
-            { enableHighAccuracy: true, timeout: 15000, maximumAge: 300000 }
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 300000
+            }
+
         );
 
     };
 
 
     // ========================================================
-    // HELPERS
+    // DAYS SINCE SOWING
     // ========================================================
 
     const getDaysSinceSowing = (dateString) => {
@@ -329,22 +425,37 @@ function CropCalendar() {
             return null;
         }
 
-        const sown = new Date(dateString);
-        const today = new Date();
+        const sown =
+            new Date(dateString);
+
+        const today =
+            new Date();
 
         sown.setHours(0, 0, 0, 0);
         today.setHours(0, 0, 0, 0);
 
-        const diffMs = today - sown;
-        const days = Math.round(diffMs / (1000 * 60 * 60 * 24));
+        const diffMs =
+            today - sown;
 
-        return days;
+        return Math.round(
+            diffMs /
+            (1000 * 60 * 60 * 24)
+        );
+
     };
 
 
-    const getGrowthStage = (cropName, days) => {
+    // ========================================================
+    // GET GROWTH STAGE
+    // ========================================================
 
-        const cropData = CROP_STAGE_DATA[cropName];
+    const getGrowthStage = (
+        cropName,
+        days
+    ) => {
+
+        const cropData =
+            CROP_STAGE_DATA[cropName];
 
         if (!cropData || days === null) {
             return null;
@@ -353,8 +464,11 @@ function CropCalendar() {
         if (days < 0) {
 
             return {
+
                 name: "Not Sown Yet",
+
                 progressPercent: 0
+
             };
 
         }
@@ -362,66 +476,138 @@ function CropCalendar() {
         if (days >= cropData.totalDays) {
 
             return {
+
                 name: "Past Harvest Window",
+
                 progressPercent: 100
+
             };
 
         }
 
         const stage =
             cropData.stages.find(
-                (s) => days >= s.start && days < s.end
-            ) || cropData.stages[cropData.stages.length - 1];
+                (s) =>
+                    days >= s.start &&
+                    days < s.end
+            ) ||
+            cropData.stages[
+                cropData.stages.length - 1
+            ];
 
         const progressPercent =
-            Math.min(100, Math.round((days / cropData.totalDays) * 100));
+            Math.min(
+                100,
+                Math.round(
+                    (days / cropData.totalDays) * 100
+                )
+            );
 
-        return { ...stage, progressPercent, daysIntoStage: days - stage.start };
+        return {
+
+            ...stage,
+
+            progressPercent,
+
+            daysIntoStage:
+                days - stage.start
+
+        };
+
     };
 
 
-    // Simple deterministic pseudo-index, stands in for a real
-    // satellite (NDVI) feed until one is connected.
-    const getSimulatedVegetationIndex = (seedString) => {
+    // ========================================================
+    // SIMULATED VEGETATION INDEX
+    // ========================================================
+
+    const getSimulatedVegetationIndex = (
+        seedString
+    ) => {
 
         let hash = 0;
 
-        for (let i = 0; i < seedString.length; i++) {
-            hash = (hash * 31 + seedString.charCodeAt(i)) % 1000;
+        for (
+            let i = 0;
+            i < seedString.length;
+            i++
+        ) {
+
+            hash =
+                (
+                    hash * 31 +
+                    seedString.charCodeAt(i)
+                ) % 1000;
+
         }
 
-        // Map to a plausible NDVI-like range of 0.30 - 0.85
-        const index = 0.30 + (hash / 1000) * 0.55;
+        const index =
+            0.30 +
+            (hash / 1000) * 0.55;
 
-        return Math.round(index * 100) / 100;
+        return Math.round(
+            index * 100
+        ) / 100;
+
     };
 
 
-    // Builds an irrigation / fertilizer / pest-check calendar
-    // by projecting day-offsets onto real calendar dates from
-    // the sowing date.
-    const generateTaskSchedule = (cropName, sowingDateString) => {
+    // ========================================================
+    // GENERATE TASK SCHEDULE
+    // ========================================================
 
-        const cropData = CROP_STAGE_DATA[cropName];
-        const taskInfo = CROP_TASK_INFO[cropName];
+    const generateTaskSchedule = (
+        cropName,
+        sowingDateString
+    ) => {
+
+        const cropData =
+            CROP_STAGE_DATA[cropName];
+
+        const taskInfo =
+            CROP_TASK_INFO[cropName];
 
         if (!cropData || !taskInfo) {
             return [];
         }
 
-        const sowing = new Date(sowingDateString);
+        const sowing =
+            new Date(sowingDateString);
+
         const tasks = [];
 
-        const addTask = (dayOffset, type, note) => {
+        const addTask = (
+            dayOffset,
+            type,
+            note
+        ) => {
 
-            const date = new Date(sowing);
-            date.setDate(date.getDate() + dayOffset);
+            const date =
+                new Date(sowing);
 
-            tasks.push({ dayOffset, date, type, note });
+            date.setDate(
+                date.getDate() + dayOffset
+            );
+
+            tasks.push({
+
+                dayOffset,
+                date,
+                type,
+                note
+
+            });
+
         };
 
-        const [germination, vegetative, flowering, grainFilling] =
-            cropData.stages;
+
+        const [
+            germination,
+            vegetative,
+            flowering,
+            grainFilling
+        ] = cropData.stages;
+
 
         // FERTILIZER
 
@@ -434,104 +620,184 @@ function CropCalendar() {
         if (vegetative) {
 
             addTask(
-                Math.round(vegetative.start + (vegetative.end - vegetative.start) * 0.3),
+
+                Math.round(
+                    vegetative.start +
+                    (
+                        vegetative.end -
+                        vegetative.start
+                    ) * 0.3
+                ),
+
                 "Fertilizer",
+
                 "Apply first top-dress fertilizer (nitrogen) during vegetative growth."
+
             );
 
         }
+
 
         if (flowering) {
 
             addTask(
+
                 flowering.start,
+
                 "Fertilizer",
+
                 "Apply second top-dress fertilizer ahead of flowering."
+
             );
 
         }
 
-        // PESTICIDE / PEST SCOUTING
+
+        // PEST CHECK
 
         if (vegetative) {
 
             addTask(
+
                 vegetative.start + 10,
+
                 "Pesticide / Pest Check",
+
                 "Scout for early-stage pests and disease symptoms."
+
             );
 
         }
+
 
         if (flowering) {
 
             addTask(
+
                 flowering.start,
+
                 "Pesticide / Pest Check",
+
                 "Check for flowering-stage pests — a critical yield-impact window."
+
             );
 
         }
+
 
         if (grainFilling) {
 
             addTask(
-                grainFilling.start + Math.round((grainFilling.end - grainFilling.start) / 2),
+
+                grainFilling.start +
+                Math.round(
+                    (
+                        grainFilling.end -
+                        grainFilling.start
+                    ) / 2
+                ),
+
                 "Pesticide / Pest Check",
+
                 "Mid grain-filling pest and disease check."
+
             );
 
         }
+
 
         // IRRIGATION
 
         const lastIrrigationDay =
-            cropData.totalDays - taskInfo.stopIrrigationDaysBeforeHarvest;
+            cropData.totalDays -
+            taskInfo.stopIrrigationDaysBeforeHarvest;
+
 
         for (
-            let day = taskInfo.irrigationIntervalDays;
+            let day =
+                taskInfo.irrigationIntervalDays;
+
             day <= lastIrrigationDay;
-            day += taskInfo.irrigationIntervalDays
+
+            day +=
+                taskInfo.irrigationIntervalDays
         ) {
 
             addTask(
+
                 day,
+
                 "Irrigation",
+
                 "Scheduled irrigation for this growth stage."
+
             );
 
         }
 
-        tasks.sort((a, b) => a.dayOffset - b.dayOffset);
+
+        tasks.sort(
+            (a, b) =>
+                a.dayOffset -
+                b.dayOffset
+        );
 
         return tasks;
-    };
 
-
-    const getTaskStatus = (date) => {
-
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-
-        const taskDate = new Date(date);
-        taskDate.setHours(0, 0, 0, 0);
-
-        if (taskDate < today) {
-            return "Overdue";
-        }
-
-        if (taskDate.getTime() === today.getTime()) {
-            return "Today";
-        }
-
-        return "Upcoming";
     };
 
 
     // ========================================================
-    // RUN THE FULL CHECK
-    // (Crop + Location + Sowing Date -> Stage -> Compare data
-    //  -> Detect abnormality -> Risk -> Recommendation)
+    // TASK STATUS
+    // ========================================================
+
+    const getTaskStatus = (date) => {
+
+        const today =
+            new Date();
+
+        today.setHours(
+            0,
+            0,
+            0,
+            0
+        );
+
+        const taskDate =
+            new Date(date);
+
+        taskDate.setHours(
+            0,
+            0,
+            0,
+            0
+        );
+
+        if (
+            taskDate <
+            today
+        ) {
+
+            return "Overdue";
+
+        }
+
+        if (
+            taskDate.getTime() ===
+            today.getTime()
+        ) {
+
+            return "Today";
+
+        }
+
+        return "Upcoming";
+
+    };
+
+
+    // ========================================================
+    // RUN CHECK
     // ========================================================
 
     const runCheck = () => {
@@ -539,178 +805,358 @@ function CropCalendar() {
         if (!crop || !sowingDate) {
 
             setResult({
-                error: "Please select a crop and sowing date to continue."
+
+                error:
+                    "Please select a crop and sowing date to continue."
+
             });
 
             return;
         }
 
-        const days = getDaysSinceSowing(sowingDate);
-        const stage = getGrowthStage(crop, days);
 
-        if (!stage || stage.name === "Not Sown Yet") {
+        const days =
+            getDaysSinceSowing(
+                sowingDate
+            );
+
+        const stage =
+            getGrowthStage(
+                crop,
+                days
+            );
+
+
+        if (
+            !stage ||
+            stage.name === "Not Sown Yet"
+        ) {
 
             setResult({
-                error: "Sowing date can't be in the future for this check."
+
+                error:
+                    "Sowing date can't be in the future for this check."
+
             });
 
             return;
         }
 
+
         localStorage.setItem(
+
             "cropCalendarProfile",
-            JSON.stringify({ crop, location, sowingDate, farmerCondition })
+
+            JSON.stringify({
+
+                crop,
+                location,
+                sowingDate,
+                farmerCondition
+
+            })
+
         );
+
 
         const abnormalities = [];
 
+
         const vegIndex =
             getSimulatedVegetationIndex(
+
                 `${crop}-${location}-${sowingDate}-${days}`
+
             );
 
-        if (stage.tempMin !== undefined) {
 
-            if (weather && weather.temp !== undefined) {
+        // WEATHER CHECK
 
-                if (weather.temp < stage.tempMin - 3) {
+        if (
+            stage.tempMin !== undefined
+        ) {
+
+            if (
+                weather &&
+                weather.temp !== undefined
+            ) {
+
+                if (
+                    weather.temp <
+                    stage.tempMin - 3
+                ) {
 
                     abnormalities.push({
+
                         source: "Weather",
+
                         type: "Cold Stress",
-                        message: `Current temperature (${Math.round(weather.temp)}°C) is well below the ideal range (${stage.tempMin}-${stage.tempMax}°C) for ${stage.name}.`
+
+                        message:
+                            `Current temperature (${Math.round(weather.temp)}°C) is well below the ideal range (${stage.tempMin}-${stage.tempMax}°C) for ${stage.name}.`
+
                     });
 
                 }
-                else if (weather.temp > stage.tempMax + 3) {
+                else if (
+                    weather.temp >
+                    stage.tempMax + 3
+                ) {
 
                     abnormalities.push({
+
                         source: "Weather",
+
                         type: "Heat Stress",
-                        message: `Current temperature (${Math.round(weather.temp)}°C) is well above the ideal range (${stage.tempMin}-${stage.tempMax}°C) for ${stage.name}.`
+
+                        message:
+                            `Current temperature (${Math.round(weather.temp)}°C) is well above the ideal range (${stage.tempMin}-${stage.tempMax}°C) for ${stage.name}.`
+
                     });
 
                 }
 
             }
 
-            if (weather && weather.precipitation !== undefined && weather.precipitation > stage.rainMax) {
+
+            if (
+                weather &&
+                weather.precipitation !== undefined &&
+                weather.precipitation >
+                stage.rainMax
+            ) {
 
                 abnormalities.push({
+
                     source: "Weather",
+
                     type: "Waterlogging Risk",
-                    message: `Recent rainfall (${weather.precipitation} mm) exceeds the comfortable limit (${stage.rainMax} mm) for ${stage.name}, raising waterlogging/disease risk.`
+
+                    message:
+                        `Recent rainfall (${weather.precipitation} mm) exceeds the comfortable limit (${stage.rainMax} mm) for ${stage.name}, raising waterlogging/disease risk.`
+
                 });
 
             }
 
         }
 
+
+        // VEGETATION INDEX
+
         if (vegIndex < 0.45) {
 
             abnormalities.push({
+
                 source: "Satellite",
+
                 type: "Vegetation Stress",
-                message: `Satellite vegetation index is low (${vegIndex}), which can indicate canopy stress or sparse growth for this stage.`
+
+                message:
+                    `Satellite vegetation index is low (${vegIndex}), which can indicate canopy stress or sparse growth for this stage.`
+
             });
 
         }
 
-        if (farmerCondition !== "Healthy") {
+
+        // FARMER CONDITION
+
+        if (
+            farmerCondition !==
+            "Healthy"
+        ) {
 
             const FARMER_RISK_TYPE = {
-                "Leaf Yellowing": "Nutrient Stress",
-                "Wilting": "Water Stress",
-                "Pest Damage": "Pest Risk",
-                "Waterlogging": "Waterlogging Risk",
-                "Stunted Growth": "Growth Stress"
+
+                "Leaf Yellowing":
+                    "Nutrient Stress",
+
+                "Wilting":
+                    "Water Stress",
+
+                "Pest Damage":
+                    "Pest Risk",
+
+                "Waterlogging":
+                    "Waterlogging Risk",
+
+                "Stunted Growth":
+                    "Growth Stress"
+
             };
 
+
             abnormalities.push({
-                source: "Farmer Report",
-                type: FARMER_RISK_TYPE[farmerCondition] || "Field Issue",
-                message: `Field observation reported: ${farmerCondition}.`
+
+                source:
+                    "Farmer Report",
+
+                type:
+                    FARMER_RISK_TYPE[
+                        farmerCondition
+                    ] ||
+                    "Field Issue",
+
+                message:
+                    `Field observation reported: ${farmerCondition}.`
+
             });
 
         }
 
-        let riskLevel = "Low";
 
-        if (abnormalities.length === 1) {
-            riskLevel = "Medium";
+        // RISK
+
+        let riskLevel =
+            "Low";
+
+        if (
+            abnormalities.length === 1
+        ) {
+
+            riskLevel =
+                "Medium";
+
         }
-        else if (abnormalities.length >= 2) {
-            riskLevel = "High";
+        else if (
+            abnormalities.length >= 2
+        ) {
+
+            riskLevel =
+                "High";
+
         }
+
+
+        // RECOMMENDATIONS
 
         const recommendations = [];
 
-        if (riskLevel === "Low") {
+
+        if (
+            riskLevel === "Low"
+        ) {
 
             recommendations.push(
+
                 "No abnormal conditions detected. Continue with routine monitoring and normal irrigation/fertilizer schedule for this stage."
+
             );
 
         }
         else {
 
-            abnormalities.forEach((item) => {
+            abnormalities.forEach(
+                (item) => {
 
-                if (item.message.includes("below the ideal range")) {
+                    if (
+                        item.message.includes(
+                            "below the ideal range"
+                        )
+                    ) {
 
-                    recommendations.push(
-                        "Consider protective measures against cold stress (e.g. light irrigation in the evening, mulching, or delaying any pesticide spray until temperatures recover)."
-                    );
+                        recommendations.push(
+
+                            "Consider protective measures against cold stress (e.g. light irrigation in the evening, mulching, or delaying any pesticide spray until temperatures recover)."
+
+                        );
+
+                    }
+
+
+                    if (
+                        item.message.includes(
+                            "above the ideal range"
+                        )
+                    ) {
+
+                        recommendations.push(
+
+                            "Increase irrigation frequency and consider shade/mulching to reduce heat stress during this stage."
+
+                        );
+
+                    }
+
+
+                    if (
+                        item.message.includes(
+                            "waterlogging"
+                        )
+                    ) {
+
+                        recommendations.push(
+
+                            "Ensure field drainage is clear to prevent waterlogging and root/fungal disease."
+
+                        );
+
+                    }
+
+
+                    if (
+                        item.message.includes(
+                            "vegetation index"
+                        )
+                    ) {
+
+                        recommendations.push(
+
+                            "Inspect the field in person for pest, nutrient deficiency, or water stress symptoms — the low index may reflect an early-stage issue."
+
+                        );
+
+                    }
+
+
+                    if (
+                        item.source ===
+                        "Farmer Report"
+                    ) {
+
+                        recommendations.push(
+
+                            `Address the reported "${farmerCondition}" symptom — consult the Disease Detection tool if a leaf/plant photo is available.`
+
+                        );
+
+                    }
 
                 }
-
-                if (item.message.includes("above the ideal range")) {
-
-                    recommendations.push(
-                        "Increase irrigation frequency and consider shade/mulching to reduce heat stress during this stage."
-                    );
-
-                }
-
-                if (item.message.includes("waterlogging")) {
-
-                    recommendations.push(
-                        "Ensure field drainage is clear to prevent waterlogging and root/fungal disease."
-                    );
-
-                }
-
-                if (item.message.includes("vegetation index")) {
-
-                    recommendations.push(
-                        "Inspect the field in person for pest, nutrient deficiency, or water stress symptoms — the low index may reflect an early-stage issue."
-                    );
-
-                }
-
-                if (item.source === "Farmer Report") {
-
-                    recommendations.push(
-                        `Address the reported "${farmerCondition}" symptom — consult the Disease Detection tool if a leaf/plant photo is available.`
-                    );
-
-                }
-
-            });
+            );
 
         }
 
+
         const taskSchedule =
-            generateTaskSchedule(crop, sowingDate);
+            generateTaskSchedule(
+                crop,
+                sowingDate
+            );
+
 
         setResult({
+
             days,
+
             stage,
+
             vegIndex,
+
             abnormalities,
+
             riskLevel,
-            recommendations: [...new Set(recommendations)],
+
+            recommendations:
+                [
+                    ...new Set(
+                        recommendations
+                    )
+                ],
+
             taskSchedule
+
         });
 
     };
@@ -747,16 +1193,12 @@ function CropCalendar() {
                             Image Capture
                         </Link>
 
-                        <Link to="/voice">
-                            Voice Assistant
+                        <Link to="/assistant">
+                            Farmer Assistant
                         </Link>
 
                         <Link to="/crop-calendar">
                             Crop Calendar
-                        </Link>
-
-                        <Link to="/language">
-                            Language
                         </Link>
 
                         <Link to="/history">
@@ -773,107 +1215,234 @@ function CropCalendar() {
 
             </header>
 
+{/* ==================================================
+                HERO
+            ================================================== */}
 
-            {/* ================= INTRO ================= */}
-
-            <div className="page-container">
+            <section className="hero">
 
                 <h1>
                     Crop Calendar & Risk Alert 📅
                 </h1>
 
-            </div>
+                <p>
+                    Track your crop's growth stage,
+                    monitor field conditions, identify
+                    potential risks and receive timely
+                    farming recommendations.
+                </p>
+
+            </section>
 
 
             {/* ================= INPUT FORM ================= */}
 
-            <div className="page-container">
+            <div className="page-container crop-information">
 
                 <h1>
-                    Step 1: Crop, Location & Sowing Date
+                    🌾 Crop Information
                 </h1>
 
-                <select
-                    value={crop}
-                    onChange={(event) => setCrop(event.target.value)}
-                >
+                <p>
+                    Enter your crop details to calculate
+                    the current growth stage, identify
+                    potential risks and generate a
+                    farming task schedule.
+                </p>
 
-                    <option value="">
-                        Select crop
-                    </option>
 
-                    {Object.keys(CROP_STAGE_DATA).map((cropName) => (
+                <div className="crop-form">
 
-                        <option key={cropName} value={cropName}>
-                            {cropName}
-                        </option>
+                    {/* CROP */}
 
-                    ))}
+                    <div className="form-group">
 
-                </select>
+                        <label>
+                            🌱 Select Crop
+                        </label>
 
-                <input
-                    type="text"
-                    value={location}
-                    onChange={(event) => setLocation(event.target.value)}
-                    placeholder="Location (village / district)"
-                />
+                        <select
+                            value={crop}
+                            onChange={(event) =>
+                                setCrop(
+                                    event.target.value
+                                )
+                            }
+                        >
 
-                <input
-                    type="date"
-                    value={sowingDate}
-                    onChange={(event) => setSowingDate(event.target.value)}
-                />
+                            <option value="">
+                                Select crop
+                            </option>
 
-                <select
-                    value={farmerCondition}
-                    onChange={(event) => setFarmerCondition(event.target.value)}
-                >
+                            {Object.keys(
+                                CROP_STAGE_DATA
+                            ).map(
+                                (cropName) => (
 
-                    {FARMER_CONDITION_OPTIONS.map((option) => (
+                                    <option
+                                        key={cropName}
+                                        value={cropName}
+                                    >
+                                        {cropName}
+                                    </option>
 
-                        <option key={option} value={option}>
-                            {option === "Healthy"
-                                ? "Field looks healthy (default)"
-                                : `Field observation: ${option}`}
-                        </option>
+                                )
+                            )}
 
-                    ))}
+                        </select>
 
-                </select>
+                    </div>
 
-                <div className="farm-actions">
+
+                    {/* LOCATION */}
+
+                    <div className="form-group">
+
+                        <label>
+                            📍 Location
+                        </label>
+
+                        <input
+                            type="text"
+                            value={location}
+                            onChange={(event) =>
+                                setLocation(
+                                    event.target.value
+                                )
+                            }
+                            placeholder="Village / District"
+                        />
+
+                    </div>
+
+
+                    {/* SOWING DATE */}
+
+                    <div className="form-group">
+
+                        <label>
+                            📅 Sowing Date
+                        </label>
+
+                        <input
+                            type="date"
+                            value={sowingDate}
+                            onChange={(event) =>
+                                setSowingDate(
+                                    event.target.value
+                                )
+                            }
+                        />
+
+                    </div>
+
+
+                    {/* FIELD CONDITION */}
+
+                    <div className="form-group">
+
+                        <label>
+                            🌿 Field Condition
+                        </label>
+
+                        <select
+                            value={
+                                farmerCondition
+                            }
+                            onChange={(event) =>
+                                setFarmerCondition(
+                                    event.target.value
+                                )
+                            }
+                        >
+
+                            {FARMER_CONDITION_OPTIONS.map(
+                                (option) => (
+
+                                    <option
+                                        key={option}
+                                        value={option}
+                                    >
+                                        {option}
+                                    </option>
+
+                                )
+                            )}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                {/* ACTION BUTTONS */}
+
+                <div className="calendar-actions">
 
                     <button
-                        onClick={fetchWeatherForCurrentLocation}
-                        disabled={weatherLoading}
+                        onClick={
+                            fetchWeatherForCurrentLocation
+                        }
+                        disabled={
+                            weatherLoading
+                        }
                     >
 
                         {weatherLoading
                             ? "📍 Fetching Weather..."
-                            : "📍 Use Live Weather"}
+                            : "📍 Use Live Weather"
+                        }
 
                     </button>
 
-                    <button onClick={runCheck}>
+
+                    <button
+                        onClick={runCheck}
+                    >
                         🔎 Run Crop Calendar Check
                     </button>
 
                 </div>
 
+
+                {/* WEATHER ERROR */}
+
                 {weatherError && (
 
-                    <p style={{ textAlign: "center", color: "#c0392b" }}>
+                    <p className="weather-error">
                         {weatherError}
                     </p>
 
                 )}
 
+
+                {/* WEATHER */}
+
                 {weather && (
 
-                    <p style={{ textAlign: "center" }}>
-                        Live weather: {Math.round(weather.temp)}°C, humidity{" "}
-                        {weather.humidity}%, rain {weather.precipitation} mm
+                    <p className="weather-info">
+
+                        Live weather:{" "}
+
+                        <strong>
+                            {Math.round(
+                                weather.temp
+                            )}°C
+                        </strong>
+
+                        , humidity{" "}
+
+                        <strong>
+                            {weather.humidity}%
+                        </strong>
+
+                        , rain{" "}
+
+                        <strong>
+                            {weather.precipitation} mm
+                        </strong>
+
                     </p>
 
                 )}
@@ -891,56 +1460,122 @@ function CropCalendar() {
                         Results
                     </h1>
 
+
                     {result.error ? (
 
                         <div className="result-box">
-                            <p>{result.error}</p>
+
+                            <p>
+                                {result.error}
+                            </p>
+
                         </div>
 
                     ) : (
 
                         <>
 
+                            {/* SUMMARY */}
+
                             <div className="farm-context">
 
                                 <div className="farm-card">
-                                    <h4>Days Since Sowing</h4>
-                                    <div className="farm-value">{result.days}</div>
-                                    <div className="farm-sub">days</div>
-                                </div>
 
-                                <div className="farm-card">
-                                    <h4>Expected Growth Stage</h4>
-                                    <div className="farm-value">{result.stage.name}</div>
-                                    <div className="farm-sub">
-                                        {result.stage.progressPercent}% through crop cycle
+                                    <h4>
+                                        Days Since Sowing
+                                    </h4>
+
+                                    <div className="farm-value">
+                                        {result.days}
                                     </div>
+
+                                    <div className="farm-sub">
+                                        days
+                                    </div>
+
                                 </div>
 
-                                <div className="farm-card">
-                                    <h4>Satellite Vegetation Index</h4>
-                                    <div className="farm-value">{result.vegIndex}</div>
-                                    <div className="farm-sub">simulated NDVI-style score</div>
-                                </div>
 
                                 <div className="farm-card">
-                                    <h4>Risk Level</h4>
+
+                                    <h4>
+                                        Expected Growth Stage
+                                    </h4>
+
+                                    <div className="farm-value">
+                                        {result.stage.name}
+                                    </div>
+
+                                    <div className="farm-sub">
+
+                                        {
+                                            result.stage
+                                                .progressPercent
+                                        }%
+                                        through crop cycle
+
+                                    </div>
+
+                                </div>
+
+
+                                <div className="farm-card">
+
+                                    <h4>
+                                        Satellite Vegetation Index
+                                    </h4>
+
+                                    <div className="farm-value">
+                                        {result.vegIndex}
+                                    </div>
+
+                                    <div className="farm-sub">
+                                        simulated NDVI-style score
+                                    </div>
+
+                                </div>
+
+
+                                <div className="farm-card">
+
+                                    <h4>
+                                        Risk Level
+                                    </h4>
+
                                     <div
                                         className="farm-value"
                                         style={{
                                             color:
-                                                result.riskLevel === "High"
+                                                result.riskLevel ===
+                                                "High"
+
                                                     ? "#c0392b"
-                                                    : result.riskLevel === "Medium"
+
+                                                    : result.riskLevel ===
+                                                        "Medium"
+
                                                         ? "#e67e22"
+
                                                         : "#2e7d32"
                                         }}
                                     >
-                                        {result.riskLevel}
+
+                                        {
+                                            result.riskLevel
+                                        }
+
                                     </div>
+
                                     <div className="farm-sub">
-                                        {result.abnormalities.length} abnormal signal(s)
+
+                                        {
+                                            result.abnormalities
+                                                .length
+                                        }
+                                        abnormal signal(s)
+
                                     </div>
+
                                 </div>
 
                             </div>
@@ -948,40 +1583,76 @@ function CropCalendar() {
 
                             {/* ABNORMALITIES */}
 
-                            <h2 style={{ textAlign: "center", marginTop: "10px" }}>
+                            <h2
+                                style={{
+                                    textAlign:
+                                        "center",
+                                    marginTop:
+                                        "10px"
+                                }}
+                            >
                                 Detected Conditions
                             </h2>
+
 
                             {result.abnormalities.length === 0 ? (
 
                                 <div className="result-box">
+
                                     <p>
-                                        ✅ No abnormal conditions detected — crop
-                                        appears on track for this stage.
+                                        ✅ No abnormal
+                                        conditions detected —
+                                        crop appears on track
+                                        for this stage.
                                     </p>
+
                                 </div>
 
                             ) : (
 
-                                <div className="cards" style={{ marginTop: "15px" }}>
+                                <div
+                                    className="cards"
+                                    style={{
+                                        marginTop:
+                                            "15px"
+                                    }}
+                                >
 
-                                    {result.abnormalities.map((item, index) => (
+                                    {result.abnormalities.map(
+                                        (
+                                            item,
+                                            index
+                                        ) => (
 
-                                        <div className="card" key={index}>
-
-                                            <span
-                                                className="crop-chip"
-                                                style={{ display: "inline-block", marginBottom: "10px" }}
+                                            <div
+                                                className="card"
+                                                key={index}
                                             >
-                                                {item.type}
-                                            </span>
 
-                                            <h3>{item.source}</h3>
-                                            <p>{item.message}</p>
+                                                <span
+                                                    className="crop-chip"
+                                                    style={{
+                                                        display:
+                                                            "inline-block",
+                                                        marginBottom:
+                                                            "10px"
+                                                    }}
+                                                >
+                                                    {item.type}
+                                                </span>
 
-                                        </div>
+                                                <h3>
+                                                    {item.source}
+                                                </h3>
 
-                                    ))}
+                                                <p>
+                                                    {item.message}
+                                                </p>
+
+                                            </div>
+
+                                        )
+                                    )}
 
                                 </div>
 
@@ -990,19 +1661,55 @@ function CropCalendar() {
 
                             {/* RECOMMENDATIONS */}
 
-                            <h2 style={{ textAlign: "center", marginTop: "25px" }}>
+                            <h2
+                                style={{
+                                    textAlign:
+                                        "center",
+                                    marginTop:
+                                        "25px"
+                                }}
+                            >
                                 Alert & Recommendation
                             </h2>
 
+
                             <div className="result-box">
 
-                                <ul style={{ textAlign: "left", paddingLeft: "20px" }}>
+                                <ul
+                                    style={{
+                                        textAlign:
+                                            "left",
+                                        paddingLeft:
+                                            "20px"
+                                    }}
+                                >
 
-                                    {result.recommendations.map((recommendation, index) => (
-                                        <li key={index} style={{ marginBottom: "8px" }}>
-                                            {recommendation}
-                                        </li>
-                                    ))}
+                                    {
+                                        result
+                                            .recommendations
+                                            .map(
+                                                (
+                                                    recommendation,
+                                                    index
+                                                ) => (
+
+                                                    <li
+                                                        key={
+                                                            index
+                                                        }
+                                                        style={{
+                                                            marginBottom:
+                                                                "8px"
+                                                        }}
+                                                    >
+                                                        {
+                                                            recommendation
+                                                        }
+                                                    </li>
+
+                                                )
+                                            )
+                                    }
 
                                 </ul>
 
@@ -1011,89 +1718,176 @@ function CropCalendar() {
 
                             {/* TASK CALENDAR */}
 
-                            <h2 style={{ textAlign: "center", marginTop: "25px" }}>
+                            <h2
+                                style={{
+                                    textAlign:
+                                        "center",
+                                    marginTop:
+                                        "25px"
+                                }}
+                            >
                                 Crop Task Calendar 🗓️
                             </h2>
 
-                            <p style={{ textAlign: "center", fontSize: "13px", color: "#777" }}>
-                                Projected dates for irrigation, fertilizer application
-                                and pest/disease checks, based on your sowing date.
+
+                            <p
+                                style={{
+                                    textAlign:
+                                        "center",
+                                    fontSize:
+                                        "13px",
+                                    color:
+                                        "#777"
+                                }}
+                            >
+                                Projected dates for
+                                irrigation, fertilizer
+                                application and
+                                pest/disease checks,
+                                based on your sowing date.
                             </p>
+
 
                             <div
                                 style={{
-                                    maxWidth: "700px",
-                                    margin: "20px auto 0"
+                                    maxWidth:
+                                        "700px",
+                                    margin:
+                                        "20px auto 0"
                                 }}
                             >
 
-                                {result.taskSchedule.map((task, index) => {
+                                {result.taskSchedule.map(
+                                    (
+                                        task,
+                                        index
+                                    ) => {
 
-                                    const status = getTaskStatus(task.date);
+                                        const status =
+                                            getTaskStatus(
+                                                task.date
+                                            );
 
-                                    const statusColor =
-                                        status === "Overdue"
-                                            ? "#c0392b"
-                                            : status === "Today"
-                                                ? "#2e7d32"
-                                                : "#999";
 
-                                    const typeIcon =
-                                        task.type === "Irrigation"
-                                            ? "💧"
-                                            : task.type === "Fertilizer"
-                                                ? "🌾"
-                                                : "🐛";
+                                        const statusColor =
+                                            status ===
+                                                "Overdue"
 
-                                    return (
+                                                ? "#c0392b"
 
-                                        <div
-                                            key={index}
-                                            className="farm-card"
-                                            style={{
-                                                display: "flex",
-                                                justifyContent: "space-between",
-                                                alignItems: "center",
-                                                textAlign: "left",
-                                                marginBottom: "10px"
-                                            }}
-                                        >
+                                                : status ===
+                                                    "Today"
 
-                                            <div>
+                                                    ? "#2e7d32"
 
-                                                <div style={{ fontWeight: 600 }}>
-                                                    {typeIcon}{" "}
-                                                    {task.date.toLocaleDateString("en-IN", {
-                                                        day: "numeric",
-                                                        month: "short",
-                                                        year: "numeric"
-                                                    })}
-                                                    {" — "}{task.type}
+                                                    : "#999";
+
+
+                                        const typeIcon =
+                                            task.type ===
+                                                "Irrigation"
+
+                                                ? "💧"
+
+                                                : task.type ===
+                                                    "Fertilizer"
+
+                                                    ? "🌾"
+
+                                                    : "🐛";
+
+
+                                        return (
+
+                                            <div
+                                                key={
+                                                    index
+                                                }
+                                                className="farm-card"
+                                                style={{
+                                                    display:
+                                                        "flex",
+                                                    justifyContent:
+                                                        "space-between",
+                                                    alignItems:
+                                                        "center",
+                                                    textAlign:
+                                                        "left",
+                                                    marginBottom:
+                                                        "10px"
+                                                }}
+                                            >
+
+                                                <div>
+
+                                                    <div
+                                                        style={{
+                                                            fontWeight:
+                                                                600
+                                                        }}
+                                                    >
+
+                                                        {
+                                                            typeIcon
+                                                        }{" "}
+
+                                                        {
+                                                            task.date.toLocaleDateString(
+                                                                "en-IN",
+                                                                {
+                                                                    day:
+                                                                        "numeric",
+                                                                    month:
+                                                                        "short",
+                                                                    year:
+                                                                        "numeric"
+                                                                }
+                                                            )
+                                                        }
+
+                                                        {" — "}
+
+                                                        {
+                                                            task.type
+                                                        }
+
+                                                    </div>
+
+
+                                                    <div className="farm-sub">
+                                                        {
+                                                            task.note
+                                                        }
+                                                    </div>
+
                                                 </div>
 
-                                                <div className="farm-sub">
-                                                    {task.note}
-                                                </div>
+
+                                                <span
+                                                    style={{
+                                                        color:
+                                                            statusColor,
+                                                        fontWeight:
+                                                            600,
+                                                        fontSize:
+                                                            "13px",
+                                                        whiteSpace:
+                                                            "nowrap",
+                                                        marginLeft:
+                                                            "15px"
+                                                    }}
+                                                >
+                                                    {
+                                                        status
+                                                    }
+                                                </span>
 
                                             </div>
 
-                                            <span
-                                                style={{
-                                                    color: statusColor,
-                                                    fontWeight: 600,
-                                                    fontSize: "13px",
-                                                    whiteSpace: "nowrap",
-                                                    marginLeft: "15px"
-                                                }}
-                                            >
-                                                {status}
-                                            </span>
+                                        );
 
-                                        </div>
-
-                                    );
-
-                                })}
+                                    }
+                                )}
 
                             </div>
 
@@ -1120,7 +1914,8 @@ function CropCalendar() {
                 </p>
 
                 <p>
-                    © 2026 FasalRakshak. All rights reserved.
+                    © 2026 FasalRakshak.
+                    All rights reserved.
                 </p>
 
             </footer>
@@ -1129,6 +1924,5 @@ function CropCalendar() {
     );
 
 }
-
 
 export default CropCalendar;

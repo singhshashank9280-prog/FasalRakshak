@@ -35,10 +35,8 @@ function About() {
             return;
         }
 
-
         const form =
             event.currentTarget;
-
 
         const formData =
             new FormData(form);
@@ -48,7 +46,6 @@ function About() {
 
         const honeypot =
             formData.get("_gotcha");
-
 
         if (honeypot) {
 
@@ -141,7 +138,6 @@ function About() {
                 error
             );
 
-
             setContactStatus(
                 "❌ Unable to send your message. Please check your internet connection and try again."
             );
@@ -156,10 +152,16 @@ function About() {
     };
 
 
+    // ========================================================
+    // UI
+    // ========================================================
+
     return (
         <>
 
-            {/* ================= NAVBAR ================= */}
+            {/* ==================================================
+                NAVBAR
+            ================================================== */}
 
             <header>
 
@@ -184,16 +186,12 @@ function About() {
                             Image Capture
                         </Link>
 
-                        <Link to="/voice">
-                            Voice Assistant
+                        <Link to="/assistant">
+                            Farmer Assistant
                         </Link>
 
                         <Link to="/crop-calendar">
                             Crop Calendar
-                        </Link>
-
-                        <Link to="/language">
-                            Language
                         </Link>
 
                         <Link to="/history">
@@ -211,40 +209,64 @@ function About() {
             </header>
 
 
-            {/* ================= ABOUT SECTION ================= */}
+            {/* ==================================================
+                HERO
+            ================================================== */}
 
-            <div className="page-container">
+            <section
+                id="home"
+                className="hero"
+            >
 
                 <h1>
                     About FasalRakshak 🌱
                 </h1>
 
+                <p>
+                    Smart technology for smarter farming.
+                    Explore how FasalRakshak brings crop
+                    disease detection, AI assistance and
+                    farming resources together in one platform.
+                </p>
+
+                <a
+                    className="btn"
+                    href="#about"
+                >
+                    Explore the Project
+                </a>
+
+            </section>
+
+
+            {/* ==================================================
+                ABOUT THE PROJECT
+            ================================================== */}
+
+            <section
+                id="about"
+                className="page-container"
+            >
+
+                <h1>
+                    About the Project
+                </h1>
 
                 <p>
                     FasalRakshak is an agricultural assistance
                     platform designed to help farmers identify
                     crop diseases, understand crop health
-                    conditions, and get useful farming information
-                    easily.
+                    conditions and access useful farming
+                    information through digital technology.
                 </p>
-
 
                 <p>
-                    Our goal is to use technology to make
-                    agriculture smarter, faster, and more
-                    accessible for farmers.
+                    The platform combines crop image analysis,
+                    AI-powered assistance, voice interaction,
+                    multilingual support and farming resources
+                    to provide a more accessible digital
+                    farming experience.
                 </p>
-
-            </div>
-
-
-            {/* ================= PROJECT FEATURES ================= */}
-
-            <div className="page-container">
-
-                <h1>
-                    Project Features
-                </h1>
 
 
                 <div className="cards">
@@ -252,12 +274,13 @@ function About() {
                     <div className="card">
 
                         <h3>
-                            📷 Image-Based Detection
+                            🌱 Farmer Centric
                         </h3>
 
                         <p>
-                            Upload or capture crop images
-                            for disease analysis.
+                            Designed around practical farming
+                            problems with a simple and
+                            accessible user experience.
                         </p>
 
                     </div>
@@ -266,12 +289,13 @@ function About() {
                     <div className="card">
 
                         <h3>
-                            🎤 Voice Assistant
+                            🤖 AI Powered
                         </h3>
 
                         <p>
-                            Ask farming questions using
-                            voice interaction.
+                            Uses AI-assisted technologies for
+                            crop analysis and intelligent
+                            farming guidance.
                         </p>
 
                     </div>
@@ -280,42 +304,146 @@ function About() {
                     <div className="card">
 
                         <h3>
-                            🌍 Multilingual Support
+                            📱 All-in-One Platform
                         </h3>
 
                         <p>
-                            Supports multiple Indian languages
-                            for better accessibility.
-                        </p>
-
-                    </div>
-
-
-                    <div className="card">
-
-                        <h3>
-                            💬 Text Assistance
-                        </h3>
-
-                        <p>
-                            Users can type questions and
-                            get farming guidance.
+                            Brings crop detection, assistance,
+                            farming resources and useful tools
+                            together in one platform.
                         </p>
 
                     </div>
 
                 </div>
 
-            </div>
+            </section>
 
 
-            {/* ================= FUTURE DEVELOPMENT ================= */}
+            {/* ==================================================
+                WHAT FASALRAKSHAK OFFERS
+            ================================================== */}
 
-            <div className="page-container">
+            <section
+                id="features"
+                className="page-container"
+            >
 
                 <h1>
-                    Future Improvements
+                    What FasalRakshak Offers
                 </h1>
+
+                <p>
+                    Practical digital tools designed to
+                    support farmers in different aspects
+                    of crop management.
+                </p>
+
+
+                <div className="cards">
+
+                    {/* CROP HEALTH */}
+
+                    <div className="card">
+
+                        <h3>
+                            🔍 Crop Health & Detection
+                        </h3>
+
+                        <p>
+                            Understand crop health with
+                            image-based disease detection
+                            and useful disease information.
+                        </p>
+
+                        <p>
+                            📷 Smart Image Capture
+                            <br />
+                            🦠 Disease Analysis
+                            <br />
+                            📖 Disease Information
+                            <br />
+                            🕒 Detection History
+                        </p>
+
+                    </div>
+
+
+                    {/* AI ASSISTANCE */}
+
+                    <div className="card">
+
+                        <h3>
+                            🤖 AI Farmer Assistance
+                        </h3>
+
+                        <p>
+                            Get AI-powered guidance for
+                            everyday farming questions through
+                            text and voice interaction.
+                        </p>
+
+                        <p>
+                            💬 Text Questions
+                            <br />
+                            🎤 Voice Input
+                            <br />
+                            🔊 Voice Responses
+                            <br />
+                            🌍 Multiple Languages
+                        </p>
+
+                    </div>
+
+
+                    {/* FARMING RESOURCES */}
+
+                    <div className="card">
+
+                        <h3>
+                            📅 Farming Resources
+                        </h3>
+
+                        <p>
+                            Access useful agricultural
+                            information and tools to support
+                            better crop management.
+                        </p>
+
+                        <p>
+                            📅 Crop Calendar
+                            <br />
+                            🌱 Crop Information
+                            <br />
+                            🛡️ Disease Prevention
+                            <br />
+                            📚 Farming Guidance
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            {/* ==================================================
+                HOW FASALRAKSHAK WORKS
+            ================================================== */}
+
+            <section
+                id="workflow"
+                className="page-container"
+            >
+
+                <h1>
+                    How FasalRakshak Works
+                </h1>
+
+                <p>
+                    A simple process to help farmers understand
+                    crop health and get useful farming assistance.
+                </p>
 
 
                 <div className="cards">
@@ -323,12 +451,12 @@ function About() {
                     <div className="card">
 
                         <h3>
-                            AI Disease Prediction
+                            📷 Capture
                         </h3>
 
                         <p>
-                            Integration of machine learning
-                            models for accurate prediction.
+                            Upload or capture an image of your
+                            crop to begin the analysis.
                         </p>
 
                     </div>
@@ -337,11 +465,96 @@ function About() {
                     <div className="card">
 
                         <h3>
-                            Weather Integration
+                            🔍 Analyze
                         </h3>
 
                         <p>
-                            Provide weather-based farming
+                            FasalRakshak analyzes the crop image
+                            to identify possible disease conditions.
+                        </p>
+
+                    </div>
+
+
+                    <div className="card">
+
+                        <h3>
+                            💡 Understand
+                        </h3>
+
+                        <p>
+                            Learn about the detected condition
+                            and understand the available guidance.
+                        </p>
+
+                    </div>
+
+
+                    <div className="card">
+
+                        <h3>
+                            🌱 Take Action
+                        </h3>
+
+                        <p>
+                            Use the information and assistance
+                            provided to make informed farming decisions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            {/* ==================================================
+                FUTURE DEVELOPMENT
+            ================================================== */}
+
+            <section
+                id="future"
+                className="page-container"
+            >
+
+                <h1>
+                    Future Development
+                </h1>
+
+                <p>
+                    The platform can continue to evolve
+                    with more intelligent and connected
+                    agricultural services.
+                </p>
+
+
+                <div className="cards">
+
+                    <div className="card">
+
+                        <h3>
+                            🧠 Improved AI Models
+                        </h3>
+
+                        <p>
+                            Expand crop and disease datasets
+                            and improve prediction accuracy
+                            across more conditions.
+                        </p>
+
+                    </div>
+
+
+                    <div className="card">
+
+                        <h3>
+                            🌦️ Weather Intelligence
+                        </h3>
+
+                        <p>
+                            Integrate real-time weather data
+                            to provide location-aware farming
                             recommendations.
                         </p>
 
@@ -351,36 +564,45 @@ function About() {
                     <div className="card">
 
                         <h3>
-                            Expert Assistance
+                            👨‍🌾 Expert Assistance
                         </h3>
 
                         <p>
                             Connect farmers with agricultural
-                            experts.
+                            experts for more specialized
+                            guidance and support.
                         </p>
 
                     </div>
 
                 </div>
 
-            </div>
+            </section>
 
 
-            {/* ================= CONTACT ================= */}
+            {/* ==================================================
+                CONTACT
+            ================================================== */}
 
-            <div className="page-container">
+            <section
+                id="contact"
+                className="page-container"
+            >
 
                 <h1>
                     Contact Us
                 </h1>
+
+                <p>
+                    Have feedback, suggestions or questions?
+                    We'd love to hear from you.
+                </p>
 
 
                 <form
                     id="contactForm"
                     onSubmit={handleContactSubmit}
                 >
-
-                    {/* NAME */}
 
                     <input
                         type="text"
@@ -391,8 +613,6 @@ function About() {
                     />
 
 
-                    {/* EMAIL */}
-
                     <input
                         type="email"
                         id="contactEmail"
@@ -402,8 +622,6 @@ function About() {
                     />
 
 
-                    {/* MESSAGE */}
-
                     <textarea
                         id="contactMessage"
                         name="message"
@@ -411,8 +629,6 @@ function About() {
                         required
                     />
 
-
-                    {/* HONEYPOT */}
 
                     <input
                         type="text"
@@ -426,8 +642,6 @@ function About() {
                     />
 
 
-                    {/* SUBMIT BUTTON */}
-
                     <button
                         type="submit"
                         id="contactSubmitBtn"
@@ -440,8 +654,6 @@ function About() {
 
                     </button>
 
-
-                    {/* STATUS */}
 
                     {contactStatus && (
 
@@ -460,10 +672,12 @@ function About() {
 
                 </form>
 
-            </div>
+            </section>
 
 
-            {/* ================= FOOTER ================= */}
+            {/* ==================================================
+                FOOTER
+            ================================================== */}
 
             <footer>
 
@@ -471,12 +685,10 @@ function About() {
                     🌱 FasalRakshak
                 </h3>
 
-
                 <p>
                     Smart agriculture support platform
                     for better crop health.
                 </p>
-
 
                 <p>
                     © 2026 FasalRakshak. All rights reserved.
@@ -486,7 +698,6 @@ function About() {
 
         </>
     );
-
 }
 
 

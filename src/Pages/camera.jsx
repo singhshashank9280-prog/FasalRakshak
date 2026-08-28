@@ -4,76 +4,52 @@ import { Link } from "react-router-dom";
 import { loadCropModel } from "../Services/cropModel";
 import { analyzeCropHybrid } from "../Services/hybridDetection";
 import { saveToHistory } from "../Services/history";
-
 import { DISEASE_INFO } from "../data/diseaseInfo";
 
-
 function Camera() {
-
     // ========================================================
     // REFS
     // ========================================================
 
     const videoRef = useRef(null);
     const canvasRef = useRef(null);
-
     const streamRef = useRef(null);
-
 
     // ========================================================
     // STATE
     // ========================================================
 
-    const [cameraOpen, setCameraOpen] =
-        useState(false);
-
-    const [captured, setCaptured] =
-        useState(false);
-
-    const [result, setResult] =
-        useState(null);
-
-    const [isAnalyzing, setIsAnalyzing] =
-        useState(false);
-
-    const [error, setError] =
-        useState("");
-
+    const [cameraOpen, setCameraOpen] = useState(false);
+    const [captured, setCaptured] = useState(false);
+    const [result, setResult] = useState(null);
+    const [isAnalyzing, setIsAnalyzing] = useState(false);
+    const [error, setError] = useState("");
 
     // ========================================================
     // LOAD LOCAL MODEL
     // ========================================================
 
     useEffect(() => {
-
         loadCropModel()
             .then(() => {
-
                 console.log(
                     "✅ Local crop model ready for camera."
                 );
-
             })
             .catch((error) => {
-
                 console.error(
                     "❌ Local crop model failed:",
                     error
                 );
-
             });
-
     }, []);
-
 
     // ========================================================
     // OPEN CAMERA
     // ========================================================
 
     const openCamera = async () => {
-
         try {
-
             setError("");
 
             const stream =
@@ -83,91 +59,54 @@ function Camera() {
                     }
                 });
 
-
             streamRef.current = stream;
 
-
             if (videoRef.current) {
-
-                videoRef.current.srcObject =
-                    stream;
-
+                videoRef.current.srcObject = stream;
             }
 
-
             setCameraOpen(true);
-
 
             console.log(
                 "📷 Camera opened successfully."
             );
-
-        }
-        catch (error) {
-
+        } catch (error) {
             console.error(
                 "❌ Camera access failed:",
                 error
             );
 
-
             setError(
-                "Could not access camera. Make sure camera permission is allowed and you are using localhost or HTTPS."
+                "Could not access camera. Please allow camera permission and make sure you are using localhost or HTTPS."
             );
-
         }
     };
-
 
     // ========================================================
     // CAPTURE IMAGE
     // ========================================================
 
     const captureImage = () => {
+        const video = videoRef.current;
+        const canvas = canvasRef.current;
 
-        const video =
-            videoRef.current;
-
-        const canvas =
-            canvasRef.current;
-
-
-        if (
-            !video ||
-            !video.srcObject
-        ) {
-
-            alert(
-                "Open the camera first."
-            );
-
+        if (!video || !video.srcObject) {
+            alert("Please open the camera first.");
             return;
         }
-
 
         if (
             video.videoWidth === 0 ||
             video.videoHeight === 0
         ) {
-
-            alert(
-                "Camera is not ready yet."
-            );
-
+            alert("Camera is not ready yet.");
             return;
         }
 
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
 
-        canvas.width =
-            video.videoWidth;
-
-        canvas.height =
-            video.videoHeight;
-
-
-        const ctx =
-            canvas.getContext("2d");
-
+        const ctx = canvas.getContext("2d");
 
         ctx.drawImage(
             video,
@@ -177,72 +116,44 @@ function Camera() {
             canvas.height
         );
 
-
         setCaptured(true);
         setResult(null);
         setError("");
-
 
         console.log(
             "📷 Image captured successfully."
         );
     };
 
-
     // ========================================================
     // ANALYZE CAPTURED IMAGE
     // ========================================================
 
     const analyzeCameraImage = async () => {
+        const canvas = canvasRef.current;
 
-        const canvas =
-            canvasRef.current;
-
-
-        if (
-            !canvas ||
-            canvas.width === 0
-        ) {
-
-            alert(
-                "Please capture an image first."
-            );
-
+        if (!canvas || canvas.width === 0) {
+            alert("Please capture an image first.");
             return;
         }
-
 
         setIsAnalyzing(true);
         setResult(null);
         setError("");
 
-
         try {
-
             console.log(
                 "📷 Starting camera image analysis..."
             );
 
-
-            // ------------------------------------------------
-            // Convert canvas to Base64
-            // ------------------------------------------------
-
-            const imageData =
-                canvas.toDataURL(
-                    "image/jpeg",
-                    0.8
-                );
-
-
-            // ------------------------------------------------
-            // HYBRID DETECTION
-            // ------------------------------------------------
+            const imageData = canvas.toDataURL(
+                "image/jpeg",
+                0.8
+            );
 
             console.log(
                 "🌱 Running hybrid detection..."
             );
-
 
             const detectionResult =
                 await analyzeCropHybrid(
@@ -251,382 +162,226 @@ function Camera() {
                     ""
                 );
 
-
             console.log(
                 "🌱 Camera hybrid result:",
                 detectionResult
             );
 
-
             if (
                 !detectionResult ||
                 !detectionResult.success
             ) {
-
                 throw new Error(
                     "Image analysis failed."
                 );
-
             }
 
+            setResult(detectionResult);
 
-            setResult(
-                detectionResult
-            );
-
-
-            // ------------------------------------------------
+            // ====================================================
             // SAVE HISTORY
-            // ------------------------------------------------
+            // ====================================================
 
             const historyName =
                 detectionResult.mode === "online"
                     ? "Gemini AI Analysis"
                     : detectionResult.prediction;
 
-
             const historyConfidence =
                 detectionResult.mode === "online"
                     ? 0
                     : detectionResult.confidence;
-
 
             saveToHistory(
                 historyName,
                 historyConfidence,
                 imageData
             );
-
-
-        }
-        catch (error) {
-
+        } catch (error) {
             console.error(
                 "❌ Camera analysis failed:",
                 error
             );
 
-
             setError(
                 error.message ||
                 "Camera image analysis failed."
             );
-
-        }
-        finally {
-
+        } finally {
             setIsAnalyzing(false);
-
         }
     };
-
 
     // ========================================================
     // STOP CAMERA
     // ========================================================
 
     const stopCamera = () => {
-
         if (streamRef.current) {
-
             streamRef.current
                 .getTracks()
-                .forEach(
-                    (track) => track.stop()
-                );
+                .forEach((track) => track.stop());
 
             streamRef.current = null;
-
         }
-
 
         if (videoRef.current) {
-
-            videoRef.current.srcObject =
-                null;
-
+            videoRef.current.srcObject = null;
         }
-
 
         setCameraOpen(false);
 
-
-        console.log(
-            "📷 Camera stopped."
-        );
+        console.log("📷 Camera stopped.");
     };
-
 
     // ========================================================
     // CLEANUP CAMERA
     // ========================================================
 
     useEffect(() => {
-
         return () => {
-
             if (streamRef.current) {
-
                 streamRef.current
                     .getTracks()
-                    .forEach(
-                        (track) => track.stop()
-                    );
-
+                    .forEach((track) => track.stop());
             }
-
         };
-
     }, []);
-
 
     // ========================================================
     // RENDER RESULT
     // ========================================================
 
     const renderResult = () => {
-
         if (!result) {
             return null;
         }
-
 
         // ====================================================
         // ONLINE
         // ====================================================
 
         if (result.mode === "online") {
+            const analysis = result.analysis;
 
-            const analysis =
-                result.analysis;
-
-
-            if (
-                typeof analysis === "string"
-            ) {
-
+            if (typeof analysis === "string") {
                 return (
-
-                    <div className="result-box">
-
-                        <div
-                            style={{
-                                background:
-                                    "#e8f5e9",
-                                padding:
-                                    "12px",
-                                borderRadius:
-                                    "8px",
-                                marginBottom:
-                                    "15px"
-                            }}
-                        >
-
+                    <div className="result-box camera-result">
+                        <div className="result-mode online-mode">
                             <strong>
                                 🌐 Online — Gemini AI
                             </strong>
-
                         </div>
 
-
-                        <p
-                            style={{
-                                whiteSpace:
-                                    "pre-wrap",
-                                lineHeight:
-                                    "1.6"
-                            }}
-                        >
+                        <p className="analysis-text">
                             {analysis}
                         </p>
-
                     </div>
-
                 );
             }
 
-
             return (
-
-                <div className="result-box">
-
-                    <div
-                        style={{
-                            background:
-                                "#e8f5e9",
-                            padding:
-                                "12px",
-                            borderRadius:
-                                "8px",
-                            marginBottom:
-                                "15px"
-                        }}
-                    >
-
+                <div className="result-box camera-result">
+                    <div className="result-mode online-mode">
                         <strong>
                             🌐 Online — Gemini AI
                         </strong>
-
                     </div>
-
 
                     <h2>
                         {analysis?.crop ||
                             "Crop Analysis"}
                     </h2>
 
-
                     <p>
-                        <strong>
-                            Disease:
-                        </strong>{" "}
-
+                        <strong>Disease:</strong>{" "}
                         {analysis?.disease ||
                             "Unknown"}
                     </p>
 
-
                     <p>
-                        <strong>
-                            Cause:
-                        </strong>{" "}
-
+                        <strong>Cause:</strong>{" "}
                         {analysis?.cause ||
                             "Not available"}
                     </p>
 
-
                     <p>
-                        <strong>
-                            Precautions:
-                        </strong>{" "}
-
+                        <strong>Precautions:</strong>{" "}
                         {analysis?.precautions ||
                             "Not available"}
                     </p>
 
-
                     <p>
-                        <strong>
-                            Remedy:
-                        </strong>{" "}
-
+                        <strong>Remedy:</strong>{" "}
                         {analysis?.remedy ||
                             "Not available"}
                     </p>
-
                 </div>
-
             );
         }
-
 
         // ====================================================
         // OFFLINE
         // ====================================================
 
         if (result.mode === "offline") {
-
             const info =
                 DISEASE_INFO[
                     result.prediction
                 ] || {
-
-                    name:
-                        result.prediction,
-
+                    name: result.prediction,
                     cause:
                         "No information available.",
-
-                    precautions:
-                        "-",
-
-                    remedy:
-                        "-"
+                    precautions: "-",
+                    remedy: "-"
                 };
 
-
             return (
-
-                <div className="result-box">
-
-                    <div
-                        style={{
-                            background:
-                                "#fff3cd",
-                            padding:
-                                "10px",
-                            borderRadius:
-                                "8px",
-                            marginBottom:
-                                "12px"
-                        }}
-                    >
-
+                <div className="result-box camera-result">
+                    <div className="result-mode offline-mode">
                         <strong>
                             📴 Offline — Local Model
                         </strong>
-
                     </div>
 
+                    <h2>{info.name}</h2>
 
-                    <h2>
-                        {info.name}
-                    </h2>
-
-
-                    <p>
+                    <div className="confidence-box">
+                        <span>
+                            Confidence
+                        </span>
 
                         <strong>
-                            Confidence:
-                        </strong>{" "}
-
-                        {result.confidence}%
-
-                    </p>
-
+                            {result.confidence}%
+                        </strong>
+                    </div>
 
                     <p>
-
                         <strong>
                             Likely cause:
                         </strong>{" "}
-
                         {info.cause}
-
                     </p>
 
-
                     <p>
-
                         <strong>
                             Precautions:
                         </strong>{" "}
-
                         {info.precautions}
-
                     </p>
 
-
                     <p>
-
                         <strong>
                             Remedy:
                         </strong>{" "}
-
                         {info.remedy}
-
                     </p>
-
                 </div>
-
             );
         }
 
-
         return null;
     };
-
 
     // ========================================================
     // UI
@@ -634,23 +389,16 @@ function Camera() {
 
     return (
         <>
-
             {/* ================= NAVBAR ================= */}
 
             <header>
-
                 <nav>
-
                     <div className="logo">
                         🌱 FasalRakshak
                     </div>
 
-
                     <div className="nav-links">
-
-                        <Link to="/">
-                            Home
-                        </Link>
+                        <Link to="/">Home</Link>
 
                         <Link to="/disease">
                             Disease Detection
@@ -660,16 +408,12 @@ function Camera() {
                             Image Capture
                         </Link>
 
-                        <Link to="/voice">
-                            Voice Assistant
+                        <Link to="/assistant">
+                            Farmer Assistant
                         </Link>
 
                         <Link to="/crop-calendar">
                             Crop Calendar
-                        </Link>
-
-                        <Link to="/language">
-                            Language
                         </Link>
 
                         <Link to="/history">
@@ -679,220 +423,282 @@ function Camera() {
                         <Link to="/about">
                             About
                         </Link>
-
                     </div>
-
                 </nav>
-
             </header>
 
+            {/* ================= CAMERA SECTION ================= */}
 
-            {/* ================= CAMERA ================= */}
+           {/* ================= HERO ================= */}
 
-            <div className="page-container">
+<section className="hero camera-hero">
 
-                <h1>
-                    Capture Crop Image 📷
-                </h1>
+    <h1>
+        Capture Crop Image 📷
+    </h1>
 
+    <p>
+        Take a clear photo of your crop leaf and
+        analyze its health using AI-powered disease
+        detection.
+    </p>
 
-                <p>
-                    Use your live camera to capture
-                    crop images for disease analysis.
-                </p>
-
-
-                {/* LIVE CAMERA */}
-
-                <div className="camera-box">
-
-                    <video
-                        ref={videoRef}
-                        autoPlay
-                        playsInline
-                    />
-
-                </div>
+</section>
 
 
-                {/* CAMERA BUTTONS */}
+{/* ================= CAMERA SECTION ================= */}
 
-                <div className="camera-buttons">
+<div className="page-container camera-page">
 
-                    <button
-                        onClick={openCamera}
-                    >
-                        Open Camera
-                    </button>
+    {/* ================= CAMERA CARD ================= */}
 
+    <div className="camera-card">
 
-                    <button
-                        onClick={captureImage}
-                        disabled={!cameraOpen}
-                    >
-                        Capture Image
-                    </button>
+        <div className="camera-preview">
 
+            {!cameraOpen && (
+                <div className="camera-placeholder">
 
-                    {cameraOpen && (
+                    <div className="camera-placeholder-icon">
+                        📷
+                    </div>
 
-                        <button
-                            onClick={stopCamera}
-                        >
-                            Stop Camera
-                        </button>
+                    <h3>
+                        Camera is ready
+                    </h3>
 
-                    )}
+                    <p>
+                        Open your camera and point it at
+                        the crop leaf.
+                    </p>
 
                 </div>
+            )}
+
+            <video
+                ref={videoRef}
+                autoPlay
+                playsInline
+                className={
+                    cameraOpen
+                        ? "camera-video active"
+                        : "camera-video"
+                }
+            />
+
+            {cameraOpen && (
+                <div className="camera-guide">
+                    Keep the affected leaf inside the frame
+                </div>
+            )}
+
+        </div>
 
 
-                {/* CAPTURED IMAGE */}
+        {/* ================= CAMERA CONTROLS ================= */}
 
-                <h2>
-                    Captured Image
-                </h2>
+        <div className="camera-buttons">
 
-
-                <canvas
-                    ref={canvasRef}
-                    style={{
-                        maxWidth: "100%"
-                    }}
-                />
-
-
-                <br />
-
+            {!cameraOpen ? (
 
                 <button
-                    onClick={analyzeCameraImage}
-                    disabled={
-                        !captured ||
-                        isAnalyzing
-                    }
+                    className="camera-primary-btn"
+                    onClick={openCamera}
                 >
-
-                    {isAnalyzing
-                        ? "🔍 Analyzing..."
-                        : "Analyze Crop"}
-
+                    📷 Open Camera
                 </button>
 
+            ) : (
 
-                {/* ERROR */}
+                <>
 
-                {error && (
-
-                    <div
-                        style={{
-                            background:
-                                "#fdecea",
-                            color:
-                                "#b71c1c",
-                            padding:
-                                "12px",
-                            borderRadius:
-                                "8px",
-                            marginTop:
-                                "15px"
-                        }}
+                    <button
+                        className="camera-primary-btn capture-btn"
+                        onClick={captureImage}
                     >
+                        📸 Capture Image
+                    </button>
 
-                        <strong>
-                            ❌ Error
-                        </strong>
-
-                        <p>
-                            {error}
-                        </p>
-
-                    </div>
-
-                )}
-
-
-                {/* RESULT */}
-
-                {result && (
-
-                    <div
-                        style={{
-                            marginTop:
-                                "20px"
-                        }}
+                    <button
+                        className="camera-stop-btn"
+                        onClick={stopCamera}
                     >
+                        Stop Camera
+                    </button>
 
-                        {renderResult()}
+                </>
 
-                    </div>
+            )}
 
-                )}
+        </div>
 
+    </div>
+
+
+    {/* ================= CAPTURED IMAGE ================= */}
+
+    <div className="captured-section">
+
+        <h2>
+            Captured Image
+        </h2>
+
+        <p className="section-description">
+            Review your photo before sending it for analysis.
+        </p>
+
+        <div
+            className={
+                captured
+                    ? "captured-preview has-image"
+                    : "captured-preview"
+            }
+        >
+
+            {!captured ? (
+
+                <div className="empty-capture">
+
+                    <span>🖼️</span>
+
+                    <p>
+                        Your captured image will appear here.
+                    </p>
+
+                </div>
+
+            ) : (
+
+                <canvas ref={canvasRef} />
+
+            )}
+
+            {!captured && (
+                <canvas
+                    ref={canvasRef}
+                    className="hidden-canvas"
+                />
+            )}
+
+        </div>
+
+
+        {/* ================= ANALYZE BUTTON ================= */}
+
+        <button
+            className="analyze-camera-btn"
+            onClick={analyzeCameraImage}
+            disabled={!captured || isAnalyzing}
+        >
+
+            {isAnalyzing
+                ? "🔍 Analyzing Crop..."
+                : "🌱 Analyze Crop"
+            }
+
+        </button>
+
+    </div>
+
+
+    {/* ================= ERROR ================= */}
+
+    {error && (
+
+        <div className="camera-error">
+
+            <div className="error-title">
+                ❌ Something went wrong
             </div>
 
+            <p>
+                {error}
+            </p>
+
+        </div>
+
+    )}
+
+
+    {/* ================= RESULT ================= */}
+
+    {result && (
+
+        <div className="camera-result-wrapper">
+            {renderResult()}
+        </div>
+
+    )}
+
+</div>
 
             {/* ================= TIPS ================= */}
 
-            <div className="page-container">
+            <div className="page-container camera-tips">
 
                 <h1>
-                    Tips for Better Images
+                    Tips for Better Images 🌱
                 </h1>
 
+                <p>
+                    Follow these simple tips to get
+                    more accurate disease detection.
+                </p>
 
                 <div className="cards">
 
-                    <div className="card">
+                    <div className="card camera-tip-card">
+                        <div className="tip-icon">
+                            ☀️
+                        </div>
 
                         <h3>
                             Good Lighting
                         </h3>
 
                         <p>
-                            Capture images in natural
-                            light for better results.
+                            Take the photo in natural
+                            daylight. Avoid very dark
+                            areas.
                         </p>
-
                     </div>
 
-
-                    <div className="card">
+                    <div className="card camera-tip-card">
+                        <div className="tip-icon">
+                            🍃
+                        </div>
 
                         <h3>
-                            Clear Leaf Image
+                            Show the Leaf Clearly
                         </h3>
 
                         <p>
-                            Keep the infected area visible
-                            and focused.
+                            Make sure the infected
+                            portion of the leaf is
+                            visible and focused.
                         </p>
-
                     </div>
 
-
-                    <div className="card">
+                    <div className="card camera-tip-card">
+                        <div className="tip-icon">
+                            🤳
+                        </div>
 
                         <h3>
-                            Avoid Blur
+                            Keep Camera Steady
                         </h3>
 
                         <p>
-                            Hold the camera steady while
-                            capturing.
+                            Hold your phone steady and
+                            avoid blurry photos.
                         </p>
-
                     </div>
-
                 </div>
-
             </div>
-
 
             {/* ================= FOOTER ================= */}
 
             <footer>
-
                 <h3>
                     🌱 FasalRakshak
                 </h3>
@@ -906,12 +712,9 @@ function Camera() {
                     © 2026 FasalRakshak.
                     All rights reserved.
                 </p>
-
             </footer>
-
         </>
     );
 }
-
 
 export default Camera;
