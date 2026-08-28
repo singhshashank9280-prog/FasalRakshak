@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Login from "./components/Login/Login";
 import AdminDashboard from "./Pages/AdminDashboard.jsx";
+import PestReport from "./Pages/PestReport";
 import Home from "./Pages/home.jsx";
 import CropCalendar from "./Pages/CropCalendar.jsx";
 import Disease from "./Pages/Disease.jsx";
@@ -12,6 +13,7 @@ import Voice from "./components/Voice";
 import Language from "./Pages/Language";
 import About from "./Pages/About";
 import LanguageWidget from "./components/LanguageWidget";
+
 
 
 
@@ -46,6 +48,10 @@ function App() {
                     Keep these so direct URLs still work.
                 ================================================== */}
 
+                <Route
+                    path="/pest-report"
+                    element={<PestReport />}
+                />
                 <Route
                     path="/disease"
                     element={<Disease />}

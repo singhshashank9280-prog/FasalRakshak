@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./AdminDashboard.css";
 // import "./style.css";
 
@@ -6,7 +6,14 @@ function AdminDashboard() {
     // ============================================================
     // STATE
     // ============================================================
+    const [farmerReports, setFarmerReports] = useState([]);
 
+    useEffect(() => {
+        const savedReports =
+            JSON.parse(localStorage.getItem("fr_pestReports")) || [];
+
+        setFarmerReports(savedReports);
+    }, []);
     const [activeSection, setActiveSection] = useState("Overview");
 
     const [reportFilter, setReportFilter] = useState("All");
@@ -141,9 +148,15 @@ function AdminDashboard() {
 
     const filteredReports =
         reportFilter === "All"
-            ? reports
-            : reports.filter(
-                (report) => report.status === reportFilter
+            ? farmerReports
+            : farmerReports.filter(
+                (report) => {
+                    if (reportFilter === "Pending") {
+                        return report.status === "Pending KVK Review";
+                    }
+
+                    return report.status === reportFilter;
+                }
             );
 
     // ============================================================
@@ -612,41 +625,90 @@ function AdminDashboard() {
 
                         <div className="report-mini-list">
 
-                            {reports.slice(0, 3).map(
-                                (report) => (
+                            {farmerReports.length === 0 ? (
 
-                                    <div
-                                        className="report-mini"
-                                        key={report.id}
-                                    >
+                                <div className="no-farmer-reports">
+                                    <span>📋</span>
 
-                                        <div>
+                                    <p>
+                                        No farmer pest reports yet.
+                                    </p>
 
-                                            <strong>
-                                                {report.disease}
-                                            </strong>
+                                    <small>
+                                        Reports submitted by farmers will appear here.
+                                    </small>
+                                </div>
 
-                                            <small>
-                                                {report.location}
-                                            </small>
+                            ) : (
+
+                                farmerReports
+                                    .slice()
+                                    .reverse()
+                                    .slice(0, 3)
+                                    .map((report) => (
+
+                                        <div
+                                            className="report-mini farmer-report"
+                                            key={report.id}
+                                        >
+
+                                            {/* IMAGE */}
+
+                                            <div className="report-image">
+
+                                                {report.image ? (
+                                                    <img
+                                                        src={report.image}
+                                                        alt="Farmer pest report"
+                                                    />
+                                                ) : (
+                                                    <span>🌱</span>
+                                                )}
+
+                                            </div>
+
+
+                                            {/* REPORT INFORMATION */}
+
+                                            <div className="full-report-info">
+
+                                                <h3>
+                                                    🐛 {report.description || "Pest Report"}
+                                                </h3>
+
+                                                <p>
+                                                    🌾 Crop: {report.crop}
+                                                </p>
+
+                                                <p>
+                                                    📍 Location: {report.location}
+                                                </p>
+
+                                                <p>
+                                                    🕐 Date: {report.date}
+                                                </p>
+
+                                            </div>
+
+
+                                            {/* STATUS */}
+
+                                            <b
+                                                className={
+                                                    report.status === "Pending KVK Review"
+                                                        ? "pending"
+                                                        : report.status === "Verified"
+                                                            ? "verified"
+                                                            : "rejected"
+                                                }
+                                            >
+                                                {report.status}
+                                            </b>
 
                                         </div>
 
-                                        <span>
-                                            {report.confidence}%
-                                        </span>
+                                    ))
 
-                                        <b
-                                            className={
-                                                report.status.toLowerCase()
-                                            }
-                                        >
-                                            {report.status}
-                                        </b>
-
-                                    </div>
-
-                                )
                             )}
 
                         </div>
@@ -655,18 +717,37 @@ function AdminDashboard() {
                         <div className="report-summary">
 
                             <div>
-                                <strong>23</strong>
+                                <strong>
+                                    {
+                                        farmerReports.filter(
+                                            (report) =>
+                                                report.status === "Pending KVK Review"
+                                        ).length
+                                    }
+                                </strong>
+
                                 <span>Pending</span>
                             </div>
 
                             <div>
-                                <strong>82</strong>
-                                <span>Verified</span>
+                                <strong>
+                                    {farmerReports.length}
+                                </strong>
+
+                                <span>Total Farmer Reports</span>
                             </div>
 
                             <div>
-                                <strong>23</strong>
-                                <span>Rejected</span>
+                                <strong>
+                                    {
+                                        farmerReports.filter(
+                                            (report) =>
+                                                report.status === "Verified"
+                                        ).length
+                                    }
+                                </strong>
+
+                                <span>Verified</span>
                             </div>
 
                         </div>
@@ -1272,55 +1353,36 @@ function AdminDashboard() {
             ================================================== */}
 
             {showReports && (
-
                 <div
                     className="admin-modal-overlay"
-                    onClick={() =>
-                        setShowReports(false)
-                    }
+                    onClick={() => setShowReports(false)}
                 >
-
                     <div
                         className="admin-modal report-modal"
-                        onClick={(e) =>
-                            e.stopPropagation()
-                        }
+                        onClick={(e) => e.stopPropagation()}
                     >
-
                         <div className="modal-header">
-
                             <div>
-
-                                <h2>
-                                    📋 Farmer Reports
-                                </h2>
-
+                                <h2>📋 Farmer Reports</h2>
                                 <p>
                                     Review and verify farmer submissions.
                                 </p>
-
                             </div>
 
                             <button
-                                onClick={() =>
-                                    setShowReports(false)
-                                }
+                                onClick={() => setShowReports(false)}
                             >
                                 ✕
                             </button>
-
                         </div>
 
-
                         <div className="report-filters">
-
                             {[
                                 "All",
                                 "Pending",
                                 "Verified",
                                 "Rejected"
                             ].map((filter) => (
-
                                 <button
                                     key={filter}
                                     className={
@@ -1334,121 +1396,119 @@ function AdminDashboard() {
                                 >
                                     {filter}
                                 </button>
-
                             ))}
-
                         </div>
-
 
                         <div className="full-report-list">
-
-                            {filteredReports.map(
-                                (report) => (
-
-                                    <div
-                                        className="full-report"
-                                        key={report.id}
-                                    >
-
-                                        <div className="report-image">
-                                            🌱
-                                        </div>
-
-                                        <div className="full-report-info">
-
-                                            <h3>
-                                                {report.disease}
-                                            </h3>
-
-                                            <p>
-                                                🌾 {report.crop}
-                                            </p>
-
-                                            <p>
-                                                📍 {report.location}
-                                            </p>
-
-                                            <p>
-                                                🕐 {report.time}
-                                            </p>
-
-                                        </div>
-
-
-                                        <div className="report-confidence">
-
-                                            <strong>
-                                                {report.confidence}%
-                                            </strong>
-
-                                            <span>
-                                                AI Confidence
-                                            </span>
-
-                                            <b
-                                                className={
-                                                    report.status.toLowerCase()
-                                                }
-                                            >
-                                                {report.status}
-                                            </b>
-
-                                        </div>
-
-
-                                        {report.status ===
-                                            "Pending" && (
-
-                                                <div className="report-actions">
-
-                                                    <button
-                                                        className="confirm-btn"
-                                                        onClick={() =>
-                                                            alert(
-                                                                "Report confirmed"
-                                                            )
-                                                        }
-                                                    >
-                                                        ✓ Confirm
-                                                    </button>
-
-                                                    <button
-                                                        className="reject-btn"
-                                                        onClick={() =>
-                                                            alert(
-                                                                "Report rejected"
-                                                            )
-                                                        }
-                                                    >
-                                                        ✕ Reject
-                                                    </button>
-
-                                                    <button
-                                                        className="inspect-btn"
-                                                        onClick={() =>
-                                                            alert(
-                                                                "Field inspection requested"
-                                                            )
-                                                        }
-                                                    >
-                                                        ⚠ Field Inspection
-                                                    </button>
-
-                                                </div>
-
-                                            )}
-
+                            {filteredReports.map((report) => (
+                                <div
+                                    className="full-report"
+                                    key={report.id}
+                                >
+                                    <div className="report-image">
+                                        {report.image ? (
+                                            <img
+                                                src={report.image}
+                                                alt="Farmer pest report"
+                                            />
+                                        ) : (
+                                            "🌱"
+                                        )}
                                     </div>
 
-                                )
-                            )}
+                                    <div className="full-report-info">
+                                        <h3>
+                                            {report.disease ||
+                                                report.description ||
+                                                "Pest Report"}
+                                        </h3>
 
+                                        <p>
+                                            🌾 {report.crop || "Unknown"}
+                                        </p>
+
+                                        <p>
+                                            📍 {report.location || "Unknown"}
+                                        </p>
+
+                                        <p>
+                                            🕐{" "}
+                                            {report.time ||
+                                                report.date ||
+                                                "Unknown"}
+                                        </p>
+                                    </div>
+
+                                    <div className="report-confidence">
+                                        <strong>
+                                            {report.confidence !== undefined &&
+                                                report.confidence !== null
+                                                ? `${report.confidence}%`
+                                                : "N/A"}
+                                        </strong>
+
+                                        <span>
+                                            AI Confidence
+                                        </span>
+
+                                        <b
+                                            className={
+                                                report.status ===
+                                                    "Pending KVK Review"
+                                                    ? "pending"
+                                                    : report.status ===
+                                                        "Verified"
+                                                        ? "verified"
+                                                        : "rejected"
+                                            }
+                                        >
+                                            {report.status}
+                                        </b>
+                                    </div>
+
+                                    {(report.status === "Pending" ||
+                                        report.status ===
+                                        "Pending KVK Review") && (
+                                            <div className="report-actions">
+                                                <button
+                                                    className="confirm-btn"
+                                                    onClick={() =>
+                                                        alert(
+                                                            "Report confirmed"
+                                                        )
+                                                    }
+                                                >
+                                                    ✓ Confirm
+                                                </button>
+
+                                                <button
+                                                    className="reject-btn"
+                                                    onClick={() =>
+                                                        alert(
+                                                            "Report rejected"
+                                                        )
+                                                    }
+                                                >
+                                                    ✕ Reject
+                                                </button>
+
+                                                <button
+                                                    className="inspect-btn"
+                                                    onClick={() =>
+                                                        alert(
+                                                            "Field inspection requested"
+                                                        )
+                                                    }
+                                                >
+                                                    ⚠ Field Inspection
+                                                </button>
+                                            </div>
+                                        )}
+                                </div>
+                            ))}
                         </div>
-
                     </div>
-
                 </div>
-
             )}
 
 
@@ -1457,40 +1517,25 @@ function AdminDashboard() {
             ================================================== */}
 
             {selectedZone && (
-
                 <div
                     className="admin-modal-overlay"
-                    onClick={() =>
-                        setSelectedZone(null)
-                    }
+                    onClick={() => setSelectedZone(null)}
                 >
-
                     <div
                         className="admin-modal zone-modal"
-                        onClick={(e) =>
-                            e.stopPropagation()
-                        }
+                        onClick={(e) => e.stopPropagation()}
                     >
-
                         <div className="modal-header">
-
-                            <h2>
-                                🔴 High-Risk Zone
-                            </h2>
+                            <h2>🔴 High-Risk Zone</h2>
 
                             <button
-                                onClick={() =>
-                                    setSelectedZone(null)
-                                }
+                                onClick={() => setSelectedZone(null)}
                             >
                                 ✕
                             </button>
-
                         </div>
 
-
                         <div className="zone-details">
-
                             <h3>
                                 {selectedZone.location}
                             </h3>
@@ -1512,38 +1557,23 @@ function AdminDashboard() {
                             </p>
 
                             <p>
-                                AI Confidence:
-                                {` ${selectedZone.confidence}%`}
+                                AI Confidence:{" "}
+                                {selectedZone.confidence}%
                             </p>
 
                             <div className="weather-details">
-
-                                <span>
-                                    🌡 28°C
-                                </span>
-
-                                <span>
-                                    💧 84%
-                                </span>
-
-                                <span>
-                                    🌧 32 mm
-                                </span>
-
+                                <span>🌡 28°C</span>
+                                <span>💧 84%</span>
+                                <span>🌧 32 mm</span>
                             </div>
 
                             <p>
-                                Predicted Spread:
-                                <strong>
-                                    3–5 days
-                                </strong>
+                                Predicted Spread:{" "}
+                                <strong>3–5 days</strong>
                             </p>
-
                         </div>
 
-
                         <div className="modal-actions">
-
                             <button
                                 className="secondary-btn"
                                 onClick={() => {
@@ -1563,13 +1593,9 @@ function AdminDashboard() {
                             >
                                 Review Prediction
                             </button>
-
                         </div>
-
                     </div>
-
                 </div>
-
             )}
 
 
@@ -1578,25 +1604,16 @@ function AdminDashboard() {
             ================================================== */}
 
             {showPrediction && (
-
                 <div
                     className="admin-modal-overlay"
-                    onClick={() =>
-                        setShowPrediction(false)
-                    }
+                    onClick={() => setShowPrediction(false)}
                 >
-
                     <div
                         className="admin-modal prediction-modal"
-                        onClick={(e) =>
-                            e.stopPropagation()
-                        }
+                        onClick={(e) => e.stopPropagation()}
                     >
-
                         <div className="modal-header">
-
                             <div>
-
                                 <h2>
                                     🤖 Rice Blast — Kamrup
                                 </h2>
@@ -1604,7 +1621,6 @@ function AdminDashboard() {
                                 <p>
                                     AI Outbreak Prediction
                                 </p>
-
                             </div>
 
                             <button
@@ -1614,33 +1630,23 @@ function AdminDashboard() {
                             >
                                 ✕
                             </button>
-
                         </div>
 
-
                         <div className="prediction-score">
-
                             <span>
                                 Outbreak Probability
                             </span>
 
-                            <strong>
-                                89%
-                            </strong>
+                            <strong>89%</strong>
 
-                            <b>
-                                🔴 HIGH RISK
-                            </b>
+                            <b>🔴 HIGH RISK</b>
 
                             <p>
                                 Predicted spread: 3–5 days
                             </p>
-
                         </div>
 
-
                         <div className="modal-factors">
-
                             <h3>
                                 Contributing Factors
                             </h3>
@@ -1668,18 +1674,14 @@ function AdminDashboard() {
                                 value="VERY HIGH"
                                 width="95%"
                             />
-
                         </div>
 
-
                         <div className="officer-decision">
-
                             <h3>
                                 Officer Decision
                             </h3>
 
                             <div>
-
                                 <button
                                     className="confirm-btn"
                                     onClick={approvePrediction}
@@ -1700,15 +1702,10 @@ function AdminDashboard() {
                                 >
                                     ✕ Override
                                 </button>
-
                             </div>
-
                         </div>
-
                     </div>
-
                 </div>
-
             )}
 
 
@@ -1717,25 +1714,18 @@ function AdminDashboard() {
             ================================================== */}
 
             {showAdvisoryPreview && (
-
                 <div
                     className="admin-modal-overlay"
                     onClick={() =>
                         setShowAdvisoryPreview(false)
                     }
                 >
-
                     <div
                         className="admin-modal advisory-modal"
-                        onClick={(e) =>
-                            e.stopPropagation()
-                        }
+                        onClick={(e) => e.stopPropagation()}
                     >
-
                         <div className="modal-header">
-
                             <div>
-
                                 <h2>
                                     📢 Advisory Preview
                                 </h2>
@@ -1743,7 +1733,6 @@ function AdminDashboard() {
                                 <p>
                                     {advisory.language}
                                 </p>
-
                             </div>
 
                             <button
@@ -1753,12 +1742,9 @@ function AdminDashboard() {
                             >
                                 ✕
                             </button>
-
                         </div>
 
-
                         <div className="advisory-preview-large">
-
                             <span>
                                 ⚠️ HIGH RISK ALERT
                             </span>
@@ -1769,20 +1755,16 @@ function AdminDashboard() {
 
                             <p>
                                 {advisory.disease} risk detected
-                                in {advisory.region}.
-                                Please inspect your{" "}
-                                {advisory.crop} crop.
+                                in {advisory.region}. Please inspect
+                                your {advisory.crop} crop.
                             </p>
 
                             <small>
                                 Language: {advisory.language}
                             </small>
-
                         </div>
 
-
                         <div className="modal-actions">
-
                             <button
                                 className="secondary-btn"
                                 onClick={() =>
@@ -1804,13 +1786,9 @@ function AdminDashboard() {
                             >
                                 🚀 Broadcast Advisory
                             </button>
-
                         </div>
-
                     </div>
-
                 </div>
-
             )}
 
         </div>

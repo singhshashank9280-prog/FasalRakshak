@@ -646,7 +646,7 @@ function Home() {
                         🌱 FasalRakshak
                     </div>
 
-                   <div className="nav-links">
+                    <div className="nav-links">
 
                         <Link to="/">
                             Home
@@ -890,7 +890,7 @@ function Home() {
             </section>
 
 
-           
+
 
 
             {/* ==================================================
@@ -930,6 +930,26 @@ function Home() {
                             to="/disease"
                         >
                             Open Disease Detection
+                        </Link>
+
+                    </div>
+                    <div className="card">
+
+                        <h3>
+                            🐛 Report Pest / Disease
+                        </h3>
+
+                        <p>
+                            Found a pest or disease in your crop?
+                            Submit a report with an image and location
+                            to help monitor crop health.
+                        </p>
+
+                        <Link
+                            className="btn"
+                            to="/pest-report"
+                        >
+                            Submit Pest Report
                         </Link>
 
                     </div>
@@ -1235,7 +1255,7 @@ function Home() {
 
             </section>
 
-             {/* ==================================================
+            {/* ==================================================
                 FARMER SUPPORT
             ================================================== */}
 
