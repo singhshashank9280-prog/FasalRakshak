@@ -8,7 +8,7 @@ import {
     speakText
 } from "../Services/voiceService.js";
 
-import "./FarmerAssistant.css";
+import "./Farmerassistant.css";
 
 
 // ============================================================
