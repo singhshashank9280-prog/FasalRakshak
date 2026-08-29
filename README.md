@@ -1,450 +1,573 @@
 # FasalRakshak
 
-### Hyperlocal Crop Advisory & Weather-Risk Intelligence Platform
+> **AI-Powered Crop Disease Detection, Pest Reporting & Smart Agricultural Decision Support Platform**
 
-FasalRakshak is a farmer-focused smart agriculture platform that combines **AI-powered crop disease detection, a multilingual AI Farmer Assistant, hyperlocal weather information, official IMD district-level warnings, push notifications, soil-based crop recommendations, and detection history** into a single web application.
+**Project Status: Working Prototype**
 
-The platform is designed to help farmers identify potential crop-health problems earlier, understand local weather risks, receive practical agricultural guidance, and make better-informed decisions based on their soil and the current season.
+FasalRakshak is a farmer-focused smart agriculture platform designed to help farmers identify potential crop diseases, report pest-related issues, access crop-health information, receive AI-assisted recommendations, and maintain detection history.
 
----
+The platform also provides a dedicated **KVK Officer Dashboard** that enables agricultural officers to monitor farmer reports, review crop-health issues, analyze reported outbreaks, and support timely agricultural decision-making.
 
-## Overview
-
-Farmers often have to rely on different sources for crop disease identification, weather information, agricultural advice, and crop selection. FasalRakshak brings these capabilities together in one platform.
-
-The application allows users to:
-
-* Upload or capture crop images for AI-based analysis.
-* Receive structured crop-health information and recommendations.
-* Ask agricultural questions through a multilingual AI assistant.
-* Detect their location and view local weather conditions.
-* Receive official India Meteorological Department (IMD) district warnings.
-* Enable browser push notifications for new weather warnings.
-* Select their soil type and receive season-aware crop suggestions.
-* Review previous crop-health analyses through detection history.
-* Use the application across mobile, tablet, and desktop devices.
-* Switch between light and dark themes.
+FasalRakshak combines **AI/ML-based crop disease detection, AI-assisted recommendations, farmer reporting, historical tracking, weather and location services, multilingual support, and an administrative monitoring dashboard** into a single integrated platform.
 
 ---
 
-## Key Features
+# Live Demo
 
-### 1. AI-Based Crop Disease Detection
+**FasalRakshak:**
 
-FasalRakshak uses the **Google Gemini API** to analyze crop images and identify potential diseases or crop-health conditions.
+https://fasalrakshak-1.onrender.com/
 
-Users can either upload an image or capture one directly through their device camera.
+# GitHub Repository
 
-The analysis provides structured information including:
-
-* Crop name
-* Plant part
-* Health status
-* Possible disease or condition
-* Visible symptoms
-* Severity
-* Possible causes
-* Preventive measures
-* Recommended next steps
-* Confidence level
-
-The system is designed to communicate uncertainty and does not present AI output as a laboratory-confirmed diagnosis.
-
-> AI-generated results are intended as preliminary agricultural guidance and should be verified with qualified agricultural professionals when necessary.
+https://github.com/singhshashank9280-prog/FasalRakshak
 
 ---
 
-### 2. Multilingual AI Farmer Assistant
+# Overview
 
-FasalRakshak includes a conversational Farmer Assistant for general agricultural questions.
+Farmers may face difficulties in identifying crop diseases, recognizing pest attacks, accessing reliable agricultural information, and communicating field-level crop-health problems to agricultural authorities.
 
-The assistant can provide practical guidance related to:
+FasalRakshak addresses these challenges by providing a digital platform where farmers can:
 
-* Crops
-* Soil
-* Irrigation
-* Fertilizers
-* Pests
-* Diseases
-* Weather-related crop problems
-* General farming practices
+- Upload crop images for disease analysis.
+- Capture crop images using a device camera.
+- Detect potential crop diseases using AI/ML.
+- Receive AI-assisted crop-health recommendations.
+- View disease information and preventive measures.
+- Maintain and review detection history.
+- Report pest and crop-health problems.
+- Access weather information.
+- Use location-aware agricultural functionality.
+- Interact with the platform using multilingual features.
+- Access agricultural guidance and resources.
 
-The assistant supports 12 languages:
-
-**English, Hindi, Bengali, Telugu, Marathi, Tamil, Gujarati, Kannada, Malayalam, Punjabi, Odia, and Assamese.**
-
-Responses are designed to be practical and understandable rather than overly technical.
-
-The assistant is also instructed to avoid inventing information, making unsupported claims, or providing unwarranted certainty.
+At the same time, KVK officers can use the administrative dashboard to monitor farmer-submitted reports and understand emerging crop-health problems.
 
 ---
 
-### 3. Detection History
+# Current Implementation
 
-FasalRakshak maintains a chronological history of previous crop-health analyses.
+The current working prototype provides:
 
-Users can:
+- React-based farmer interface.
+- Crop disease detection using TensorFlow.js / Teachable Machine.
+- Gemini-powered AI assistance through the Node.js backend.
+- Browser-based local model inference for supported detection scenarios.
+- Crop image upload and camera capture.
+- Detection history.
+- Farmer pest and crop-health reporting.
+- KVK Officer Dashboard.
+- Farmer report visualization and filtering.
+- Outbreak monitoring interface.
+- AI prediction review interface.
+- Advisory creation and preview interface.
+- Weather and location functionality.
+- Multilingual interface.
+- Voice-oriented functionality.
+- Responsive user interface.
+- Render deployment.
 
-* Review previous detection results.
-* View analyzed images.
-* Check confidence levels.
-* Refer to previous crop-health observations.
-* Track crop-health information over time.
-* Clear history when it is no longer required.
-
-This makes the application useful as an ongoing crop-health reference rather than only a one-time disease detector.
-
----
-
-### 4. IMD District Weather Warnings
-
-FasalRakshak integrates with the **India Meteorological Department (IMD)** to provide district-level weather warnings.
-
-The system supports 17 warning categories, including:
-
-* Heavy rainfall
-* Very heavy rainfall
-* Extremely heavy rainfall
-* Thunderstorms
-* Hailstorms
-* Dust storms
-* Strong winds
-* Heat waves
-* Cold waves
-* Ground frost
-* Fog
-* And other severe weather conditions
-
-Warnings are represented using four severity levels:
-
-| Level  | Meaning                                                     |
-| ------ | ----------------------------------------------------------- |
-| Red    | Highest severity; immediate precautions may be required     |
-| Orange | High-risk weather conditions                                |
-| Yellow | Potentially hazardous conditions; users should remain alert |
-| Green  | No significant warning                                      |
-
-Each warning is accompanied by plain-language, actionable guidance.
+Some dashboard components, such as outbreak prediction indicators, system-status indicators, and advisory broadcasting, are currently implemented as prototype/demo interfaces rather than production-grade predictive or communication systems.
 
 ---
 
-### 5. Push Weather Notifications
+# Key Features
 
-Farmers can optionally enable browser push notifications for district-specific IMD warnings.
+## 1. AI-Based Crop Disease Detection
 
-The notification system uses:
+FasalRakshak provides browser-based crop disease detection using a trained machine-learning model.
 
-* Web Push API
-* VAPID authentication
-* Browser push subscriptions
-* District-specific farmer registration
-* Background warning monitoring
-* Duplicate-warning suppression
-* Notification cooldown handling
+### Capabilities
 
-The workflow is:
+- Crop image upload.
+- Live camera capture.
+- Browser-based AI inference.
+- Crop disease classification.
+- Disease-specific information.
+- AI-assisted recommendations.
+- Preventive and management guidance.
+- Extensible architecture for additional crops and diseases.
+
+### Detection Flow
 
 ```text
-Farmer Location
-       |
-       v
-District Identification
-       |
-       v
-IMD Warning Lookup
-       |
-       v
-Background Monitoring
-       |
-       v
-New Warning Detected
-       |
-       v
-Duplicate / Cooldown Check
-       |
-       v
-Web Push Notification
-       |
-       v
-Farmer's Device
-```
-
-The system is designed to notify users only when a new relevant warning is detected rather than repeatedly sending the same warning.
-
----
-
-### 6. Location-Aware Weather
-
-FasalRakshak uses the browser's Geolocation API, with user permission, to determine the user's location.
-
-Coordinates are reverse-geocoded into:
-
-```text
-Coordinates
-     |
-     v
-City
-     |
-     v
-District
-     |
-     v
-State
-```
-
-Location information is used for:
-
-* Local weather
-* District-level IMD warnings
-* Weather notification registration
-* Region-aware agricultural services
-
----
-
-### 7. Live Weather
-
-Current weather information is retrieved using the **Open-Meteo API**.
-
-The platform provides:
-
-* Temperature
-* Humidity
-* Precipitation
-* Sky condition
-
-Weather conditions are presented in simple terms such as:
-
-```text
-Clear
-Partly Cloudy
-Foggy
-Drizzle
-Rain
-Snow
-Thunderstorm
+Crop Image / Camera
+        ↓
+Image Processing
+        ↓
+AI / ML Model
+        ↓
+Disease Classification
+        ↓
+Disease Information
+        ↓
+AI-Assisted Recommendations
+        ↓
+Save Detection History
 ```
 
 ---
 
-### 8. Soil-Based Seasonal Crop Advisory
+# 2. AI-Assisted Recommendations
 
-FasalRakshak provides crop suggestions based on both the user's selected soil type and the current season.
+After detecting a potential crop disease, FasalRakshak can provide AI-assisted recommendations to help users understand the detected issue and possible actions.
 
-Supported soil types include:
+The recommendation layer can provide information about:
 
-* Sandy
-* Clay
-* Loamy
-* Silty
-* Peaty
-* Chalky
+- Potential crop-health problems.
+- Preventive practices.
+- Basic management steps.
+- Crop-health guidance.
+- Follow-up actions.
 
-The current season is determined automatically from the calendar:
-
-* Winter
-* Summer
-* Monsoon
-* Post-Monsoon
-
-The basic recommendation flow is:
-
-```text
-Soil Type + Current Season
-            |
-            v
-     Crop Recommendation
-```
-
-The architecture can be extended in the future with soil-moisture measurements, nutrient information, IoT sensors, and region-specific agricultural datasets.
+AI-generated recommendations should be treated as preliminary assistance and verified with qualified agricultural experts when required.
 
 ---
 
-### 9. Live Camera Capture
+# 3. Pest & Crop-Health Reporting
 
-Users can capture crop images directly through their device camera.
+Farmers can report crop-health and pest-related problems through the platform.
+
+A report can contain information such as:
+
+- Crop.
+- Pest or disease issue.
+- Description.
+- Location.
+- Severity.
+- Date.
+- Supporting information or images.
+
+### Current Farmer-to-KVK Prototype Workflow
+
+In the current prototype, farmer reports are stored in browser local storage and can be displayed in the KVK Officer Dashboard on the same browser environment.
+
+```text
+Farmer
+   ↓
+Submit Pest / Crop-Health Report
+   ↓
+Browser Local Storage
+   ↓
+KVK Officer Dashboard
+   ↓
+View / Filter Reports
+   ↓
+Review & Analyze
+```
+
+A persistent backend/database workflow is planned as a future enhancement.
+
+---
+
+# 4. KVK Officer Dashboard
+
+FasalRakshak includes a dedicated dashboard for **KVK officers and agricultural administrators**.
+
+The dashboard is designed as a monitoring and decision-support interface without relying on a traditional left sidebar.
+
+### Dashboard capabilities
+
+- Overview of reported crop-health issues.
+- Farmer report monitoring.
+- Pest and disease reports.
+- Outbreak monitoring interface.
+- Prediction review interface.
+- Advisory creation and preview.
+- Analytics and visualizations.
+- Report filtering.
+- Geographic and regional insights.
+- Agricultural monitoring.
+
+### Dashboard Navigation
+
+```text
+Overview
+   │
+   ├── Outbreaks
+   ├── Reports
+   ├── Predictions
+   ├── Advisories
+   └── Analytics
+```
+
+---
+
+# 5. Farmer Reports for KVK Officers
+
+The current prototype allows farmer-submitted reports to be displayed in the KVK Officer Dashboard through browser local storage.
+
+### Current workflow
+
+```text
+                FasalRakshak
+                     │
+          ┌──────────┴──────────┐
+          │                     │
+       Farmer               KVK Officer
+          │                     │
+          ▼                     ▼
+   Submit Pest Report      Open Dashboard
+          │                     │
+          ▼                     ▼
+   Browser Storage ───────► View Reports
+                                │
+                                ▼
+                         Review & Analyze
+```
+
+This prototype demonstrates the farmer-to-KVK information flow.
+
+### Planned production workflow
+
+```text
+Farmer
+   ↓
+Backend API
+   ↓
+Persistent Database
+   ↓
+Authorized KVK Officer
+   ↓
+Dashboard
+   ↓
+Review / Decision Support
+```
+
+---
+
+# 6. Detection History
+
+FasalRakshak maintains a history of crop-health analyses performed by users.
+
+### History capabilities
+
+- Previous disease detection results.
+- Earlier crop-health observations.
+- Chronological detection records.
+- Historical disease analysis.
+- Review of previous crop observations.
+
+Detection history can help users compare current observations with previous analyses.
+
+---
+
+# 7. Live Camera Capture
+
+Farmers can capture crop images directly through their device camera.
 
 ```text
 Open Camera
-     |
-     v
+     ↓
 Capture Crop Image
-     |
-     v
+     ↓
 Analyze Image
-     |
-     v
-AI Crop Health Detection
-     |
-     v
-Recommendations
-     |
-     v
-Save to Detection History
+     ↓
+Disease Detection
+     ↓
+AI-Assisted Recommendation
+     ↓
+Save Result
 ```
 
-This is particularly useful for field situations where a farmer wants to analyze a crop without first saving an image separately.
+This provides a practical field-level workflow without requiring users to first save an image to their device.
 
 ---
 
-### 10. Multi-Language Support
+# 8. Weather Information
 
-FasalRakshak is designed to reduce language barriers when accessing agricultural information.
+FasalRakshak integrates location-aware weather functionality to provide environmental information relevant to agricultural activities.
 
-Multilingual support is incorporated into:
+Weather information can support:
 
-* Farmer Assistant responses
-* Crop-health guidance
-* Agricultural recommendations
-
-The system currently supports 12 Indian languages.
-
----
-
-### 11. Feedback and Contact
-
-A contact form allows users to submit:
-
-* Feedback
-* Questions
-* Suggestions
-* General comments about the platform
+- Irrigation planning.
+- Field operations.
+- Crop protection.
+- Monitoring environmental conditions.
+- Agricultural decision-making.
 
 ---
 
-### 12. Responsive and Themeable Interface
+# 9. Location Services
 
-The frontend is designed for:
+The platform can use browser-based geolocation with user permission.
 
-* Smartphones
-* Tablets
-* Laptops
-* Desktop computers
+Location information can support:
 
-The interface includes a persistent light/dark theme and follows a custom **Field & Harvest** visual design system using warm paper tones, wheat-inspired accents, and organic motion.
+- Location-aware weather.
+- Region-specific agricultural functionality.
+- Geographic crop-health analysis.
+- Future outbreak and regional monitoring features.
+
+---
+
+# 10. Multilingual Support
+
+FasalRakshak is designed with multilingual accessibility in mind.
+
+The language interface allows users to access supported features in their preferred language.
+
+This is particularly important for farmer-focused applications where language accessibility can significantly improve usability.
+
+The architecture can be extended with additional Indian languages and voice-based interaction.
+
+---
+
+# 11. Voice Interaction
+
+The application includes voice-oriented functionality to make agricultural assistance more accessible.
+
+Potential use cases include:
+
+- Voice-based interaction.
+- Spoken agricultural queries.
+- Accessibility for users with limited typing ability.
+- Future multilingual voice assistance.
+
+---
+
+# 12. Agricultural Information
+
+FasalRakshak provides crop-health and disease-related information to help farmers better understand potential problems.
+
+Information can include:
+
+- Disease identification.
+- Symptoms.
+- Preventive practices.
+- Crop-health guidance.
+- Management information.
+
+The platform is designed to complement, rather than replace, professional agricultural advice.
+
+---
+
+# 13. Crop Calendar
+
+FasalRakshak includes a crop-calendar-based agricultural monitoring interface.
+
+The crop calendar can be used alongside:
+
+- Crop growth stages.
+- Weather information.
+- Farmer reports.
+- Disease observations.
+- Pest activity.
+
+This architecture can support future predictive outbreak monitoring.
+
+---
+
+# 14. Outbreak Monitoring
+
+The KVK dashboard currently provides an **outbreak-monitoring and decision-support interface** using regional report indicators and demonstration prediction data.
+
+The current dashboard includes:
+
+- Regional outbreak indicators.
+- Risk levels.
+- Report counts.
+- AI confidence indicators.
+- Contributing-factor visualizations.
+- Prediction review controls.
+
+The current outbreak prediction values shown in the dashboard are prototype/demo indicators and are not yet generated by a dedicated production outbreak-prediction ML model.
+
+### Planned predictive workflow
+
+```text
+Farmer Reports
+      +
+Weather Data
+      +
+Crop Calendar
+      +
+Historical Data
+      ↓
+Outbreak Prediction Model
+      ↓
+KVK Officer Dashboard
+      ↓
+Early Agricultural Advisory
+```
+
+This architecture can be extended with a trained regional outbreak forecasting model.
+
+---
+
+# AI & Machine Learning
+
+FasalRakshak uses a hybrid AI/ML architecture for crop disease analysis.
+
+## AI Architecture
+
+```text
+                   Crop Image
+                       │
+             ┌─────────┴─────────┐
+             │                   │
+             ▼                   ▼
+       Online Mode          Offline Mode
+             │                   │
+             ▼                   ▼
+     Gemini-powered        Local ML Model
+        analysis
+             │                   │
+             └─────────┬─────────┘
+                       ▼
+                Disease Analysis
+                       │
+                       ▼
+              Crop Health Result
+                       │
+                       ▼
+              AI Recommendations
+                       │
+                       ▼
+                History / Guidance
+```
+
+The project architecture can use online AI services when connectivity is available while maintaining browser-based model functionality for supported local inference scenarios.
+
+---
+
+# Machine Learning Model
+
+The browser-based ML component uses a trained model with files such as:
+
+| File | Purpose |
+|---|---|
+| `model.json` | Model architecture and configuration |
+| `metadata.json` | Model metadata and class information |
+| `weights.bin` | Trained model weights |
+
+The model can perform inference directly within the browser.
+
+This reduces dependency on remote inference for supported model-based detection functionality.
+
+---
+
+# Hybrid Detection
+
+FasalRakshak uses a hybrid detection approach.
+
+```text
+                Image
+                  ↓
+          Check Connectivity
+                  │
+          ┌───────┴───────┐
+          │               │
+       Online           Offline
+          │               │
+          ▼               ▼
+   Gemini Backend     Local ML Model
+          │               │
+          └───────┬───────┘
+                  ▼
+            Final Result
+```
+
+### Online Mode
+
+When online, the system can communicate with the Node.js/Express backend, which provides Gemini-powered functionality.
+
+### Offline Mode
+
+When supported resources and the local model are available, the browser can perform model-based inference without requiring a remote inference request.
 
 ---
 
 # System Workflow
 
 ```text
-                         FasalRakshak
-                              |
-       +----------------------+----------------------+
-       |                      |                      |
-       v                      v                      v
- Image / Camera           Location             Farmer Input
-       |                      |                      |
-       v                      v                      v
-  Gemini Analysis       Reverse Geocoding      Farmer Assistant
-       |                      |                      |
-       |              +-------+-------+              |
-       |              |               |              |
-       |              v               v              |
-       |         Open-Meteo          IMD             |
-       |          Weather         Warnings           |
-       |                              |              |
-       |                              v              |
-       |                       Push Notification     |
-       |                                             |
-       +----------------------+----------------------+
-                              |
-                              v
-                    Farmer Decision Support
-                              |
-              +---------------+---------------+
-              |               |               |
-              v               v               v
-        Recommendations    History      Crop Advisory
-                                              |
-                                         Soil + Season
+                         ┌─────────────────────┐
+                         │    FasalRakshak     │
+                         │ Smart Farming       │
+                         │ Platform            │
+                         └──────────┬──────────┘
+                                    │
+          ┌─────────────────────────┼─────────────────────────┐
+          │                         │                         │
+          ▼                         ▼                         ▼
+       Farmer                  AI / ML                    KVK Officer
+          │                         │                         │
+          ▼                         ▼                         ▼
+   Upload / Camera          Disease Detection          Admin Dashboard
+          │                         │                         │
+          ▼                         ▼                         ▼
+    Pest Reporting          Recommendations            Reports
+          │                         │                         │
+          └──────────────┐          │          ┌──────────────┘
+                         ▼          ▼          ▼
+                 Browser / Backend Services
+                              │
+                ┌─────────────┼─────────────┐
+                │             │             │
+                ▼             ▼             ▼
+             History       Weather       Location
+                │             │             │
+                └─────────────┼─────────────┘
+                              ▼
+                    Agricultural Decision
+                           Support
 ```
 
 ---
 
-# AI Architecture
-
-FasalRakshak uses Google Gemini for two primary AI workloads:
+# KVK Officer Workflow
 
 ```text
-                    Google Gemini
-                          |
-             +------------+------------+
-             |                         |
-             v                         v
-       Crop Image Input         Farmer Question
-             |                         |
-             v                         v
-      Crop Health Analysis      Agricultural Guidance
-             |                         |
-             v                         v
-      Structured Results         Multilingual Answer
+KVK Officer Login
+        ↓
+Admin Dashboard
+        ↓
+Overview
+        ↓
+Reports / Outbreaks / Predictions
+        ↓
+Select Farmer Report
+        ↓
+Review Crop / Pest / Location
+        ↓
+Analyze Issue
+        ↓
+Provide / Manage Advisory
 ```
-
-### Crop Analysis
-
-The disease-analysis workflow produces structured output containing:
-
-```text
-Crop
-Plant Part
-Health Status
-Possible Disease / Condition
-Symptoms
-Severity
-Possible Causes
-Preventive Measures
-Recommended Next Steps
-Confidence
-```
-
-The Gemini API key is kept on the backend and is never exposed directly to client-side code.
 
 ---
 
-# Architecture
+# Advisory Management
 
-FasalRakshak uses a React frontend with two independent Node.js/Express backend services.
+The KVK dashboard currently provides an advisory creation, preview, and approval interface.
+
+Officers can configure:
+
+- Target region.
+- Crop.
+- Threat/disease.
+- Language.
+- Delivery channels.
+- Advisory preview.
+
+The current broadcast action is a prototype interface and does not represent production SMS, IVR, or push-notification delivery.
+
+### Prototype workflow
 
 ```text
-+------------------------------------------------------+
-|                    FasalRakshak                      |
-+------------------------------------------------------+
-|                                                      |
-|              React + Vite Frontend                  |
-|                                                      |
-|      +---------------+----------------+              |
-|      |               |                |              |
-|      v               v                v              |
-|    Camera         Location        Soil / Text        |
-|      |               |                |              |
-|      v               v                v              |
-|  Gemini Server   Weather / IMD    Crop Advisory      |
-|   server.js       Notification        Logic          |
-|                      Server                          |
-|                notification-server.js                |
-|                                                      |
-+------------------------------------------------------+
-         |                       |
-         v                       v
-    Gemini API              External Services
-                                |
-                  +-------------+-------------+
-                  |             |             |
-                  v             v             v
-                 IMD       Open-Meteo    BigDataCloud
-                  |
-                  v
-             Web Push / VAPID
+AI Prediction
+      ↓
+Officer Review
+      ↓
+Approve / Modify / Override
+      ↓
+Create Advisory
+      ↓
+Preview
+      ↓
+Prototype Broadcast Action
 ```
-
-### Backend Services
-
-| Service                         | Responsibility                                 | Default Port |
-| ------------------------------- | ---------------------------------------------- | -----------: |
-| `server/server.js`              | Gemini disease detection and Farmer Assistant  |       `3000` |
-| `server/notification-server.js` | IMD warnings, farmer registration and Web Push |       `5000` |
-
-Separating the backend services keeps AI functionality and notification infrastructure independently maintainable.
 
 ---
 
@@ -452,185 +575,128 @@ Separating the backend services keeps AI functionality and notification infrastr
 
 ## Frontend
 
-| Technology         | Purpose                               |
-| ------------------ | ------------------------------------- |
-| React              | Component-based application structure |
-| Vite               | Build tooling and development server  |
-| React Router       | Client-side routing                   |
-| CSS3               | Responsive and theme-aware design     |
-| Browser Camera API | Live crop image capture               |
-| Geolocation API    | Location detection                    |
-| Push API           | Browser notifications                 |
-| Service Worker     | Push notification handling            |
+- **React**
+- **JavaScript**
+- **HTML5**
+- **CSS3**
+- **React Router**
+- **Browser APIs**
+- **Responsive UI**
 
 ## Backend
 
-| Technology      | Purpose                            |
-| --------------- | ---------------------------------- |
-| Node.js         | Backend runtime                    |
-| Express         | HTTP server and API layer          |
-| `@google/genai` | Gemini API integration             |
-| `web-push`      | Browser push notification delivery |
+- **Node.js**
+- **Express.js**
+- **CORS**
+- **dotenv**
+- **REST API architecture**
 
-## External Services
+## Artificial Intelligence
 
-| Service                         | Purpose                               |
-| ------------------------------- | ------------------------------------- |
-| Google Gemini                   | AI crop analysis and Farmer Assistant |
-| India Meteorological Department | Official district weather warnings    |
-| Open-Meteo                      | Current weather information           |
-| BigDataCloud                    | Reverse geocoding                     |
-| Web Push / VAPID                | Push notification delivery            |
+- **Google Gemini API**
+- **Teachable Machine**
+- **TensorFlow.js**
+- Browser-based ML inference
+
+## Application Features
+
+- Farmer authentication interface.
+- KVK Officer/Admin Dashboard.
+- Crop disease detection.
+- Pest reporting.
+- Detection history.
+- Weather services.
+- Location services.
+- Multilingual interface.
+- Camera capture.
+- Voice functionality.
+
+## Deployment
+
+- **Render**
+- **GitHub**
 
 ---
 
-# Project Structure
+# Project Architecture
 
 ```text
 FasalRakshak/
-|
-+-- public/
-|   +-- icons/
-|   +-- static assets/
-|   +-- service worker
-|
-+-- server/
-|   +-- server.js
-|   +-- notification-server.js
-|   +-- package.json
-|   +-- subscriptions.json
-|   +-- farmers.json
-|
-+-- src/
-|   +-- pages/
-|   |   +-- Home.jsx
-|   |
-|   +-- components/
-|   |   +-- NotificationButton.jsx
-|   |
-|   +-- style.css
-|
-+-- .gitignore
-+-- LICENSE
-+-- README.md
-+-- index.html
-+-- package.json
-+-- vite.config.js
+│
+├── src/
+│   ├── components/
+│   ├── Pages/
+│   ├── Services/
+│   ├── data/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+│
+├── server/
+│   ├── server.js
+│   ├── package.json
+│   └── .env
+│
+├── public/
+│
+├── package.json
+├── vite.config.js
+└── README.md
 ```
 
-> The exact structure may evolve as the project continues to develop.
+> The exact structure may evolve as new features are added.
 
 ---
 
-# Local Development
+# Application Routes
 
-## Prerequisites
+The React application contains dedicated routes for major platform features.
 
-Make sure the following are installed:
+```text
+/
+├── Home
+├── Disease Detection
+├── History
+├── Camera
+├── Voice
+├── Language
+├── About
+└── Admin Dashboard
+```
 
-* Node.js
-* npm
-* Git
+The KVK Officer dashboard is available through:
+
+```text
+/admin-dashboard
+```
+
+> Route names may evolve as authentication and additional application features are integrated.
 
 ---
+
+# Local Setup
 
 ## 1. Clone the Repository
 
 ```bash
 git clone https://github.com/singhshashank9280-prog/FasalRakshak.git
-
 cd FasalRakshak
 ```
 
----
-
 ## 2. Install Frontend Dependencies
 
-From the project root:
-
 ```bash
 npm install
 ```
 
----
-
-## 3. Install Backend Dependencies
-
-```bash
-cd server
-npm install
-```
-
----
-
-## 4. Configure Environment Variables
-
-Create:
-
-```text
-server/.env
-```
-
-Add:
-
-```env
-GEMINI_API_KEY=your_gemini_api_key
-
-VAPID_PUBLIC_KEY=your_vapid_public_key
-VAPID_PRIVATE_KEY=your_vapid_private_key
-
-PORT=3000
-```
-
-Generate VAPID keys if required:
-
-```bash
-npx web-push generate-vapid-keys
-```
-
-> Never commit `.env`, API keys, or VAPID private keys to the repository.
-
----
-
-## 5. Start the Gemini Backend
-
-From the `server` directory:
-
-```bash
-npm start
-```
-
-The Gemini backend runs on:
-
-```text
-http://localhost:3000
-```
-
----
-
-## 6. Start the Notification Server
-
-```bash
-PORT=5000 npm run start:notify
-```
-
-The notification service runs on:
-
-```text
-http://localhost:5000
-```
-
----
-
-## 7. Start the Frontend
-
-From the project root:
+## 3. Start the React Application
 
 ```bash
 npm run dev
 ```
 
-Open:
+The development server will provide a local URL such as:
 
 ```text
 http://localhost:5173
@@ -638,246 +704,321 @@ http://localhost:5173
 
 ---
 
-# Offline Capability
+# Backend Setup
 
-FasalRakshak is designed to retain limited functionality when connectivity is unavailable.
+Navigate to the server directory:
 
-```text
-                    Browser
-                       |
-                       v
-                Service Worker
-                       |
-             +---------+---------+
-             |                   |
-             v                   v
-        Cached UI Shell     Local Farm Profile
-                                  |
-                                  v
-                           Previously Saved Data
+```bash
+cd server
 ```
 
-### Potentially available offline
+Install dependencies:
 
-* Cached application interface
-* Static assets
-* Previously loaded farm profile
-* Previously loaded weather snapshot
-* Previously loaded detection history
-
-### Requires Internet Connectivity
-
-* Gemini crop analysis
-* Farmer Assistant
-* Live weather
-* IMD warning lookup
-* Reverse geocoding
-* Push notification delivery
-
----
-
-# Privacy and Permissions
-
-FasalRakshak requests browser permissions only when the corresponding feature requires them.
-
-### Camera
-
-Requested when the user chooses live camera capture.
-
-### Location
-
-Requested when the user chooses location-based services.
-
-### Notifications
-
-Requested only when the user explicitly enables weather notifications.
-
-### API Credentials
-
-Gemini API credentials and VAPID private keys are stored on the server and are not intended to be exposed to the client.
-
-Production deployments should use HTTPS and appropriate server-side security controls.
-
----
-
-# Innovation
-
-The primary innovation of FasalRakshak is the combination of **AI-based crop-health analysis with hyperlocal weather-risk intelligence**.
-
-```text
-AI Crop Disease Detection
-            +
-Multilingual Farmer Assistant
-            +
-Detection History
-            +
-Official IMD District Warnings
-            +
-Push Notifications
-            +
-Soil + Season Crop Advisory
-            |
-            v
-    Hyperlocal Crop Advisory
-          Platform
+```bash
+npm install
 ```
 
-Rather than focusing exclusively on image classification, FasalRakshak combines reactive crop-health analysis with proactive weather-risk awareness and agricultural guidance.
+Create an environment file:
+
+```text
+server/.env
+```
+
+Add the required API key:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+Start the backend:
+
+```bash
+npm start
+```
+
+The backend uses `server.js` as its entry point.
+
+Alternatively:
+
+```bash
+node server.js
+```
+
+> Never commit API keys or other sensitive credentials to GitHub.
 
 ---
 
-# Impact
+# Environment Variables
 
-FasalRakshak is designed to support:
+The backend uses environment variables for sensitive configuration.
 
-* Earlier identification of potential crop-health problems.
-* Faster awareness of severe weather affecting a farmer's district.
-* Timely weather-risk notifications.
-* Better crop selection based on soil and season.
-* Improved access to agricultural guidance across language barriers.
-* Historical tracking of crop-health observations.
-* More informed field-level decisions.
+Example:
 
----
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
 
-# Future Scope
+For local development, the key can be stored in:
 
-The platform can be extended with additional agricultural intelligence capabilities.
+```text
+server/.env
+```
 
-### Pest and Disease Outbreak Prediction
+For production deployment, configure the variable through the hosting platform.
 
-Historical detection data and regional trends could be used to identify potential pest or disease outbreaks.
+### Production configuration
 
-### Voice-Based Farmer Assistant
+```text
+Local Development
+      │
+      ▼
+server/.env
+      │
+      └── GEMINI_API_KEY
 
-Voice interaction could make the Farmer Assistant more accessible to users who prefer speaking over typing.
+Production
+      │
+      ▼
+Render Environment Variables
+      │
+      └── GEMINI_API_KEY
+```
 
-### Crop Market Information
-
-Regional crop prices, mandi information, and market trends could be integrated into the platform.
-
-### Expert Consultation
-
-Farmers could connect with agricultural experts for difficult or high-risk cases.
-
-### IoT-Based Soil Monitoring
-
-Sensors could provide real-time:
-
-* Soil moisture
-* Soil temperature
-* pH
-* Nutrient measurements
-
-### Satellite and Remote Sensing
-
-Satellite imagery could be used to identify crop stress and monitor agricultural regions at a larger scale.
-
-### SMS Fallback Alerts
-
-SMS-based warnings could provide an additional communication channel for users with limited internet connectivity.
-
----
-
-# Project Highlights
-
-| Capability                       |    Status    |
-| -------------------------------- | :----------: |
-| AI Crop Disease Detection        |  Implemented |
-| Live Camera Analysis             |  Implemented |
-| AI Farmer Assistant              |  Implemented |
-| 12-Language Support              |  Implemented |
-| IMD District Warnings            |  Implemented |
-| Push Weather Notifications       |  Implemented |
-| Location Detection               |  Implemented |
-| Live Weather                     |  Implemented |
-| Soil-Based Crop Suggestions      |  Implemented |
-| Season-Aware Recommendations     |  Implemented |
-| Detection History                |  Implemented |
-| Dark Mode                        |  Implemented |
-| Responsive Interface             |  Implemented |
-| Service Worker                   |  Implemented |
-| Two-Service Backend              |  Implemented |
-| Pest/Disease Outbreak Prediction | Future Scope |
-| Voice Assistant                  | Future Scope |
-| IoT Soil Monitoring              | Future Scope |
-| Satellite Analysis               | Future Scope |
+The API key must never be committed to GitHub.
 
 ---
 
 # Deployment
 
-FasalRakshak is designed so that the frontend and backend services can be deployed independently.
+FasalRakshak is deployed using **Render**.
 
-## Frontend
-
-Build the production frontend with:
-
-```bash
-npm run build
-```
-
-The generated Vite application can be deployed to a static hosting platform or CDN.
-
-## Backend
-
-The two Node.js services can be deployed independently on platforms such as:
-
-* Render
-* Railway
-* Other Node.js-compatible hosting platforms
-
-A process manager such as PM2 can be used for production deployments where appropriate.
-
----
-
-# Screenshots
-
-Screenshots can be added here to demonstrate the major parts of the application.
-
-Recommended screenshots:
+## Production Application
 
 ```text
-docs/
-|
-+-- home.png
-+-- disease-detection.png
-+-- camera.png
-+-- farmer-assistant.png
-+-- weather.png
-+-- imd-alerts.png
-+-- crop-advisory.png
-+-- history.png
-+-- dark-mode.png
+https://fasalrakshak-1.onrender.com/
 ```
 
-Example:
+The current deployment uses Render for the frontend application and a separate Node/Express backend service for Gemini-powered functionality.
 
-```markdown
-![FasalRakshak Home](docs/home.png)
+### Deployment Architecture
+
+```text
+                    GitHub
+                       │
+                       ▼
+                 FasalRakshak
+                       │
+          ┌────────────┴────────────┐
+          │                         │
+          ▼                         ▼
+    React Frontend             Node / Express
+       on Render                Backend
+          │                         │
+          │                         ▼
+          │                    Gemini API
+          │
+          ▼
+   Farmer / KVK Officer
 ```
 
-For the best presentation, place the most important screenshots near the beginning of the README rather than only at the bottom.
+The frontend communicates with the deployed backend through the configured environment variable for the Gemini server URL.
 
 ---
 
-# Project Status
+# Security
 
-**Active Development**
+FasalRakshak follows basic security practices including:
 
-The core FasalRakshak platform is implemented, including AI crop-health analysis, multilingual agricultural assistance, location-aware weather, IMD district warnings, push notifications, soil and season-based crop suggestions, and detection history.
-
-Additional capabilities such as outbreak prediction, voice interaction, IoT integration, satellite analysis, and SMS fallback alerts remain part of the future roadmap.
+- API keys should be stored in environment variables.
+- Sensitive credentials should not be committed to GitHub.
+- Production applications should use HTTPS.
+- Browser permissions should be requested only when required.
+- User input should be validated on the server.
+- AI-generated recommendations should not be treated as guaranteed diagnoses.
+- Critical agricultural decisions should be verified with qualified experts.
+- Production deployments should use appropriate authentication and authorization controls for protected KVK functionality.
 
 ---
 
-# Repository
+# Privacy & Permissions
 
-**GitHub:**
-[FasalRakshak Repository](https://github.com/singhshashank9280-prog/FasalRakshak?utm_source=chatgpt.com)
+The application may request browser permissions depending on the feature being used.
 
-**Live Demo:**
-Coming soon
+### Camera
+
+Camera permission is required when the user chooses live crop-image capture.
+
+### Location
+
+Location permission may be required for location-aware weather and agricultural functionality.
+
+All browser permissions require user approval.
+
+---
+
+# Problem Statement
+
+Farmers can experience difficulty in identifying crop diseases and pests, accessing timely agricultural information, and communicating field-level crop-health problems to agricultural authorities.
+
+At the same time, agricultural officers may lack a centralized platform for monitoring farmer reports and identifying emerging crop-health patterns.
+
+FasalRakshak aims to address both sides of this problem through an integrated platform connecting:
+
+```text
+Farmers
+   +
+AI / ML
+   +
+Pest Reporting
+   +
+Weather
+   +
+Location
+   +
+Detection History
+   +
+KVK Officers
+   ↓
+Agricultural Decision Support
+```
+
+---
+
+# Proposed Solution
+
+FasalRakshak provides a centralized digital agricultural assistance platform where:
+
+1. Farmers can upload or capture crop images.
+2. AI/ML models can identify potential crop diseases.
+3. Farmers can receive AI-assisted crop-health guidance.
+4. Farmers can report pest and crop-health problems.
+5. Previous detection results can be reviewed through history.
+6. Weather and location information can provide environmental context.
+7. KVK officers can monitor farmer-submitted reports.
+8. Officers can review reported crop-health issues through the dashboard.
+9. Outbreak-monitoring and prediction-review features can support agricultural monitoring.
+10. The platform can be extended with expert advisories and regional analytics.
+
+---
+
+# Innovation
+
+The key innovation of FasalRakshak is the integration of **farmer-level AI assistance with KVK-level agricultural monitoring**.
+
+Rather than functioning only as a crop disease classifier, the platform connects:
+
+```text
+             Farmer
+                │
+        Crop Observation
+                │
+       ┌────────┴────────┐
+       │                 │
+       ▼                 ▼
+ AI Disease Detection  Pest Report
+       │                 │
+       └────────┬────────┘
+                ▼
+         FasalRakshak
+                │
+       ┌────────┼────────┐
+       │        │        │
+       ▼        ▼        ▼
+    History  Weather   Location
+                │
+                ▼
+        KVK Officer Dashboard
+                │
+                ▼
+       Monitoring & Advisory
+```
+
+This creates a bridge between **individual farmer observations and institutional agricultural decision-making**.
+
+---
+
+# Impact
+
+FasalRakshak is designed to contribute toward:
+
+- Earlier identification of potential crop diseases.
+- Faster reporting of pest and crop-health problems.
+- Improved farmer access to agricultural information.
+- AI-assisted crop-health guidance.
+- Better historical tracking of crop observations.
+- Improved visibility for KVK officers.
+- Centralized monitoring of farmer reports.
+- Potential early identification of regional crop-health trends.
+- Better agricultural decision support.
+- Increased accessibility to digital agricultural technologies.
+
+---
+
+# Future Scope
+
+The platform can be extended with:
+
+- Persistent cloud-based farmer reports.
+- Secure role-based authentication and authorization.
+- Real-time KVK notification system.
+- Production-grade regional pest outbreak prediction.
+- Advanced crop-health analytics.
+- More crop and disease classes.
+- Multilingual AI voice assistant.
+- Expert consultation.
+- Automated agricultural advisories.
+- Real-time SMS delivery.
+- IVR integration.
+- Push-notification delivery.
+- IoT-based soil monitoring.
+- Soil moisture and nutrient analysis.
+- Smart irrigation recommendations.
+- Fertilizer recommendations.
+- Satellite and remote-sensing integration.
+- Crop price and market information.
+- Farmer community features.
+- Regional disease heatmaps.
+- Advanced ML-based outbreak forecasting.
+
+---
+
+# Project Highlights
+
+- **AI-powered crop disease detection**
+- **Hybrid online/offline detection architecture**
+- **AI-assisted crop-health recommendations**
+- **Farmer pest and crop-health reporting**
+- **KVK Officer Dashboard**
+- **Farmer-to-KVK reporting prototype**
+- **Detection history**
+- **Live camera crop analysis**
+- **Weather-aware functionality**
+- **Location services**
+- **Multilingual support**
+- **Voice-oriented interaction**
+- **Crop calendar architecture**
+- **Outbreak monitoring interface**
+- **Browser-based machine-learning inference**
+- **React-based responsive interface**
+- **Node.js and Express backend**
+- **Gemini API integration**
+- **Render deployment**
+
+---
+
+# Project Vision
+
+> **FasalRakshak aims to bridge the gap between farmers, artificial intelligence, and agricultural institutions by providing accessible crop-health assistance to farmers while giving KVK officers better visibility into reported pest and disease problems.**
+
+The long-term vision is to evolve FasalRakshak from a crop disease detection application into a **complete agricultural decision-support ecosystem** connecting farmers, AI, environmental data, historical observations, and agricultural experts.
+
+---
+
+# Acknowledgement
+
+FasalRakshak was developed with the objective of applying modern web technologies, artificial intelligence, machine learning, and digital agricultural services to practical farming challenges.
+
+The platform brings together **AI/ML-based crop disease detection, farmer reporting, AI-assisted recommendations, historical tracking, weather and location services, and KVK-level monitoring** into a unified agricultural technology platform.
 
 ---
 
@@ -886,9 +1027,3 @@ Coming soon
 This project is licensed under the **MIT License**.
 
 See the `LICENSE` file for details.
-
----
-
-## Vision
-
-> **FasalRakshak aims to make crop-health assistance and weather-risk awareness more accessible by bringing AI-powered disease detection, multilingual agricultural guidance, official IMD alerts, and soil-based crop recommendations together in one hyperlocal platform.**
