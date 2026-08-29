@@ -1026,4 +1026,4 @@ The platform brings together **AI/ML-based crop disease detection, farmer report
 
 This project is licensed under the **MIT License**.
 
-See the `LICENSE` file for details.
+See the `LICENSE` file for details
